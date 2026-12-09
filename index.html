@@ -120,9 +120,10 @@ h1,h2,h3,h4,h5{font-family:inherit}
 .piliers .tete-sec{text-align:center;margin-bottom:clamp(44px,5vw,70px)}
 .piliers .sur{color:var(--vert)}
 .piliers .txt{margin:18px auto 0;text-align:center}
-.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,36px)}
-@media(max-width:980px){.quatre{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.quatre{grid-template-columns:1fr}}
+/* Trois tuiles, donc trois colonnes. Pas d'etape a deux : la
+   derniere tuile resterait seule sur sa ligne. */
+.quatre{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px)}
+@media(max-width:860px){.quatre{grid-template-columns:1fr}}
 .pil{display:block;text-align:center;padding:30px 20px 34px;border-radius:14px;
   transition:background .35s var(--ease),transform .35s var(--ease)}
 .pil:hover{background:#FAF7F2;transform:translateY(-6px)}
@@ -424,14 +425,12 @@ h1,h2,h3,h4,h5{font-family:inherit}
   <div class="fleche" aria-hidden="true"></div>
 </section>
 
-<!-- ===== 2. LES QUATRE PILIERS ===== -->
+<!-- ===== 2. LES TROIS PILIERS ===== -->
 <section class="piliers">
   <div class="wrap">
     <div class="tete-sec rv">
-      <div class="sur">Les quatre piliers</div>
-      <h2 class="ttl t2">Écoutez, lisez, <span class="ital">partagez et gardez.</span></h2>
-      <p class="txt">Quatre rubriques, un seul objectif : rendre l'Écriture
-      accessible, et la rendre durable.</p>
+      <div class="sur">Les trois piliers</div>
+      <h2 class="ttl t2">Lisez, écoutez, <span class="ital">partagez</span></h2>
     </div>
     <div class="quatre rv">
 
@@ -441,22 +440,16 @@ h1,h2,h3,h4,h5{font-family:inherit}
         <p>Le socle doctrinal du ministère : ses traités et ses livres, réunis au même endroit.</p>
       </a>
 
-      <a class="pil" href="traites.html">
-        <svg class="emb" viewBox="0 0 220 200" aria-hidden="true"><path d="M30 55Q55 12 115 20T193 72Q209 137 162 170T54 165Q7 133 30 55Z" fill="#bcebd4"/><g fill="none" stroke="#0b2938" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M61 55h92v105H61q-17 0-17-17V72q0-17 17-17Z" fill="#fff7e6"/><path d="M44 73q0-18 17-18t17 18v9H44m34 21h56m-56 20h47m-47 20h30"/><path d="M150 133q4-42 42-61-3 46-42 61Zm-21 30q18-38 45-65" fill="#65b88c"/></g></svg>
-        <h3>Traités</h3>
-        <p>Une brochure courte sur un thème précis, tirée d'un livre. À lire et à faire circuler.</p>
-      </a>
-
-      <a class="pil" href="livres.html">
-        <svg class="emb" viewBox="0 0 220 200" aria-hidden="true"><path d="M29 58Q45 15 109 18T193 65Q211 128 166 165T56 169Q9 139 29 58Z" fill="#b4e0ff"/><g stroke="#0b2938" stroke-width="6" stroke-linejoin="round"><rect x="42" y="71" width="40" height="94" rx="7" fill="#f58b53"/><rect x="79" y="51" width="43" height="114" rx="7" fill="#f5df9b"/><rect x="117" y="43" width="62" height="122" rx="9" fill="#184765"/><path d="M147 75v58m-21-29h42" stroke="white" stroke-linecap="round"/><path d="M52 91h19M90 72h21"/></g></svg>
-        <h3>Livres</h3>
-        <p>Une question de fond sur toute son étendue. En accès libre et gratuit.</p>
-      </a>
-
       <a class="pil" href="videos.html">
         <svg class="emb" viewBox="0 0 220 200" aria-hidden="true"><path d="M26 65Q40 18 106 20T194 68Q210 126 167 163T55 170Q10 143 26 65Z" fill="#ffd1c2"/><g stroke="#0b2938" stroke-width="7" stroke-linejoin="round"><rect x="32" y="59" width="156" height="100" rx="13" fill="#fff4ec"/><path d="M32 137h156"/><path d="m94 78 0 44 41-22Z" fill="#ff6a3d" stroke="#ff6a3d"/><circle cx="83" cy="137" r="7" fill="#ff6a3d"/></g></svg>
         <h3>Vidéos</h3>
         <p>Les prédications filmées en entier, telles qu'elles ont été données.</p>
+      </a>
+
+      <a class="pil" href="dimanche.html">
+        <svg class="emb" viewBox="0 0 220 200" aria-hidden="true"><path d="M28 60Q44 16 108 19T192 67Q209 129 164 164T54 168Q8 140 28 60Z" fill="#bcebd4"/><g fill="none" stroke="#0b2938" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="58" width="132" height="108" rx="13" fill="#fff7e6"/><path d="M44 92h132M78 44v26M142 44v26"/><circle cx="110" cy="130" r="21" fill="#65b88c"/></g></svg>
+        <h3>Le dimanche</h3>
+        <p>Le résumé de la prédication de la semaine, et son visuel à faire circuler.</p>
       </a>
 
     </div>
@@ -468,7 +461,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
   <div class="wrap duo">
     <div class="rv">
       <div class="sur">Chaque dimanche</div>
-      <h2 class="ttl t2">Découvrez l'évangile <span class="ital">du dimanche.</span></h2>
+      <h2 class="ttl t2">Découvrez l'évangile <span class="ital">du dimanche</span></h2>
       <p class="txt" style="margin-top:22px">Après chaque culte, la prédication est résumée
       en cinq points et accompagnée de son visuel. Rien à chercher : la dernière publiée
       vous attend en haut de la page.</p>
@@ -487,14 +480,14 @@ h1,h2,h3,h4,h5{font-family:inherit}
     <div class="duo">
     <figure class="illu rv">
       <img src="images/arbre-ressources.png" width="1254" height="1254" decoding="async"
-           alt="Un arbre dont les quatre branches portent les enseignements, les traités, les livres et les vidéos">
+           alt="Un arbre dont les branches portent les enseignements, les vidéos et les résumés du dimanche">
     </figure>
     <div class="rv">
       <div class="sur">Collections</div>
-      <h2 class="ttl t2">Un thème, <span class="ital">toutes les ressources.</span></h2>
+      <h2 class="ttl t2">Un thème, <span class="ital">toutes les ressources</span></h2>
       <p class="txt" style="margin-top:22px">Choisissez un sujet. Les textes et les vidéos
       qui le traitent sont réunis sur une seule page, au lieu d'être dispersés dans
-      trois rubriques. Les traités et les livres les y rejoindront.</p>
+      deux rubriques. Les traités et les livres les y rejoindront.</p>
       <div class="act" style="margin-top:32px">
         <a class="bt bt-plein" href="collections.html">Voir les collections <span>&rarr;</span></a>
       </div>
@@ -523,7 +516,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
     </div>
     <div class="rv">
       <div class="sur">Notre histoire</div>
-      <h2 class="ttl t2">Comment le ministère <span class="ital">a commencé.</span></h2>
+      <h2 class="ttl t2">Comment le ministère <span class="ital">a commencé</span></h2>
       <p class="txt" style="margin-top:22px">Il ne commence pas par une assemblée ni
       par un bâtiment, mais par une phrase reçue en 1984 : « Tu écriras des livres
       pour moi. » Le récit de cet appel, et ce qu'il a produit depuis.</p>
@@ -539,7 +532,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
   <div class="wrap">
     <div class="tete-sec rv">
       <div class="sur">Nos assemblées</div>
-      <h2 class="ttl t2">Nous trouver.</h2>
+      <h2 class="ttl t2">Nous trouver</h2>
     </div>
     <div class="carte-hote rv" id="ass"></div>
   </div>
@@ -602,7 +595,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
   </div>
 </footer>
 
-<script src="commun.js?v=20"></script>
+<script src="commun.js?v=21"></script>
 <script>
 /* ---- 3. les trois derniers dimanches publies, pris dans commun.js ----
    Une affiche ajoutee la-bas apparait ici toute seule, et la plus

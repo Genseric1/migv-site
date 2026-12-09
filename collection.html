@@ -250,9 +250,9 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="donnees.js?v=17"></script>
-<script src="ressources.js?v=1"></script>
-<script src="commun.js?v=20"></script>
+<script src="donnees.js?v=18"></script>
+<script src="ressources.js?v=3"></script>
+<script src="commun.js?v=21"></script>
 <script>
 /* --- quel sujet ? ------------------------------------------------- */
 var demande=new URLSearchParams(location.search).get('t');
@@ -301,9 +301,13 @@ var html='';
 
 /* L'IDEE : un paragraphe du ministere. Il n'existe pas encore, donc on
    le marque comme tel au lieu d'inventer un resume du sujet. */
+/* En attente du paragraphe du ministere. Tant qu'il n'est pas ecrit,
+   la section ne s'affiche pas : un titre suivi de « A ecrire » est un
+   trou visible, pas une information. Remettre la ligne ci-dessous le
+   jour ou le texte arrive, et remplacer la phrase d'attente.
 html+='<section class="idee"><h2 class="t2">L\'idée</h2>'
-  +'<p class="intro aec">Un paragraphe du ministère : de quoi parle ce sujet, '
-  +'et pourquoi il compte. À écrire.</p></section>';
+  +'<p class="intro">' + echapper(sujet.idee) + '</p></section>';
+*/
 
 if(sujet.parties && sujet.parties.length){
   /* --- l'affichage en parties, le jour ou les donnees les portent --- */
@@ -321,9 +325,7 @@ if(sujet.parties && sujet.parties.length){
   /* --- le repli : groupe par type, en attendant les parties --------- */
   html+='<section class="partie">'
     +'<h2 class="t2">Les ressources de ce sujet</h2>'
-    +'<p class="intro aec">Elles sont rangées par type en attendant que le ministère '
-    +'découpe ce sujet en parties. Quand ce sera fait, elles se mêleront : des textes, '
-    +'puis une vidéo, puis d\'autres textes, selon le parcours voulu.</p>';
+;
   html+=blocObjets('Enseignements','',textes.map(ligneTexte));
   html+=blocObjets('Vidéos','',videos.map(ligneVideo));
   if(!textes.length && !videos.length)

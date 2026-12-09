@@ -91,6 +91,12 @@
    du texte courant, et non dans le bleu nuit : le bleu nuit est
    reserve au pied.                                                 */
 .ouvre{background:var(--parche);padding:clamp(120px,13vw,176px) 0 clamp(50px,6vw,80px)}
+/* Le titre de la page. Il est pose en surtitre, a la taille de la
+   source sous la citation : la page s'ouvre toujours sur la parole de
+   1984, mais elle porte enfin son nom, pour les moteurs de recherche
+   et les lecteurs d'ecran autant que pour l'oeil. */
+.titre-page{margin:0 0 18px;font:500 .82rem/1.5 Inter,sans-serif;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--vert)}
 .parole{margin:0;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;line-height:1.1;
   letter-spacing:-.03em;color:var(--encre2);max-width:14ch}
 .parole-src{margin:22px 0 0;font:500 .82rem/1.5 Inter,sans-serif;letter-spacing:.09em;
@@ -221,6 +227,7 @@
 <section class="haut ouvre">
   <div class="wrap">
     <p class="fil"><a href="index.html">Accueil</a> &rsaquo; Notre histoire</p>
+    <h1 class="titre-page">Notre histoire</h1>
     <p class="parole">« Tu écriras des livres pour moi. »</p>
     <p class="parole-src">La parole reçue en 1984</p>
     <p class="intro">Le Ministère International Grâce et Vérité ne commence pas par
@@ -370,7 +377,7 @@
 
 <footer class="pied-neuf"></footer>
 
-<script src="commun.js?v=20"></script>
+<script src="commun.js?v=21"></script>
 <script src="refonte.js?v=4"></script>
 </body>
 </html>

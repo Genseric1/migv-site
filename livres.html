@@ -66,6 +66,11 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .bloc .quoi{margin:0 0 clamp(18px,2.2vw,26px);color:var(--plomb);max-width:64ch}
 
 /* ---- la grille des livres --------------------------------------- */
+/* Le renvoi d'un titre vers son double : « Existe aussi comme traite
+   n° 28 ». Discret, sous le titre, et en texte simple : la ligne vit
+   a l'interieur d'un <a>, et un lien dans un lien n'est pas valide. */
+.aussi{display:block;margin-top:6px;font:500 .78rem/1.45 Inter,sans-serif;
+  color:var(--terre)}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));
   gap:clamp(14px,1.8vw,22px);margin-bottom:clamp(44px,5vw,70px)}
 .lv{display:flex;flex-direction:column;justify-content:space-between;
@@ -157,9 +162,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     <p class="fil"><a href="enseignements.html">Enseignements</a></p>
     <h1>Les livres</h1>
     <p class="accroche">Une question de fond, traitée sur toute son étendue.</p>
-    <p class="intro">Un livre reprend un sujet dans son entier : plusieurs parties, les
-    textes cités et expliqués un par un. C'est de là que sont tirés les traités, qui en
-    reprennent un point sous une forme plus courte.</p>
+    <p class="intro">C'est de là que sont tirés les traités, qui en reprennent un
+    point sous une forme plus courte.</p>
     <p class="gratuit">Accès libre et gratuit, en ligne et en PDF</p>
   </div>
 </section>
@@ -229,8 +233,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   </div>
 </footer>
 
-<script src="ressources.js?v=2"></script>
-<script src="commun.js?v=20"></script>
+<script src="ressources.js?v=3"></script>
+<script src="commun.js?v=21"></script>
 <script>
 /* L'etiquette porte le type et, quand le fichier existe, son poids
    reel. Pour un livre que nous n'avons pas encore, annoncer un nombre
@@ -238,7 +242,9 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 document.getElementById('grille').innerHTML=LIVRES.map(l=>{
   const d=!!l.pdf;
   const corps='<div><span class="etq">Livre n° '+l.n+(d?' &middot; PDF':'')+'</span>'
-    +'<h3>'+echapper(l.t)+'</h3></div>'
+    +'<h3>'+echapper(l.t)+'</h3>'
+    + (l.aussi ? '<span class="aussi">'+echapper(l.aussi)+'</span>' : '')
+    +'</div>'
     +'<span class="etat">'+(d?'Ouvrir le livre <span>&rarr;</span>':'Fichier à venir')+'</span>';
   return d
     ? '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'+corps+'</a>'
