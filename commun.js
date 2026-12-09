@@ -98,10 +98,10 @@ function carteCI(hote){
     const dr=v.cote==='d', lx=dr?DROITE:GAUCHE, anc=dr?'start':'end';
     const contact=[v.pasteur,v.tel].filter(Boolean).join(' · ');
     labs+=`<g class="lab" data-i="${i}">
-        <rect class="zone" x="${dr?lx-10:lx-270}" y="${v.ly-32}" width="280" height="72"/>
+        <rect class="zone" x="${dr?lx-10:lx-270}" y="${v.ly-32}" width="280" height="84"/>
         <text class="nom" x="${lx}" y="${v.ly}" text-anchor="${anc}">${v.n}</text>
-        <text class="reg" x="${lx}" y="${v.ly+20}" text-anchor="${anc}">${v.r}</text>
-        <text class="past" x="${lx}" y="${v.ly+40}" text-anchor="${anc}">${contact}</text>
+        <text class="reg" x="${lx}" y="${v.ly+27}" text-anchor="${anc}">${v.r}</text>
+        <text class="past" x="${lx}" y="${v.ly+49}" text-anchor="${anc}">${contact}</text>
       </g>`;
     const dep=dr?lx-18:lx+18, dx=x-(dr?14:-14), cx=(dep+dx)/2, cy=v.ly-52;
     fls+=`<path class="fleche" data-i="${i}" marker-end="url(#fl-${hote.id})"
