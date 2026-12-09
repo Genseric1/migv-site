@@ -91,7 +91,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .bt-haut{border:1px solid var(--gris-chaud);background:transparent;color:var(--plomb)}
 .bt-haut:hover{background:var(--brume);color:var(--encre)}
 
-/* ---- ce qui n'est pas encore paru --------------------------------
+/* ---- ce qui n'est pas encore en ligne ----------------------------
    Trois couvertures rendues illisibles au flou, et le compte du reste.
    Ce n'est pas un verrou : le titre est dans le code de la page, et le
    flou se retire d'un trait de style. C'est une vitrine depolie, pas
@@ -215,7 +215,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 <div class="wrap">
   <section class="bloc">
-    <h2 class="t2">Les livres parus</h2>
+    <h2 class="t2">Les livres en ligne</h2>
     <p class="compte" id="nb"></p>
     <div class="grille" id="grille"></div>
     <div class="plus" id="plus"></div>
@@ -278,7 +278,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   </div>
 </footer>
 
-<script src="ressources.js?v=6"></script>
+<script src="ressources.js?v=7"></script>
 <script src="commun.js?v=22"></script>
 <script>
 /* --- la bibliographie par pages de cinq ----------------------------
@@ -312,9 +312,9 @@ function rendreLivres(){
   poserCommandes();
 }
 
-/* --- ce qui n'est pas encore paru ----------------------------------
+/* --- ce qui n'est pas encore en ligne ------------------------------
    APERCU : combien de titres on laisse deviner. Trois suffisent a dire
-   « il en vient d'autres » sans faire un mur de cartes floues. Ils sont
+   « il en vient d'autres » sans faire un mur de titres flous. Ils sont
    pris dans l'ordre du recueil du ministere, et non au hasard : le
    meme visiteur revoit les memes d'une visite a l'autre. */
 const APERCU=3;
@@ -323,16 +323,16 @@ const APERCU=3;
   if(!total){ z.innerHTML=''; return }
   const montres=LIVRES_A_VENIR.slice(0,APERCU);
   const reste=total-montres.length;
-  z.innerHTML='<p class="tit">La suite est en préparation</p>'
+  z.innerHTML='<p class="tit">Les prochains mis en ligne</p>'
     +'<div class="grille">'
     +montres.map(function(l,i){
        return '<div class="lv flou" aria-hidden="true">'
          +'<div><span class="etq">Livre n° '+(LIVRES_PARUS.length+i+1)+'</span>'
          +'<h3>'+echapper(l.t)+'</h3></div>'
-         +'<span class="etat">À paraître</span></div>';
+         +'<span class="etat">Bientôt en ligne</span></div>';
      }).join('')
     +'</div>'
-    +(reste ? '<p class="reste">Et '+reste+' autres livres à paraître.</p>' : '');
+    +(reste ? '<p class="reste">Et '+reste+' autres suivront.</p>' : '');
 })();
 
 /* L'entete est fixe et se pose par-dessus la page : sans ce retrait, la

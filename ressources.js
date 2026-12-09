@@ -182,12 +182,13 @@ function echapper(s){
 /* le temps de lecture : 200 mots a la minute, jamais moins d'une minute */
 function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
 
-/* --- ce qui parait, et ce qui vient ---------------------------------
-   Le ministere publie progressivement, et ne veut pas d'un catalogue
-   de titres qu'on ne peut pas ouvrir. Ne paraissent donc sur le site
-   que les traites dont le texte est en ligne et les livres dont le
-   fichier nous a ete remis. Ils portent le champ p : leur numero
-   d'ordre de PARUTION.
+/* --- ce qui est en ligne, et ce qui suit ---------------------------
+   Les quinze livres et les soixante-douze traites existent tous : ce
+   n'est pas leur ecriture qui s'echelonne, c'est leur mise en ligne.
+   Le ministere ne veut pas d'un catalogue de titres qu'on ne peut pas
+   ouvrir, donc seuls figurent sur le site les traites dont le texte
+   nous est parvenu et les livres dont le fichier nous a ete remis.
+   Ils portent le champ p : leur numero d'ordre de MISE EN LIGNE.
 
    Ce numero ne bouge jamais. Un traite publie plus tard prend le
    suivant et ne decale pas ceux d'avant, de sorte que « le traite

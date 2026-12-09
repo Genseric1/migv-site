@@ -125,7 +125,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 @media(max-width:560px){.tt .etat{display:none}}
 .rien{padding:38px 4px;color:var(--plomb)}
 
-/* ---- ce qui n'est pas encore paru --------------------------------
+/* ---- ce qui n'est pas encore en ligne ----------------------------
    Trois titres rendus illisibles au flou, et le compte du reste. Ce
    n'est pas un verrou : le titre est dans le code de la page, et le
    flou se retire d'un trait de style. C'est une vitrine depolie, pas
@@ -277,7 +277,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="wrap">
 
   <section class="bloc">
-    <h2 class="t2">Les traités parus</h2>
+    <h2 class="t2">Les traités en ligne</h2>
 
     <div class="barre">
       <label class="rech">
@@ -358,7 +358,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=6"></script>
+<script src="ressources.js?v=7"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -484,9 +484,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('#fermer').click()});
 
 rendre();
 
-/* --- ce qui n'est pas encore paru ----------------------------------
+/* --- ce qui n'est pas encore en ligne ------------------------------
    APERCU : combien de titres on laisse deviner. Trois suffisent a dire
-   « il en vient d'autres » sans faire un mur de cartes floues. Ils sont
+   « il en vient d'autres » sans faire un mur de titres flous. Ils sont
    pris dans l'ordre du recueil du ministere, et non au hasard : le
    meme visiteur revoit les memes, la page ne clignote pas d'une visite
    a l'autre.
@@ -499,14 +499,14 @@ const APERCU=3;
   if(!total){ z.innerHTML=''; return }
   const montres=TRAITES_A_VENIR.slice(0,APERCU);
   const reste=total-montres.length;
-  z.innerHTML='<p class="tit">La suite est en préparation</p>'
+  z.innerHTML='<p class="tit">Les prochains mis en ligne</p>'
     +montres.map(function(t,i){
        return '<div class="vl" aria-hidden="true">'
          +'<span class="no">'+(TRAITES_PARUS.length+i+1)+'</span>'
          +'<span class="fl">'+echapper(t.t)+'</span>'
-         +'<span class="etat">À paraître</span></div>';
+         +'<span class="etat">Bientôt en ligne</span></div>';
      }).join('')
-    +(reste ? '<p class="reste">Et '+reste+' autres traités à paraître.</p>'
+    +(reste ? '<p class="reste">Et '+reste+' autres suivront.</p>'
             : '');
 })();
 
