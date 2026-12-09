@@ -131,6 +131,24 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
 .bt span{transition:transform .3s var(--ease)}
 .bt:hover span{transform:translateX(4px)}
 .bt-clair{background:var(--craie);color:var(--encre)}
+.bt-vert{background:var(--vert);color:var(--craie)}
+.bt-vert:hover{background:var(--encre)}
+.bt-vide{border:1px solid var(--gris-chaud);color:var(--plomb)}
+.bt-vide:hover{background:var(--brume);color:var(--encre)}
+
+/* ---- l'avis de chantier ------------------------------------------
+   Centre, aere, et borne a 46ch : au-dela, l'oeil perd la ligne et
+   un texte court centre devient penible a lire. */
+.chantier{max-width:560px;margin:0 auto;padding:clamp(48px,7vw,96px) 0
+  clamp(64px,8vw,110px);text-align:center}
+.chantier .dessin{width:min(280px,72vw);height:auto;display:block;margin:0 auto}
+.chantier h2{margin:clamp(22px,3vw,34px) 0 0;font-family:'Poppins',sans-serif;
+  font-weight:700;letter-spacing:-.02em;color:var(--encre);
+  font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2}
+.chantier p{margin:14px auto 0;max-width:46ch;color:var(--plomb);
+  font-size:1.02rem;line-height:1.6}
+.chantier .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  margin-top:clamp(24px,3.4vw,34px)}
 
 .pied-neuf{background:var(--encre);color:var(--craie);padding:clamp(56px,6vw,88px) 0 30px}
 .appel{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
@@ -277,109 +295,151 @@ document.title=sujet.n+' · Collections · MIGV';
 document.getElementById('titre').textContent=sujet.n;
 document.getElementById('accroche').textContent=sujet.ligne;
 
-/* la bande du haut : l'image du sujet, puis les vignettes de ses videos,
-   puis d'autres photographies pour remplir la ligne. */
-(function bande(){
-  var v=VIDS.filter(x=>x.s===sujet.n).map(vignetteVideo);
-  var p=['h-lumiere','h-mains-pages','h-chaises','h-rayonnage','h-carnet','h-brochures']
-        .filter(n=>n!==sujet.img).map(n=>'images/'+n+'.jpg');
-  var src=['images/'+sujet.img+'.jpg'].concat(v).concat(p).slice(0,6);
-  document.getElementById('bande').innerHTML=
-    src.map(u=>'<img loading="lazy" decoding="async" src="'+u+'" alt="">').join('');
-})();
+/* --- la page est-elle ouverte ? ------------------------------------
+   Le ministere ne souhaite pas encore ouvrir les collections. Tant
+   que EN_CHANTIER vaut true, la page affiche l'avis d'attente et rien
+   d'autre. Le passer a false rend la collection entiere : son code
+   n'a pas ete supprime, il attend dans collectionComplete() juste en
+   dessous. Une seule ligne a changer le jour ou le ministere ouvre. */
+const EN_CHANTIER = true;
 
-/* --- les objets du sujet, tous types confondus -------------------- */
-var textes=DATA_ENSEIGNEMENTS.filter(d=>d.theme===sujet.n);
-var videos=VIDS.filter(x=>x.s===sujet.n);
-
-function ligneTexte(d){
-  return '<a class="obj" href="textes.html#'+encodeURIComponent(d.id)+'">'
-   +'<span class="vign papier"></span><span class="corps">'
-   +'<span class="etq">Enseignement &middot; '+minutesTexte(d.mots)+' min de lecture</span>'
-   +'<h4>'+echapper(d.titre)+'</h4></span></a>';
+function avisDeChantier(){
+  document.getElementById('bande').remove();
+  document.getElementById('accroche').remove();
+  document.getElementById('corps').innerHTML =
+    '<div class="chantier">'
+  + '<svg class="dessin" viewBox="0 0 280 200" role="img"'
+  +   ' aria-label="Une pochette ou deux fiches sont rangees, la troisieme restant a venir">'
+  +   '<path d="M34 72Q50 20 128 22T242 76Q258 140 206 178T80 184Q26 152 34 72Z"'
+  +     ' fill="var(--brume)"/>'
+  +   '<g fill="none" stroke="var(--vert)" stroke-width="5"'
+  +     ' stroke-linecap="round" stroke-linejoin="round">'
+  +     '<rect x="60" y="52" width="176" height="104" rx="14" fill="var(--craie)"/>'
+  +     '<rect x="78" y="70" width="40" height="68" rx="6" fill="var(--sable)" stroke-width="4"/>'
+  +     '<rect x="128" y="70" width="40" height="68" rx="6" fill="var(--sable)" stroke-width="4"/>'
+  +     '<path stroke-width="4" d="M88 88h20M88 102h20M88 116h12"/>'
+  +     '<path stroke-width="4" d="M138 88h20M138 102h20M138 116h12"/>'
+  +     '<rect x="178" y="70" width="40" height="68" rx="6" stroke-width="4"'
+  +       ' stroke-dasharray="9 9" opacity=".5"/>'
+  +     '<path stroke-width="4" opacity=".5" d="M190 104h16M198 96v16"/>'
+  +   '</g></svg>'
+  + '<h2>Cette page est en construction</h2>'
+  + '<p>Les textes et les vidéos du sujet « ' + echapper(sujet.n) + ' » y seront'
+  +   ' réunis. En attendant, ce qui est déjà en ligne se lit ici.</p>'
+  + '<div class="actions">'
+  +   '<a class="bt bt-vert" href="traites.html">Les traités en ligne <span>&rarr;</span></a>'
+  +   '<a class="bt bt-vide" href="collections.html">Revenir aux collections</a>'
+  + '</div></div>';
 }
-function ligneVideo(v){
-  return '<a class="obj" href="#" data-i="'+VIDS.indexOf(v)+'">'
-   +'<span class="vign"><img loading="lazy" decoding="async" src="'+vignetteVideo(v)+'" alt=""></span>'
-   +'<span class="corps"><span class="etq">Vidéo &middot; '+echapper(v.d)+'</span>'
-   +'<h4>'+echapper(v.t)+'</h4></span></a>';
-}
 
-function blocObjets(titre,amorce,lignes){
-  if(!lignes.length) return '';
-  return '<div class="bloc"><h3 class="sous">'+titre+'</h3>'
-   +(amorce?'<p class="amorce aec">'+amorce+'</p>':'')
-   +'<div class="objets">'+lignes.join('')+'</div></div>';
-}
+function collectionComplete(){
+  /* la bande du haut : l'image du sujet, puis les vignettes de ses videos,
+     puis d'autres photographies pour remplir la ligne. */
+  (function bande(){
+    var v=VIDS.filter(x=>x.s===sujet.n).map(vignetteVideo);
+    var p=['h-lumiere','h-mains-pages','h-chaises','h-rayonnage','h-carnet','h-brochures']
+          .filter(n=>n!==sujet.img).map(n=>'images/'+n+'.jpg');
+    var src=['images/'+sujet.img+'.jpg'].concat(v).concat(p).slice(0,6);
+    document.getElementById('bande').innerHTML=
+      src.map(u=>'<img loading="lazy" decoding="async" src="'+u+'" alt="">').join('');
+  })();
 
-var html='';
+  /* --- les objets du sujet, tous types confondus -------------------- */
+  var textes=DATA_ENSEIGNEMENTS.filter(d=>d.theme===sujet.n);
+  var videos=VIDS.filter(x=>x.s===sujet.n);
 
-/* L'IDEE : un paragraphe du ministere. Il n'existe pas encore, donc on
-   le marque comme tel au lieu d'inventer un resume du sujet. */
-/* En attente du paragraphe du ministere. Tant qu'il n'est pas ecrit,
-   la section ne s'affiche pas : un titre suivi de « A ecrire » est un
-   trou visible, pas une information. Remettre la ligne ci-dessous le
-   jour ou le texte arrive, et remplacer la phrase d'attente.
-html+='<section class="idee"><h2 class="t2">L\'idée</h2>'
-  +'<p class="intro">' + echapper(sujet.idee) + '</p></section>';
-*/
+  function ligneTexte(d){
+    return '<a class="obj" href="textes.html#'+encodeURIComponent(d.id)+'">'
+     +'<span class="vign papier"></span><span class="corps">'
+     +'<span class="etq">Enseignement &middot; '+minutesTexte(d.mots)+' min de lecture</span>'
+     +'<h4>'+echapper(d.titre)+'</h4></span></a>';
+  }
+  function ligneVideo(v){
+    return '<a class="obj" href="#" data-i="'+VIDS.indexOf(v)+'">'
+     +'<span class="vign"><img loading="lazy" decoding="async" src="'+vignetteVideo(v)+'" alt=""></span>'
+     +'<span class="corps"><span class="etq">Vidéo &middot; '+echapper(v.d)+'</span>'
+     +'<h4>'+echapper(v.t)+'</h4></span></a>';
+  }
 
-if(sujet.parties && sujet.parties.length){
-  /* --- l'affichage en parties, le jour ou les donnees les portent --- */
-  sujet.parties.forEach(function(p,i){
-    html+='<section class="partie"><span class="num">Partie '+(i+1)+'</span>'
-      +'<h2 class="t2">'+echapper(p.titre)+'</h2>'
-      +(p.intro?'<p class="intro">'+echapper(p.intro)+'</p>':'');
-    html+=blocObjets('Enseignements', p.amorceTextes||'',
-      (p.textes||[]).map(id=>textes.find(d=>d.id===id)).filter(Boolean).map(ligneTexte));
-    html+=blocObjets('Vidéos associées', p.amorceVideos||'',
-      (p.videos||[]).map(id=>videos.find(v=>v.id===id)).filter(Boolean).map(ligneVideo));
+  function blocObjets(titre,amorce,lignes){
+    if(!lignes.length) return '';
+    return '<div class="bloc"><h3 class="sous">'+titre+'</h3>'
+     +(amorce?'<p class="amorce aec">'+amorce+'</p>':'')
+     +'<div class="objets">'+lignes.join('')+'</div></div>';
+  }
+
+  var html='';
+
+  /* L'IDEE : un paragraphe du ministere. Il n'existe pas encore, donc on
+     le marque comme tel au lieu d'inventer un resume du sujet. */
+  /* En attente du paragraphe du ministere. Tant qu'il n'est pas ecrit,
+     la section ne s'affiche pas : un titre suivi de « A ecrire » est un
+     trou visible, pas une information. Remettre la ligne ci-dessous le
+     jour ou le texte arrive, et remplacer la phrase d'attente.
+  html+='<section class="idee"><h2 class="t2">L\'idée</h2>'
+    +'<p class="intro">' + echapper(sujet.idee) + '</p></section>';
+  */
+
+  if(sujet.parties && sujet.parties.length){
+    /* --- l'affichage en parties, le jour ou les donnees les portent --- */
+    sujet.parties.forEach(function(p,i){
+      html+='<section class="partie"><span class="num">Partie '+(i+1)+'</span>'
+        +'<h2 class="t2">'+echapper(p.titre)+'</h2>'
+        +(p.intro?'<p class="intro">'+echapper(p.intro)+'</p>':'');
+      html+=blocObjets('Enseignements', p.amorceTextes||'',
+        (p.textes||[]).map(id=>textes.find(d=>d.id===id)).filter(Boolean).map(ligneTexte));
+      html+=blocObjets('Vidéos associées', p.amorceVideos||'',
+        (p.videos||[]).map(id=>videos.find(v=>v.id===id)).filter(Boolean).map(ligneVideo));
+      html+='</section>';
+    });
+  }else{
+    /* --- le repli : groupe par type, en attendant les parties --------- */
+    html+='<section class="partie">'
+      +'<h2 class="t2">Les ressources de ce sujet</h2>'
+  ;
+    html+=blocObjets('Enseignements','',textes.map(ligneTexte));
+    html+=blocObjets('Vidéos','',videos.map(ligneVideo));
+    if(!textes.length && !videos.length)
+      html+='<div class="bloc"><div class="objets"><p class="vide">'
+        +'Rien n\'est encore rattaché à ce sujet.</p></div></div>';
     html+='</section>';
+  }
+
+  html+='<section class="loin"><h2 class="t2">Pour aller plus loin</h2>'
+    +'<div class="bloc"><div class="objets">'
+    +'<p class="vide">Les traités de ce sujet viendront ici, avec leur étiquette '
+    +'<strong>Traité &middot; N min de lecture</strong>.</p>'
+    +'<p class="vide">Les livres viendront ici, avec l\'étiquette '
+    +'<strong>Livre &middot; N parties</strong>.</p>'
+    +'</div></div></section>';
+
+  document.getElementById('corps').innerHTML=html;
+
+  /* --- le lecteur video --------------------------------------------- */
+  function ouvrir(i){
+    var v=VIDS[i];
+    document.getElementById('rap').innerHTML=
+      '<iframe src="'+lienVideo(v)+'" allow="autoplay; encrypted-media" allowfullscreen'
+      +' title="'+echapper(v.t)+'"></iframe>';
+    document.getElementById('ltit').textContent=v.t;
+    document.getElementById('lecteur').classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  document.querySelectorAll('[data-i]').forEach(function(a){
+    a.onclick=function(e){e.preventDefault();ouvrir(+a.dataset.i)};
   });
-}else{
-  /* --- le repli : groupe par type, en attendant les parties --------- */
-  html+='<section class="partie">'
-    +'<h2 class="t2">Les ressources de ce sujet</h2>'
-;
-  html+=blocObjets('Enseignements','',textes.map(ligneTexte));
-  html+=blocObjets('Vidéos','',videos.map(ligneVideo));
-  if(!textes.length && !videos.length)
-    html+='<div class="bloc"><div class="objets"><p class="vide">'
-      +'Rien n\'est encore rattaché à ce sujet.</p></div></div>';
-  html+='</section>';
+  function fermer(){
+    document.getElementById('lecteur').classList.remove('on');
+    document.getElementById('rap').innerHTML='';
+    document.body.style.overflow='';
+  }
+  document.getElementById('lferme').onclick=fermer;
+  document.getElementById('lecteur').onclick=function(e){if(e.target.id==='lecteur')fermer()};
+  addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
 }
 
-html+='<section class="loin"><h2 class="t2">Pour aller plus loin</h2>'
-  +'<div class="bloc"><div class="objets">'
-  +'<p class="vide">Les traités de ce sujet viendront ici, avec leur étiquette '
-  +'<strong>Traité &middot; N min de lecture</strong>.</p>'
-  +'<p class="vide">Les livres viendront ici, avec l\'étiquette '
-  +'<strong>Livre &middot; N parties</strong>.</p>'
-  +'</div></div></section>';
+if (EN_CHANTIER) avisDeChantier(); else collectionComplete();
 
-document.getElementById('corps').innerHTML=html;
-
-/* --- le lecteur video --------------------------------------------- */
-function ouvrir(i){
-  var v=VIDS[i];
-  document.getElementById('rap').innerHTML=
-    '<iframe src="'+lienVideo(v)+'" allow="autoplay; encrypted-media" allowfullscreen'
-    +' title="'+echapper(v.t)+'"></iframe>';
-  document.getElementById('ltit').textContent=v.t;
-  document.getElementById('lecteur').classList.add('on');
-  document.body.style.overflow='hidden';
-}
-document.querySelectorAll('[data-i]').forEach(function(a){
-  a.onclick=function(e){e.preventDefault();ouvrir(+a.dataset.i)};
-});
-function fermer(){
-  document.getElementById('lecteur').classList.remove('on');
-  document.getElementById('rap').innerHTML='';
-  document.body.style.overflow='';
-}
-document.getElementById('lferme').onclick=fermer;
-document.getElementById('lecteur').onclick=function(e){if(e.target.id==='lecteur')fermer()};
-addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
 
 var tete=document.querySelector('.tete'),
     pied=document.querySelector('.pied-neuf'),
