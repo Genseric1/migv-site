@@ -99,8 +99,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    haute un texte donne pour illisible. */
 .venir{border-top:1px solid var(--gris-chaud);padding-top:26px;
   margin-bottom:clamp(44px,5vw,70px)}
-.venir .tit{margin:0 0 4px;font:600 1rem/1.3 Inter,sans-serif;color:var(--encre)}
-.venir .dit{margin:0 0 18px;color:var(--plomb);font-size:.95rem}
+.venir .tit{margin:0 0 18px;font:600 1rem/1.3 Inter,sans-serif;
+  color:var(--encre)}
 .venir .reste{margin:18px 0 0;color:var(--plomb);font-size:.95rem}
 .lv.flou{background:var(--brume)}
 .lv.flou h3{filter:blur(5px);user-select:none;color:var(--plomb)}
@@ -209,7 +209,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     </figure>
     <p class="fil"><a href="enseignements.html">Enseignements</a></p>
     <h1>Les livres</h1>
-    <p class="accroche">Une question de fond, traitée sur toute son étendue.</p>
     <p class="gratuit">Accès libre et gratuit, en ligne et en PDF</p>
   </div>
 </section>
@@ -217,8 +216,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="wrap">
   <section class="bloc">
     <h2 class="t2">Les livres parus</h2>
-    <p class="quoi">Le ministère les publie au fur et à mesure. Ceux qui
-    sont ici se téléchargent en entier, tout de suite.</p>
     <p class="compte" id="nb"></p>
     <div class="grille" id="grille"></div>
     <div class="plus" id="plus"></div>
@@ -327,8 +324,6 @@ const APERCU=3;
   const montres=LIVRES_A_VENIR.slice(0,APERCU);
   const reste=total-montres.length;
   z.innerHTML='<p class="tit">La suite est en préparation</p>'
-    +'<p class="dit">Le ministère publie ses livres au fur et à mesure. '
-    +'En voici les prochains.</p>'
     +'<div class="grille">'
     +montres.map(function(l,i){
        return '<div class="lv flou" aria-hidden="true">'

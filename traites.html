@@ -133,8 +133,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    tabulation ne butent pas sur du texte donne pour illisible. */
 .venir{border-top:1px solid var(--gris-chaud);padding-top:26px;
   margin-bottom:clamp(44px,5vw,70px)}
-.venir .tit{margin:0 0 4px;font:600 1rem/1.3 Inter,sans-serif;color:var(--encre)}
-.venir .dit{margin:0 0 18px;color:var(--plomb);font-size:.95rem}
+.venir .tit{margin:0 0 18px;font:600 1rem/1.3 Inter,sans-serif;
+  color:var(--encre)}
 .vl{display:flex;align-items:center;gap:16px;padding:13px 4px;
   border-bottom:1px solid var(--gris-chaud)}
 .vl .no{flex:none;width:34px;text-align:right;font:500 .84rem/1 Inter,sans-serif;
@@ -266,7 +266,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     </figure>
     <p class="fil"><a href="enseignements.html">Enseignements</a></p>
     <h1>Les traités</h1>
-    <p class="accroche">À lire, à télécharger, à donner autour de vous.</p>
     <blockquote class="citation">
       <i>« Ce sont généralement des extraits de nos livres et quelques fois
       des résumés de nos prédications. »</i>
@@ -279,8 +278,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
   <section class="bloc">
     <h2 class="t2">Les traités parus</h2>
-    <p class="quoi">Le ministère les publie au fur et à mesure. Ceux qui sont
-    ici se lisent en entier, tout de suite.</p>
 
     <div class="barre">
       <label class="rech">
@@ -503,8 +500,6 @@ const APERCU=3;
   const montres=TRAITES_A_VENIR.slice(0,APERCU);
   const reste=total-montres.length;
   z.innerHTML='<p class="tit">La suite est en préparation</p>'
-    +'<p class="dit">Le ministère publie ses traités au fur et à mesure. '
-    +'En voici les prochains.</p>'
     +montres.map(function(t,i){
        return '<div class="vl" aria-hidden="true">'
          +'<span class="no">'+(TRAITES_PARUS.length+i+1)+'</span>'
