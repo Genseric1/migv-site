@@ -215,13 +215,25 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   transition:color .25s,transform .25s var(--ease)}
 .colonnes a:hover{color:var(--craie);transform:translateX(4px)}
 .lettre p{margin:0 0 16px;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.76);max-width:44ch}
-.lettre form{display:flex;flex-direction:column;gap:10px}
-.lettre input{background:rgba(255,255,255,.07);color:var(--craie);
+/* Le champ part du bord gauche du cadre, le bouton finit sur le bord
+   droit, et les deux se rejoignent au milieu. Le champ prend tout ce
+   qui reste ; min-width:0 l'autorise a retrecir sous la largeur de son
+   propre texte, sans quoi il pousserait le bouton hors du cadre.
+   Sous 430 px la ligne se replie et chacun reprend toute la largeur. */
+.lettre form{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+@media(max-width:430px){.lettre form{flex-direction:column}
+  /* En colonne, l'axe principal devient la hauteur : sans ce rappel, la
+     base de 230px du champ se lirait comme une hauteur de 230px. Le
+     selecteur passe par .pied-neuf pour peser plus lourd que la regle
+     .lettre input ecrite plus bas : une media query n'ajoute aucun
+     poids, et la regle qui suit l'emporterait. */
+  .pied-neuf .lettre input{flex:0 0 auto}}
+.lettre input{flex:1 1 230px;min-width:0;background:rgba(255,255,255,.07);color:var(--craie);
   border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:15px 18px;
   font:400 .95rem/1 Inter,sans-serif;outline:0;transition:border-color .3s}
 .lettre input::placeholder{color:rgba(255,255,255,.45)}
 .lettre input:focus{border-color:rgba(255,255,255,.55)}
-.lettre button{border:0;border-radius:6px;padding:15px 18px;cursor:pointer;
+.lettre button{flex:0 0 auto;border:0;border-radius:6px;padding:15px 22px;cursor:pointer;
   background:rgba(255,255,255,.14);color:var(--craie);
   font:500 .95rem/1 Inter,sans-serif;transition:background .25s}
 .lettre button:hover{background:rgba(255,255,255,.24)}
