@@ -91,7 +91,20 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .f[aria-pressed="true"]{background:var(--vert);border-color:var(--vert);color:var(--craie)}
 
 /* ---- une ligne de traite ---------------------------------------- */
-.liste{border-top:1px solid var(--gris-chaud);margin-bottom:clamp(44px,5vw,70px)}
+.liste{border-top:1px solid var(--gris-chaud)}
+
+/* ---- les commandes sous la liste --------------------------------
+   Quand la zone est vide (tout est affiche, ou la recherche tient sur
+   une page), :empty lui laisse la marge basse que .liste portait
+   avant, pour que le bloc ne colle pas au pied de page. */
+.plus{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 clamp(44px,5vw,70px)}
+.plus:empty{margin:0 0 clamp(44px,5vw,70px)}
+.bt-plus,.bt-haut{border-radius:999px;cursor:pointer;padding:12px 22px;
+  font:500 .88rem/1 Inter,sans-serif;transition:background .25s,color .25s}
+.bt-plus{border:1px solid var(--vert);background:var(--vert);color:var(--craie)}
+.bt-plus:hover{background:var(--encre);border-color:var(--encre)}
+.bt-haut{border:1px solid var(--gris-chaud);background:transparent;color:var(--plomb)}
+.bt-haut:hover{background:var(--brume);color:var(--encre)}
 .tt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
   background:transparent;border:0;padding:13px 4px;color:inherit;
   border-bottom:1px solid var(--gris-chaud);transition:background .25s;
@@ -167,9 +180,13 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   padding:clamp(16px,1.8vw,22px) clamp(18px,2.2vw,28px);margin-bottom:clamp(40px,5vw,66px)}
 .appel p{margin:0;font-size:.98rem;color:rgba(255,255,255,.88);max-width:62ch}
 .appel .bt{padding:13px 22px;font-size:.9rem}
-.corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+/* .pied-neuf et pas .corps seul : plusieurs pages posent un
+   <span class="corps"> dans leurs lignes de liste, et la grille du
+   pied s'appliquait a eux. Le titre partait alors dans une seconde
+   colonne, a cote de son etiquette au lieu d'etre dessous. */
+.pied-neuf .corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
   gap:clamp(30px,5vw,80px);padding-bottom:clamp(36px,4vw,56px)}
-@media(max-width:860px){.corps{grid-template-columns:1fr}}
+@media(max-width:860px){.pied-neuf .corps{grid-template-columns:1fr}}
 .colonnes{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,46px)}
 @media(max-width:460px){.colonnes{grid-template-columns:1fr}}
 .colonnes a{display:block;padding:7px 0;font-size:.95rem;color:rgba(255,255,255,.72);
@@ -253,6 +270,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
       <span class="nb" id="nb"></span>
     </div>
     <div class="liste" id="liste"></div>
+    <div class="plus" id="plus"></div>
   </section>
 
 </div>
@@ -326,6 +344,15 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <script>
 const $=s=>document.querySelector(s);
 var seulLisibles=false;
+
+/* --- l'affichage par tranches --------------------------------------
+   PAS : la taille d'une tranche. vus : combien de lignes sont posees.
+   vus repart a PAS des que la recherche ou le filtre change la liste,
+   sinon une recherche qui ne ramene que quatre traites heriterait des
+   trente lignes ouvertes juste avant. rendre(true) le conserve : c'est
+   le seul cas ou l'on ajoute une tranche sans repartir de zero. */
+const PAS=10;
+var vus=PAS;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function surl(t,q){if(!q||q.length<2)return t;let o=t;
   q.split(/\s+/).filter(m=>m.length>2).forEach(m=>{
@@ -333,13 +360,20 @@ function surl(t,q){if(!q||q.length<2)return t;let o=t;
   return o}
 function texteDe(tr){ return tr.txt ? DATA_ENSEIGNEMENTS.find(d=>d.id===tr.txt) : null; }
 
-function rendre(){
+function rendre(garderLaTranche){
+  if(!garderLaTranche) vus=PAS;
   const q=norm($('#q').value.trim());
   let r=TRAITES.filter(t=>!seulLisibles||t.txt);
   if(q.length>1) r=r.filter(t=>norm(t.t).includes(q));
-  $('#nb').textContent=r.length+(r.length>1?' traités':' traité');
-  if(!r.length){$('#liste').innerHTML='<div class="rien">Aucun traité ne porte ce mot.</div>';return}
-  $('#liste').innerHTML=r.map(t=>{
+  /* Dix lignes d'abord, dix de plus a la demande : soixante-douze
+     d'affilee, personne ne les parcourt. */
+  const montres=r.slice(0,vus);
+  $('#nb').textContent = montres.length<r.length
+    ? montres.length+' affichés sur '+r.length
+    : r.length+(r.length>1?' traités':' traité');
+  if(!r.length){$('#liste').innerHTML='<div class="rien">Aucun traité ne porte ce mot.</div>';
+    $('#plus').innerHTML=''; return}
+  $('#liste').innerHTML=montres.map(t=>{
     const d=texteDe(t);
     /* L'ETIQUETTE : le type, puis le poids quand on le connait. Pour un
        traite dont le texte n'est pas encore arrive, on ne peut pas
@@ -353,8 +387,55 @@ function rendre(){
       +'</button>';
   }).join('');
   document.querySelectorAll('.tt.lisible').forEach(b=>b.onclick=()=>ouvrir(b.dataset.id));
+  poserCommandes(r.length);
 }
-$('#q').addEventListener('input',rendre);
+
+/* Les deux boutons sous la liste. Le premier ouvre la tranche suivante
+   et amene la premiere ligne neuve sous l'entete, pour que l'oeil
+   reprenne ou il s'etait arrete. Le second ramene au premier traite :
+   des qu'on a depasse la premiere tranche, le haut de la liste est
+   hors de vue, et rien ne permettait d'y revenir sans remonter a la
+   main. L'entete est fixe et se pose par-dessus la page : sans ce
+   retrait, la ligne visee passerait dessous. Sa hauteur est mesuree au
+   moment du clic plutot qu'ecrite en dur, car elle change selon qu'elle
+   survole la banniere ou le corps de la page, et selon la largeur. */
+function retrait(){
+  const t=document.querySelector('.tete');
+  return (t?t.getBoundingClientRect().height:72)+16;
+}
+function poserCommandes(total){
+  const z=$('#plus');
+  if(total<=PAS){ z.innerHTML=''; return }
+  const reste=total-vus;
+  let h='';
+  if(reste>0){
+    const n=Math.min(PAS,reste);
+    h+='<button class="bt-plus" id="btplus">'
+      +(reste<=PAS ? 'Afficher les '+n+(n>1?' derniers':' dernier')
+                   : 'Afficher '+n+' traités de plus')
+      +'</button>';
+  }
+  if(vus>PAS) h+='<button class="bt-haut" id="bthaut">Revenir au premier traité</button>';
+  z.innerHTML=h;
+
+  const plus=$('#btplus');
+  if(plus) plus.onclick=function(){
+    const premiereNeuve=vus;
+    vus+=PAS;
+    rendre(true);
+    const l=document.querySelectorAll('#liste .tt')[premiereNeuve];
+    if(l) scrollTo({top:l.getBoundingClientRect().top+scrollY-retrait(),behavior:'smooth'});
+  };
+  const haut=$('#bthaut');
+  if(haut) haut.onclick=function(){
+    scrollTo({top:$('#liste').getBoundingClientRect().top+scrollY-retrait(),behavior:'smooth'});
+  };
+}
+/* rendre et pas rendre tout court : addEventListener passe l'evenement
+   en premier argument, et rendre le lirait comme « garde la tranche ».
+   Une recherche effacee serait alors revenue aux 72 lignes ouvertes
+   avant elle, au lieu des dix du depart. */
+$('#q').addEventListener('input',function(){ rendre(); });
 $('#flisible').onclick=function(){
   seulLisibles=!seulLisibles;
   this.setAttribute('aria-pressed',seulLisibles);

@@ -285,9 +285,13 @@ h1,h2,h3,h4,h5{font-family:inherit}
 .appel .bt{padding:13px 22px;font-size:.9rem}
 
 /* 2. les colonnes de liens a gauche, la lettre a droite */
-.corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+/* .pied-neuf et pas .corps seul : plusieurs pages posent un
+   <span class="corps"> dans leurs lignes de liste, et la grille du
+   pied s'appliquait a eux. Le titre partait alors dans une seconde
+   colonne, a cote de son etiquette au lieu d'etre dessous. */
+.pied-neuf .corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
   gap:clamp(30px,5vw,80px);padding-bottom:clamp(36px,4vw,56px)}
-@media(max-width:860px){.corps{grid-template-columns:1fr}}
+@media(max-width:860px){.pied-neuf .corps{grid-template-columns:1fr}}
 .colonnes{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,46px)}
 @media(max-width:460px){.colonnes{grid-template-columns:1fr}}
 .colonnes a{display:block;padding:7px 0;font-size:.95rem;color:rgba(255,255,255,.72);
@@ -480,7 +484,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
       <a class="pil" href="videos.html">
         <svg class="emb" viewBox="0 0 220 200" aria-hidden="true"><path d="M26 65Q40 18 106 20T194 68Q210 126 167 163T55 170Q10 143 26 65Z" fill="#ffd1c2"/><g stroke="#0b2938" stroke-width="7" stroke-linejoin="round"><rect x="32" y="59" width="156" height="100" rx="13" fill="#fff4ec"/><path d="M32 137h156"/><path d="m94 78 0 44 41-22Z" fill="#ff6a3d" stroke="#ff6a3d"/><circle cx="83" cy="137" r="7" fill="#ff6a3d"/></g></svg>
         <h3>Les contenus multimédias</h3>
-        <p>Vidéos, audios, flyers et autres, pour faciliter l’enseignement biblique.</p>
+        <p>Vidéos, audios, visuels et autres, pour faciliter l’enseignement biblique.</p>
       </a>
 
       <div class="pil pil-fait">

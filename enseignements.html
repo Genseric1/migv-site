@@ -217,9 +217,13 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   padding:clamp(16px,1.8vw,22px) clamp(18px,2.2vw,28px);margin-bottom:clamp(40px,5vw,66px)}
 .appel p{margin:0;font-size:.98rem;color:rgba(255,255,255,.88);max-width:62ch}
 .appel .bt{padding:13px 22px;font-size:.9rem}
-.corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+/* .pied-neuf et pas .corps seul : plusieurs pages posent un
+   <span class="corps"> dans leurs lignes de liste, et la grille du
+   pied s'appliquait a eux. Le titre partait alors dans une seconde
+   colonne, a cote de son etiquette au lieu d'etre dessous. */
+.pied-neuf .corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
   gap:clamp(30px,5vw,80px);padding-bottom:clamp(36px,4vw,56px)}
-@media(max-width:860px){.corps{grid-template-columns:1fr}}
+@media(max-width:860px){.pied-neuf .corps{grid-template-columns:1fr}}
 .colonnes{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,46px)}
 @media(max-width:460px){.colonnes{grid-template-columns:1fr}}
 .colonnes a{display:block;padding:7px 0;font-size:.95rem;color:rgba(255,255,255,.72);
