@@ -172,6 +172,13 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
 .art p{font-size:var(--tp);line-height:1.75;margin:0 0 1.15em;color:var(--encre2)}
 .art p.cit{padding-left:20px;border-left:3px solid var(--sable);color:var(--vert)}
+/* Les intertitres de l'original : « 1- IL FAUT FAIRE SILENCE »,
+   « CONCLUSION ». Ils arrivent tout en capitales, on ne les grossit
+   donc pas : du gras, un peu d'air au-dessus, et de l'espace entre
+   les lettres pour que les capitales restent lisibles. */
+.art h3.st{margin:34px 0 12px;font:700 .96rem/1.45 'Poppins',sans-serif;
+  letter-spacing:.04em;color:var(--encre)}
+.art h3.st:first-child{margin-top:0}
 
 /* ---- l'en-tete, le pied, les boutons ---------------------------- */
 /* L'entete n'est JAMAIS transparente ici : .haut est un aplat de
@@ -357,8 +364,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   <article class="art" id="lart"></article>
 </div>
 
-<script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=7"></script>
+<script src="donnees.js?v=19"></script>
+<script src="ressources.js?v=8"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -463,7 +470,6 @@ $('#q').addEventListener('input',function(){ rendre(); });
 if(TRAITES_PARUS.length<10) $('.rech').style.display='none';
 
 /* --- le lecteur --------------------------------------------------- */
-const REF=/((?:[1-3]\s?)?(?:Gn|Ex|Lv|Nb|Dt|Jos|Jg|Rt|Sam|Rois|Ch|Esd|Ne|Est|Jb|Ps|Pr|Ec|Ct|Es|Jr|Lm|Ez|Dan|Os|Jl|Am|Ab|Jon|Mi|Na|Ha|So|Ag|Za|Ml|Mt|Mc|Lc|Jn|Ac|Rom|Cor|Gal|Ep|Ph|Col|Th|Tim|Tit|Phm|Hb|Jc|Pi|Jude|Ap|Hé|Héb)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
 function ouvrir(id){
   const d=DATA_ENSEIGNEMENTS.find(x=>x.id===id); if(!d) return;
   const t=TRAITES.find(x=>x.txt===id);
@@ -471,8 +477,7 @@ function ouvrir(id){
   $('#lart').innerHTML='<div class="th">Traité n° '+t.p+' &middot; '
     +minutesTexte(d.mots)+' min de lecture</div><h2>'+echapper(d.titre)+'</h2>'
     +'<div class="sous">Docteur Théodore Nettaud GUEU. '+d.mots+' mots.</div>'
-    +d.paras.map(p=>'<p class="'+(/^[«"\u201c]/.test(p.trim())?'cit':'')+'">'
-      +p.replace(REF,'<span class="vr">$1</span>')+'</p>').join('');
+    +d.paras.map(rendrePara).join('');
   $('#lect').classList.add('on'); $('#lect').scrollTop=0;
   document.body.style.overflow='hidden';
 }

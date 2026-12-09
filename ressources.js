@@ -182,6 +182,32 @@ function echapper(s){
 /* le temps de lecture : 200 mots a la minute, jamais moins d'une minute */
 function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
 
+/* --- un paragraphe de texte ----------------------------------------
+   Les textes viennent de l'ancien site migv.ci, archive. Chaque entree
+   de paras est un paragraphe, a trois exceptions pres que l'on
+   reconnait ici :
+
+   - celle qui commence par « # » est un INTERTITRE de l'original
+     (« 1- IL FAUT FAIRE SILENCE », « CONCLUSION »). Elle devient un
+     h3 et non un paragraphe : c'est ce qui redonne au texte sa
+     structure, que l'ancienne extraction avait aplatie ;
+   - celle qui s'ouvre par un guillemet est une CITATION biblique. La
+     classe cit la met en retrait ;
+   - partout, REF repere les references de versets, « (Jn. 3:16) », et
+     les enveloppe pour que la feuille de style les distingue.
+
+   Les deux lecteurs du site, textes.html et traites.html, appellent
+   cette seule fonction. Changer le rendu d'un texte se fait donc ici,
+   a un seul endroit. */
+const REF=/((?:[1-3]\s?)?(?:Gn|Ex|Lv|Nb|Dt|Jos|Jg|Rt|Sam|Rois|Ch|Esd|Ne|Est|Jb|Ps|Pr|Ec|Ct|Es|Jr|Lm|Ez|Dan|Os|Jl|Am|Ab|Jon|Mi|Na|Ha|So|Ag|Za|Ml|Mt|Mc|Lc|Jn|Ac|Rom|Cor|Gal|Ep|Ph|Col|Th|Tim|Tit|Phm|Hb|Jc|Pi|Jude|Ap|Hé|Héb)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
+function rendrePara(p){
+  if(p.indexOf('# ')===0) return '<h3 class="st">'+echapper(p.slice(2))+'</h3>';
+  const cite = /^[«"“]/.test(p.trim()) ? 'cit' : '';
+  return '<p class="'+cite+'">'
+    +echapper(p).replace(REF,'<span class="vr" data-r="$1">$1</span>')
+    +'</p>';
+}
+
 /* --- ce qui est en ligne, et ce qui suit ---------------------------
    Les quinze livres et les soixante-douze traites existent tous : ce
    n'est pas leur ecriture qui s'echelonne, c'est leur mise en ligne.
