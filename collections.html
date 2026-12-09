@@ -243,6 +243,16 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
 <script src="ressources.js?v=7"></script>
 <script src="commun.js?v=22"></script>
 <script>
+/* La tuile annoncait « 6 textes · 2 videos ». Les pages de collection
+   etant fermees, ce compte promettait ce que le clic ne donne pas :
+   elle dit « Bientot » tant qu'elles le sont.
+
+   Le compte reel n'est pas supprime, il attend dans compter(). Le jour
+   ou les collections rouvrent, il suffit de remettre compter(s.n) a la
+   place de MOT_ATTENTE, plus bas. Les deux fichiers vont donc de pair :
+   EN_CHANTIER dans collection.html, et cette ligne-ci. */
+const MOT_ATTENTE = 'Bientôt';
+
 /* Les comptes sont CALCULES a partir des donnees, jamais ecrits a la
    main : ils suivent donc tout ajout de texte ou de video sans qu'on
    ait a y penser. Le jour ou les traites et les livres arriveront, il
@@ -264,7 +274,7 @@ document.getElementById('grille').innerHTML=SUJETS.map(s=>
     +'<span class="dedans">'
       +'<h2>'+echapper(s.n)+'</h2>'
       +'<span class="ligne">'+echapper(s.ligne)+'</span>'
-      +'<span class="cpt">'+compter(s.n)+'</span>'
+      +'<span class="cpt">'+MOT_ATTENTE+'</span>'
     +'</span>'
   +'</span></a>').join('');
 
