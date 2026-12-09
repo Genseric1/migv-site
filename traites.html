@@ -345,14 +345,16 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 const $=s=>document.querySelector(s);
 var seulLisibles=false;
 
-/* --- l'affichage par tranches --------------------------------------
-   PAS : la taille d'une tranche. vus : combien de lignes sont posees.
-   vus repart a PAS des que la recherche ou le filtre change la liste,
-   sinon une recherche qui ne ramene que quatre traites heriterait des
-   trente lignes ouvertes juste avant. rendre(true) le conserve : c'est
-   le seul cas ou l'on ajoute une tranche sans repartir de zero. */
+/* --- l'affichage par pages -----------------------------------------
+   PAS : le nombre de traites par page. page : laquelle est ouverte,
+   comptee a partir de zero. On remplace, on n'empile pas : la page 2
+   montre les traites 11 a 20 et fait disparaitre les dix premiers.
+   page revient a zero des que la recherche ou le filtre change la
+   liste, sinon une recherche ramenant quatre traites s'ouvrirait sur
+   une page 4 vide. rendre(true) la conserve : c'est le seul cas ou
+   l'on change de page sans repartir du debut. */
 const PAS=10;
-var vus=PAS;
+var page=0;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function surl(t,q){if(!q||q.length<2)return t;let o=t;
   q.split(/\s+/).filter(m=>m.length>2).forEach(m=>{
@@ -360,16 +362,20 @@ function surl(t,q){if(!q||q.length<2)return t;let o=t;
   return o}
 function texteDe(tr){ return tr.txt ? DATA_ENSEIGNEMENTS.find(d=>d.id===tr.txt) : null; }
 
-function rendre(garderLaTranche){
-  if(!garderLaTranche) vus=PAS;
+function rendre(garderLaPage){
+  if(!garderLaPage) page=0;
   const q=norm($('#q').value.trim());
   let r=TRAITES.filter(t=>!seulLisibles||t.txt);
   if(q.length>1) r=r.filter(t=>norm(t.t).includes(q));
-  /* Dix lignes d'abord, dix de plus a la demande : soixante-douze
-     d'affilee, personne ne les parcourt. */
-  const montres=r.slice(0,vus);
-  $('#nb').textContent = montres.length<r.length
-    ? montres.length+' affichés sur '+r.length
+  /* Dix traites a la fois : soixante-douze d'affilee, personne ne les
+     parcourt. Si un filtre a reduit la liste sous la page ouverte, on
+     revient a la premiere plutot que d'afficher du vide. */
+  const pages=Math.max(1,Math.ceil(r.length/PAS));
+  if(page>=pages) page=0;
+  const debut=page*PAS;
+  const montres=r.slice(debut,debut+PAS);
+  $('#nb').textContent = r.length>PAS
+    ? (debut+1)+' à '+(debut+montres.length)+' sur '+r.length
     : r.length+(r.length>1?' traités':' traité');
   if(!r.length){$('#liste').innerHTML='<div class="rien">Aucun traité ne porte ce mot.</div>';
     $('#plus').innerHTML=''; return}
@@ -392,10 +398,8 @@ function rendre(garderLaTranche){
 
 /* Les deux boutons sous la liste. Le premier ouvre la tranche suivante
    et amene la premiere ligne neuve sous l'entete, pour que l'oeil
-   reprenne ou il s'etait arrete. Le second ramene au premier traite :
-   des qu'on a depasse la premiere tranche, le haut de la liste est
-   hors de vue, et rien ne permettait d'y revenir sans remonter a la
-   main. L'entete est fixe et se pose par-dessus la page : sans ce
+   reprenne au premier traite de la page neuve. Le second ramene a la
+   premiere page. L'entete est fixe et se pose par-dessus la page : sans ce
    retrait, la ligne visee passerait dessous. Sa hauteur est mesuree au
    moment du clic plutot qu'ecrite en dur, car elle change selon qu'elle
    survole la banniere ou le corps de la page, et selon la largeur. */
@@ -403,38 +407,35 @@ function retrait(){
   const t=document.querySelector('.tete');
   return (t?t.getBoundingClientRect().height:72)+16;
 }
+function hautDeListe(){
+  scrollTo({top:$('#liste').getBoundingClientRect().top+scrollY-retrait(),
+            behavior:'smooth'});
+}
 function poserCommandes(total){
   const z=$('#plus');
   if(total<=PAS){ z.innerHTML=''; return }
-  const reste=total-vus;
+  const reste=total-(page+1)*PAS;
   let h='';
   if(reste>0){
     const n=Math.min(PAS,reste);
     h+='<button class="bt-plus" id="btplus">'
       +(reste<=PAS ? 'Afficher les '+n+(n>1?' derniers':' dernier')
-                   : 'Afficher '+n+' traités de plus')
+                   : 'Afficher les '+n+' suivants')
       +'</button>';
   }
-  if(vus>PAS) h+='<button class="bt-haut" id="bthaut">Revenir au premier traité</button>';
+  if(page>0) h+='<button class="bt-haut" id="bthaut">Revenir aux '
+    +PAS+' premiers</button>';
   z.innerHTML=h;
 
   const plus=$('#btplus');
-  if(plus) plus.onclick=function(){
-    const premiereNeuve=vus;
-    vus+=PAS;
-    rendre(true);
-    const l=document.querySelectorAll('#liste .tt')[premiereNeuve];
-    if(l) scrollTo({top:l.getBoundingClientRect().top+scrollY-retrait(),behavior:'smooth'});
-  };
+  if(plus) plus.onclick=function(){ page++; rendre(true); hautDeListe(); };
   const haut=$('#bthaut');
-  if(haut) haut.onclick=function(){
-    scrollTo({top:$('#liste').getBoundingClientRect().top+scrollY-retrait(),behavior:'smooth'});
-  };
+  if(haut) haut.onclick=function(){ page=0; rendre(true); hautDeListe(); };
 }
-/* rendre et pas rendre tout court : addEventListener passe l'evenement
-   en premier argument, et rendre le lirait comme « garde la tranche ».
-   Une recherche effacee serait alors revenue aux 72 lignes ouvertes
-   avant elle, au lieu des dix du depart. */
+/* Une fonction enveloppe, et pas rendre directement : addEventListener
+   passe l'evenement en premier argument, que rendre lirait comme
+   « garde la page ». Une recherche effacee serait alors restee sur la
+   page ouverte avant elle, au lieu de revenir a la premiere. */
 $('#q').addEventListener('input',function(){ rendre(); });
 $('#flisible').onclick=function(){
   seulLisibles=!seulLisibles;
