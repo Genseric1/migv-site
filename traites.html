@@ -125,6 +125,28 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 @media(max-width:560px){.tt .etat{display:none}}
 .rien{padding:38px 4px;color:var(--plomb)}
 
+/* ---- ce qui n'est pas encore paru --------------------------------
+   Trois titres rendus illisibles au flou, et le compte du reste. Ce
+   n'est pas un verrou : le titre est dans le code de la page, et le
+   flou se retire d'un trait de style. C'est une vitrine depolie, pas
+   un coffre. aria-hidden et inert pour qu'un lecteur d'ecran ou la
+   tabulation ne butent pas sur du texte donne pour illisible. */
+.venir{border-top:1px solid var(--gris-chaud);padding-top:26px;
+  margin-bottom:clamp(44px,5vw,70px)}
+.venir .tit{margin:0 0 4px;font:600 1rem/1.3 Inter,sans-serif;color:var(--encre)}
+.venir .dit{margin:0 0 18px;color:var(--plomb);font-size:.95rem}
+.vl{display:flex;align-items:center;gap:16px;padding:13px 4px;
+  border-bottom:1px solid var(--gris-chaud)}
+.vl .no{flex:none;width:34px;text-align:right;font:500 .84rem/1 Inter,sans-serif;
+  color:var(--gris-chaud)}
+.vl .fl{filter:blur(5px);user-select:none;color:var(--plomb);
+  font-size:1rem;line-height:1.35;font-weight:600}
+.vl .etat{flex:none;margin-left:auto;font:500 .76rem/1 Inter,sans-serif;
+  border-radius:999px;padding:6px 12px;white-space:nowrap;
+  background:var(--gris-chaud);color:var(--plomb)}
+@media(max-width:560px){.vl .etat{display:none}}
+.venir .reste{margin:18px 0 0;color:var(--plomb);font-size:.95rem}
+
 /* ---- le lecteur de texte ----------------------------------------- */
 .jauge{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
   background:var(--vert);transition:width .15s linear}
@@ -256,9 +278,9 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="wrap">
 
   <section class="bloc">
-    <h2 class="t2">La liste du ministère</h2>
-    <p class="quoi">Le pasteur précise que cette liste n'est pas exhaustive et
-    qu'elle est donnée à titre indicatif.</p>
+    <h2 class="t2">Les traités parus</h2>
+    <p class="quoi">Le ministère les publie au fur et à mesure. Ceux qui sont
+    ici se lisent en entier, tout de suite.</p>
 
     <div class="barre">
       <label class="rech">
@@ -266,11 +288,11 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
         <input id="q" type="search" placeholder="La dîme, le salut, le royaume…" autocomplete="off"
                aria-label="Chercher un traité">
       </label>
-      <button class="f" id="flisible" aria-pressed="false">Lisibles en ligne</button>
       <span class="nb" id="nb"></span>
     </div>
     <div class="liste" id="liste"></div>
     <div class="plus" id="plus"></div>
+    <div class="venir" id="venir"></div>
   </section>
 
 </div>
@@ -339,11 +361,10 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=5"></script>
+<script src="ressources.js?v=6"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
-var seulLisibles=false;
 
 /* --- l'affichage par pages -----------------------------------------
    PAS : le nombre de traites par page. page : laquelle est ouverte,
@@ -365,7 +386,10 @@ function texteDe(tr){ return tr.txt ? DATA_ENSEIGNEMENTS.find(d=>d.id===tr.txt) 
 function rendre(garderLaPage){
   if(!garderLaPage) page=0;
   const q=norm($('#q').value.trim());
-  let r=TRAITES.filter(t=>!seulLisibles||t.txt);
+  /* TRAITES_PARUS et non TRAITES : le ministere ne veut pas d'un
+     catalogue de titres qu'on ne peut pas ouvrir. Les autres sont
+     annonces plus bas, sans etre listes. */
+  let r=TRAITES_PARUS;
   if(q.length>1) r=r.filter(t=>norm(t.t).includes(q));
   /* Dix traites a la fois : soixante-douze d'affilee, personne ne les
      parcourt. Si un filtre a reduit la liste sous la page ouverte, on
@@ -381,15 +405,14 @@ function rendre(garderLaPage){
     $('#plus').innerHTML=''; return}
   $('#liste').innerHTML=montres.map(t=>{
     const d=texteDe(t);
-    /* L'ETIQUETTE : le type, puis le poids quand on le connait. Pour un
-       traite dont le texte n'est pas encore arrive, on ne peut pas
-       annoncer un temps de lecture : on dit simplement ce qu'il est. */
-    const etq=d ? 'Traité &middot; '+minutesTexte(d.mots)+' min de lecture' : 'Traité';
-    return '<button class="tt'+(d?' lisible':'')+'"'+(d?' data-id="'+t.txt+'"':' disabled')+'>'
-      +'<span class="no">'+t.n+'</span>'
-      +'<span class="corps"><span class="etq">'+etq+'</span>'
+    /* Le numero affiche est t.p, celui de la parution, et non t.n,
+       celui du recueil du ministere : voir ressources.js. */
+    return '<button class="tt lisible" data-id="'+t.txt+'">'
+      +'<span class="no">'+t.p+'</span>'
+      +'<span class="corps"><span class="etq">Traité &middot; '
+      +minutesTexte(d.mots)+' min de lecture</span>'
       +'<h3>'+surl(echapper(t.t),q)+'</h3></span>'
-      +'<span class="etat '+(d?'ok':'att')+'">'+(d?'Lire':'Texte à venir')+'</span>'
+      +'<span class="etat ok">Lire</span>'
       +'</button>';
   }).join('');
   document.querySelectorAll('.tt.lisible').forEach(b=>b.onclick=()=>ouvrir(b.dataset.id));
@@ -437,11 +460,10 @@ function poserCommandes(total){
    « garde la page ». Une recherche effacee serait alors restee sur la
    page ouverte avant elle, au lieu de revenir a la premiere. */
 $('#q').addEventListener('input',function(){ rendre(); });
-$('#flisible').onclick=function(){
-  seulLisibles=!seulLisibles;
-  this.setAttribute('aria-pressed',seulLisibles);
-  rendre();
-};
+/* Sous dix traites en ligne, une barre de recherche sonne faux : on
+   ne cherche pas dans cinq lignes qu'on voit toutes. Elle revient
+   d'elle-meme des le dixieme traite publie. */
+if(TRAITES_PARUS.length<10) $('.rech').style.display='none';
 
 /* --- le lecteur --------------------------------------------------- */
 const REF=/((?:[1-3]\s?)?(?:Gn|Ex|Lv|Nb|Dt|Jos|Jg|Rt|Sam|Rois|Ch|Esd|Ne|Est|Jb|Ps|Pr|Ec|Ct|Es|Jr|Lm|Ez|Dan|Os|Jl|Am|Ab|Jon|Mi|Na|Ha|So|Ag|Za|Ml|Mt|Mc|Lc|Jn|Ac|Rom|Cor|Gal|Ep|Ph|Col|Th|Tim|Tit|Phm|Hb|Jc|Pi|Jude|Ap|Hé|Héb)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
@@ -449,7 +471,7 @@ function ouvrir(id){
   const d=DATA_ENSEIGNEMENTS.find(x=>x.id===id); if(!d) return;
   const t=TRAITES.find(x=>x.txt===id);
   $('#lti').textContent=d.titre;
-  $('#lart').innerHTML='<div class="th">Traité n° '+t.n+' &middot; '
+  $('#lart').innerHTML='<div class="th">Traité n° '+t.p+' &middot; '
     +minutesTexte(d.mots)+' min de lecture</div><h2>'+echapper(d.titre)+'</h2>'
     +'<div class="sous">Docteur Théodore Nettaud GUEU. '+d.mots+' mots.</div>'
     +d.paras.map(p=>'<p class="'+(/^[«"\u201c]/.test(p.trim())?'cit':'')+'">'
@@ -464,6 +486,34 @@ $('#lect').addEventListener('scroll',e=>{const el=e.target,h=el.scrollHeight-el.
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#fermer').click()});
 
 rendre();
+
+/* --- ce qui n'est pas encore paru ----------------------------------
+   APERCU : combien de titres on laisse deviner. Trois suffisent a dire
+   « il en vient d'autres » sans faire un mur de cartes floues. Ils sont
+   pris dans l'ordre du recueil du ministere, et non au hasard : le
+   meme visiteur revoit les memes, la page ne clignote pas d'une visite
+   a l'autre.
+
+   Le flou est une vitrine depolie, pas un coffre : le titre reste dans
+   le code de la page. On n'y met donc rien qui doive rester secret.  */
+const APERCU=3;
+(function paraitre(){
+  const z=$('#venir'), total=TRAITES_A_VENIR.length;
+  if(!total){ z.innerHTML=''; return }
+  const montres=TRAITES_A_VENIR.slice(0,APERCU);
+  const reste=total-montres.length;
+  z.innerHTML='<p class="tit">La suite est en préparation</p>'
+    +'<p class="dit">Le ministère publie ses traités au fur et à mesure. '
+    +'En voici les prochains.</p>'
+    +montres.map(function(t,i){
+       return '<div class="vl" aria-hidden="true">'
+         +'<span class="no">'+(TRAITES_PARUS.length+i+1)+'</span>'
+         +'<span class="fl">'+echapper(t.t)+'</span>'
+         +'<span class="etat">À paraître</span></div>';
+     }).join('')
+    +(reste ? '<p class="reste">Et '+reste+' autres traités à paraître.</p>'
+            : '');
+})();
 
 var tete=document.querySelector('.tete'),
     pied=document.querySelector('.pied-neuf'),

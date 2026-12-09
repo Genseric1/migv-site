@@ -90,6 +90,21 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .bt-plus:hover{background:var(--encre);border-color:var(--encre)}
 .bt-haut{border:1px solid var(--gris-chaud);background:transparent;color:var(--plomb)}
 .bt-haut:hover{background:var(--brume);color:var(--encre)}
+
+/* ---- ce qui n'est pas encore paru --------------------------------
+   Trois couvertures rendues illisibles au flou, et le compte du reste.
+   Ce n'est pas un verrou : le titre est dans le code de la page, et le
+   flou se retire d'un trait de style. C'est une vitrine depolie, pas
+   un coffre. aria-hidden pour qu'un lecteur d'ecran ne lise pas a voix
+   haute un texte donne pour illisible. */
+.venir{border-top:1px solid var(--gris-chaud);padding-top:26px;
+  margin-bottom:clamp(44px,5vw,70px)}
+.venir .tit{margin:0 0 4px;font:600 1rem/1.3 Inter,sans-serif;color:var(--encre)}
+.venir .dit{margin:0 0 18px;color:var(--plomb);font-size:.95rem}
+.venir .reste{margin:18px 0 0;color:var(--plomb);font-size:.95rem}
+.lv.flou{background:var(--brume)}
+.lv.flou h3{filter:blur(5px);user-select:none;color:var(--plomb)}
+.lv.flou .etat{color:var(--plomb)}
 .lv{display:flex;flex-direction:column;justify-content:space-between;
   min-height:210px;border-radius:12px;padding:20px 19px;color:inherit;
   background:var(--brume);transition:transform .35s var(--ease)}
@@ -201,10 +216,13 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 <div class="wrap">
   <section class="bloc">
-    <h2 class="t2">La bibliographie</h2>
+    <h2 class="t2">Les livres parus</h2>
+    <p class="quoi">Le ministère les publie au fur et à mesure. Ceux qui
+    sont ici se téléchargent en entier, tout de suite.</p>
     <p class="compte" id="nb"></p>
     <div class="grille" id="grille"></div>
     <div class="plus" id="plus"></div>
+    <div class="venir" id="venir"></div>
   </section>
 </div>
 
@@ -263,7 +281,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   </div>
 </footer>
 
-<script src="ressources.js?v=5"></script>
+<script src="ressources.js?v=6"></script>
 <script src="commun.js?v=22"></script>
 <script>
 /* --- la bibliographie par pages de cinq ----------------------------
@@ -278,22 +296,49 @@ var page=0;
    reel. Pour un livre que nous n'avons pas encore, annoncer un nombre
    de pages serait une invention : on n'annonce rien. */
 function rendreLivres(){
+  /* LIVRES_PARUS et non LIVRES : le ministere ne veut pas d'une
+     bibliographie de titres qu'on ne peut pas ouvrir. Les autres sont
+     annonces plus bas, sans etre listes. Le numero affiche est l.p,
+     celui de la parution, et non l.n, celui du recueil du ministere :
+     voir ressources.js. */
   const debut=page*PAS;
-  const montres=LIVRES.slice(debut,debut+PAS);
-  document.getElementById('nb').textContent = LIVRES.length>PAS
-    ? (debut+1)+' à '+(debut+montres.length)+' sur '+LIVRES.length
-    : LIVRES.length+(LIVRES.length>1?' livres':' livre');
-  document.getElementById('grille').innerHTML=montres.map(l=>{
-    const d=!!l.pdf;
-    const corps='<div><span class="etq">Livre n° '+l.n+(d?' &middot; PDF':'')+'</span>'
-      +'<h3>'+echapper(l.t)+'</h3></div>'
-      +'<span class="etat">'+(d?'Ouvrir le livre <span>&rarr;</span>':'Fichier à venir')+'</span>';
-    return d
-      ? '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'+corps+'</a>'
-      : '<div class="lv">'+corps+'</div>';
-  }).join('');
+  const montres=LIVRES_PARUS.slice(debut,debut+PAS);
+  document.getElementById('nb').textContent = LIVRES_PARUS.length>PAS
+    ? (debut+1)+' à '+(debut+montres.length)+' sur '+LIVRES_PARUS.length
+    : LIVRES_PARUS.length+(LIVRES_PARUS.length>1?' livres':' livre');
+  document.getElementById('grille').innerHTML=montres.map(l=>
+    '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'
+    +'<div><span class="etq">Livre n° '+l.p+' &middot; PDF</span>'
+    +'<h3>'+echapper(l.t)+'</h3></div>'
+    +'<span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>'
+  ).join('');
   poserCommandes();
 }
+
+/* --- ce qui n'est pas encore paru ----------------------------------
+   APERCU : combien de titres on laisse deviner. Trois suffisent a dire
+   « il en vient d'autres » sans faire un mur de cartes floues. Ils sont
+   pris dans l'ordre du recueil du ministere, et non au hasard : le
+   meme visiteur revoit les memes d'une visite a l'autre. */
+const APERCU=3;
+(function paraitre(){
+  const z=document.getElementById('venir'), total=LIVRES_A_VENIR.length;
+  if(!total){ z.innerHTML=''; return }
+  const montres=LIVRES_A_VENIR.slice(0,APERCU);
+  const reste=total-montres.length;
+  z.innerHTML='<p class="tit">La suite est en préparation</p>'
+    +'<p class="dit">Le ministère publie ses livres au fur et à mesure. '
+    +'En voici les prochains.</p>'
+    +'<div class="grille">'
+    +montres.map(function(l,i){
+       return '<div class="lv flou" aria-hidden="true">'
+         +'<div><span class="etq">Livre n° '+(LIVRES_PARUS.length+i+1)+'</span>'
+         +'<h3>'+echapper(l.t)+'</h3></div>'
+         +'<span class="etat">À paraître</span></div>';
+     }).join('')
+    +'</div>'
+    +(reste ? '<p class="reste">Et '+reste+' autres livres à paraître.</p>' : '');
+})();
 
 /* L'entete est fixe et se pose par-dessus la page : sans ce retrait, la
    premiere carte visee passerait dessous. Sa hauteur est mesuree au
@@ -307,8 +352,8 @@ function hautDeGrille(){
 }
 function poserCommandes(){
   const z=document.getElementById('plus');
-  if(LIVRES.length<=PAS){ z.innerHTML=''; return }
-  const reste=LIVRES.length-(page+1)*PAS;
+  if(LIVRES_PARUS.length<=PAS){ z.innerHTML=''; return }
+  const reste=LIVRES_PARUS.length-(page+1)*PAS;
   let h='';
   if(reste>0){
     const n=Math.min(PAS,reste);

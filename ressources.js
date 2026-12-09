@@ -62,10 +62,10 @@ const LIVRES=[
  {n:4,t:"Le salut présent et le salut futur"},
  {n:5,t:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?"},
  {n:6,t:"Le testament de Dieu pour les nations"},
- {n:7,t:"Les aspects visibles et invisibles de Dieu",
+ {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",
   pdf:'documents/les-aspects-de-dieu.pdf'},
  {n:8,t:"Le chrétien et la tradition"},
- {n:9,t:"Le temps avant les temps des nations",pdf:'documents/le-temps-avant-les-temps-des-nations.pdf'},
+ {n:9,p:2,t:"Le temps avant les temps des nations",pdf:'documents/le-temps-avant-les-temps-des-nations.pdf'},
  {n:10,t:"L'Ekklésia de Dieu"},
  {n:11,t:"Le royaume de Dieu est proche"},
  {n:12,t:"La prière par le silence"},
@@ -106,20 +106,20 @@ const TRAITES=[
  {n:12,t:"Le salut y parvenir ?"},
  {n:13,t:"La grâce a surabondé"},
  {n:14,t:"Les bénéfices du salut"},
- {n:15,t:"Peut-on perdre le salut ?",txt:'peut-on-perdre-le-salut'},
+ {n:15,p:1,t:"Peut-on perdre le salut ?",txt:'peut-on-perdre-le-salut'},
  {n:16,t:"L'évangile le vrai"},
  {n:17,t:"La justification une bénédiction"},
- {n:18,t:"La régénération une métamorphose",txt:'la-r-g-n-ration'},
+ {n:18,p:2,t:"La régénération une métamorphose",txt:'la-r-g-n-ration'},
  {n:19,t:"La repentance pourquoi ?"},
  {n:20,t:"Réconciliation en Christ"},
  {n:21,t:"L'homme naturel"},
  {n:22,t:"La nouvelle créature"},
  {n:23,t:"Le chrétien charnel"},
  {n:24,t:"Recréés pour vaincre"},
- {n:25,t:"Dans le monde mais pas du monde",txt:'dans-le-monde-mais-pas-du-monde'},
+ {n:25,p:3,t:"Dans le monde mais pas du monde",txt:'dans-le-monde-mais-pas-du-monde'},
  {n:26,t:"La perfection en Christ"},
- {n:27,t:"Aux pieds du Seigneur",txt:'aux-pieds-du-seigneur'},
- {n:28,t:"La prière par le silence",txt:'la-pri-re-par-le-silence'},
+ {n:27,p:4,t:"Aux pieds du Seigneur",txt:'aux-pieds-du-seigneur'},
+ {n:28,p:5,t:"La prière par le silence",txt:'la-pri-re-par-le-silence'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
@@ -181,3 +181,28 @@ function echapper(s){
 }
 /* le temps de lecture : 200 mots a la minute, jamais moins d'une minute */
 function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
+
+/* --- ce qui parait, et ce qui vient ---------------------------------
+   Le ministere publie progressivement, et ne veut pas d'un catalogue
+   de titres qu'on ne peut pas ouvrir. Ne paraissent donc sur le site
+   que les traites dont le texte est en ligne et les livres dont le
+   fichier nous a ete remis. Ils portent le champ p : leur numero
+   d'ordre de PARUTION.
+
+   Ce numero ne bouge jamais. Un traite publie plus tard prend le
+   suivant et ne decale pas ceux d'avant, de sorte que « le traite
+   n° 3 » designe toujours le meme texte, meme dans deux ans. C'est la
+   raison d'etre de ce champ : numeroter 1, 2, 3 dans l'ordre de la
+   liste du recueil aurait decale tout le monde a chaque parution.
+
+   n reste le numero du recueil du ministere. Il ne s'affiche nulle
+   part : il sert au ministere a retrouver un traite dans ses papiers.
+
+   Pour publier un traite : lui donner le p suivant, et son txt. Pour
+   publier un livre : lui donner le p suivant, et son pdf. Rien
+   d'autre a toucher, les pages se mettent a jour seules.          */
+const PAR_PARUTION    = (a,b) => a.p - b.p;
+const TRAITES_PARUS   = TRAITES.filter(t => t.p).sort(PAR_PARUTION);
+const LIVRES_PARUS    = LIVRES.filter(l => l.p).sort(PAR_PARUTION);
+const TRAITES_A_VENIR = TRAITES.filter(t => !t.p);
+const LIVRES_A_VENIR  = LIVRES.filter(l => !l.p);

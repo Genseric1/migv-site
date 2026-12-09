@@ -77,6 +77,8 @@
 .ov:hover{transform:translateY(-4px)}
 .ov .nb{font:600 2rem/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--encre)}
 .ov h3{margin:5px 0 0;font-size:1.04rem;color:var(--encre)}
+.ov .enl{display:block;margin-top:3px;font:500 .82rem/1.3 Inter,sans-serif;
+  color:var(--plomb)}
 .ov p{margin:6px 0 0;font-size:.93rem;color:var(--terre)}
 .ov .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
   font:600 .85rem/1 Inter,sans-serif;color:var(--vert)}
@@ -156,21 +158,27 @@
 
 <footer class="pied-neuf"></footer>
 
-<script src="ressources.js?v=5"></script>
+<script src="ressources.js?v=6"></script>
 <script src="commun.js?v=22"></script>
 <script src="refonte.js?v=6"></script>
 <script>
 /* Les nombres sont comptes sur les listes, jamais ecrits a la main :
    le jour ou un livre s'ajoute dans ressources.js, cette page se met
-   a jour toute seule. */
+   a jour toute seule.
+
+   Le grand nombre est celui de l'oeuvre : quinze livres ecrits,
+   soixante-douze traites rediges. La ligne dessous dit combien sont
+   en ligne aujourd'hui. Sans elle, « 15 Livres » menerait a une page
+   qui en montre deux, et le visiteur croirait a une erreur. */
+const enLigne = n => n ? '<span class="enl">' + n + ' en ligne</span>' : '';
 document.getElementById('oeuvre').innerHTML =
   '<a class="ov" href="livres.html">'
   + '<div><div class="nb">' + LIVRES.length + '</div><h3>Livres</h3>'
-  + '</div>'
+  + enLigne(LIVRES_PARUS.length) + '</div>'
   + '<span class="go">Voir la bibliographie <span>&rarr;</span></span></a>'
   + '<a class="ov" href="traites.html">'
   + '<div><div class="nb">' + TRAITES.length + '</div><h3>Traités</h3>'
-  + '</div>'
+  + enLigne(TRAITES_PARUS.length) + '</div>'
   + '<span class="go">Voir la liste <span>&rarr;</span></span></a>'
   + '<a class="ov" href="videos.html">'
   + '<div><div class="nb">' + VIDS.length + '</div><h3>Vidéos</h3>'

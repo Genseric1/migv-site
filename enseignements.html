@@ -363,14 +363,20 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 
 <script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=5"></script>
+<script src="ressources.js?v=6"></script>
 <script src="commun.js?v=22"></script>
 <script>
 /* Cette page n'a plus qu'un role : mener aux traites ou aux livres.
    Les deux comptes sont calcules sur les listes, jamais ecrits a la
-   main : un livre ajoute dans ressources.js se voit ici tout seul. */
-document.getElementById('cpt-tr').textContent = TRAITES.length + ' traités';
-document.getElementById('cpt-lv').textContent = LIVRES.length + ' livres';
+   main : un livre publie dans ressources.js se voit ici tout seul.
+
+   TRAITES_PARUS et LIVRES_PARUS, et non TRAITES et LIVRES : la tuile
+   doit annoncer ce que la page d'en face montre vraiment. Annoncer
+   soixante-douze traites pour en ouvrir cinq serait une promesse que
+   le clic dement aussitot. */
+const accord = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '') + ' en ligne';
+document.getElementById('cpt-tr').textContent = accord(TRAITES_PARUS.length, 'traité');
+document.getElementById('cpt-lv').textContent = accord(LIVRES_PARUS.length, 'livre');
 
 /* commun.js saute volontairement un entete marque "clair" : la page
    decide elle-meme quand il se pose. */
