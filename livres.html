@@ -67,7 +67,29 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 /* ---- la grille des livres --------------------------------------- */
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));
-  gap:clamp(14px,1.8vw,22px);margin-bottom:clamp(44px,5vw,70px)}
+  gap:clamp(14px,1.8vw,22px)}
+/* Une page, une rangee de cinq. Le conteneur est plafonne a 1100 px,
+   si bien qu'au-dela de 1180 px la carte reste large de 183 a 190 px :
+   « Symphonie de la grace : Le dessein de Dieu pour les nations », le
+   plus long des quinze titres avec cinquante-neuf signes, y tient en
+   quatre lignes sans deborder de la carte. Sous 1180 px la grille
+   reprend son remplissage automatique et la page de cinq se repartit
+   sur deux rangees, plutot que de serrer les titres davantage. */
+@media(min-width:1180px){.grille{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.compte{margin:0 0 clamp(14px,1.8vw,20px);font:500 .8rem/1 Inter,sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--plomb)}
+
+/* ---- les commandes sous la grille -------------------------------
+   Quand la zone est vide, :empty lui laisse la marge basse que la
+   grille portait avant, pour que le bloc ne colle pas au pied. */
+.plus{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 clamp(44px,5vw,70px)}
+.plus:empty{margin:0 0 clamp(44px,5vw,70px)}
+.bt-plus,.bt-haut{border-radius:999px;cursor:pointer;padding:12px 22px;
+  font:500 .88rem/1 Inter,sans-serif;transition:background .25s,color .25s}
+.bt-plus{border:1px solid var(--vert);background:var(--vert);color:var(--craie)}
+.bt-plus:hover{background:var(--encre);border-color:var(--encre)}
+.bt-haut{border:1px solid var(--gris-chaud);background:transparent;color:var(--plomb)}
+.bt-haut:hover{background:var(--brume);color:var(--encre)}
 .lv{display:flex;flex-direction:column;justify-content:space-between;
   min-height:210px;border-radius:12px;padding:20px 19px;color:inherit;
   background:var(--brume);transition:transform .35s var(--ease)}
@@ -180,7 +202,9 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="wrap">
   <section class="bloc">
     <h2 class="t2">La bibliographie</h2>
+    <p class="compte" id="nb"></p>
     <div class="grille" id="grille"></div>
+    <div class="plus" id="plus"></div>
   </section>
 </div>
 
@@ -242,18 +266,66 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <script src="ressources.js?v=5"></script>
 <script src="commun.js?v=22"></script>
 <script>
+/* --- la bibliographie par pages de cinq ----------------------------
+   PAS : le nombre de livres par page. page : laquelle est ouverte,
+   comptee a partir de zero. On remplace, on n'empile pas : la page 2
+   montre les livres 6 a 10 et fait disparaitre les cinq premiers.
+   Meme fonctionnement que la liste des traites, a la taille pres. */
+const PAS=5;
+var page=0;
+
 /* L'etiquette porte le type et, quand le fichier existe, son poids
    reel. Pour un livre que nous n'avons pas encore, annoncer un nombre
    de pages serait une invention : on n'annonce rien. */
-document.getElementById('grille').innerHTML=LIVRES.map(l=>{
-  const d=!!l.pdf;
-  const corps='<div><span class="etq">Livre n° '+l.n+(d?' &middot; PDF':'')+'</span>'
-    +'<h3>'+echapper(l.t)+'</h3></div>'
-    +'<span class="etat">'+(d?'Ouvrir le livre <span>&rarr;</span>':'Fichier à venir')+'</span>';
-  return d
-    ? '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'+corps+'</a>'
-    : '<div class="lv">'+corps+'</div>';
-}).join('');
+function rendreLivres(){
+  const debut=page*PAS;
+  const montres=LIVRES.slice(debut,debut+PAS);
+  document.getElementById('nb').textContent = LIVRES.length>PAS
+    ? (debut+1)+' à '+(debut+montres.length)+' sur '+LIVRES.length
+    : LIVRES.length+(LIVRES.length>1?' livres':' livre');
+  document.getElementById('grille').innerHTML=montres.map(l=>{
+    const d=!!l.pdf;
+    const corps='<div><span class="etq">Livre n° '+l.n+(d?' &middot; PDF':'')+'</span>'
+      +'<h3>'+echapper(l.t)+'</h3></div>'
+      +'<span class="etat">'+(d?'Ouvrir le livre <span>&rarr;</span>':'Fichier à venir')+'</span>';
+    return d
+      ? '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'+corps+'</a>'
+      : '<div class="lv">'+corps+'</div>';
+  }).join('');
+  poserCommandes();
+}
+
+/* L'entete est fixe et se pose par-dessus la page : sans ce retrait, la
+   premiere carte visee passerait dessous. Sa hauteur est mesuree au
+   moment du clic plutot qu'ecrite en dur, car elle change selon
+   qu'elle survole la banniere ou le corps de la page. */
+function hautDeGrille(){
+  const t=document.querySelector('.tete');
+  const r=(t?t.getBoundingClientRect().height:72)+16;
+  scrollTo({top:document.getElementById('grille').getBoundingClientRect().top
+                +scrollY-r, behavior:'smooth'});
+}
+function poserCommandes(){
+  const z=document.getElementById('plus');
+  if(LIVRES.length<=PAS){ z.innerHTML=''; return }
+  const reste=LIVRES.length-(page+1)*PAS;
+  let h='';
+  if(reste>0){
+    const n=Math.min(PAS,reste);
+    h+='<button class="bt-plus" id="btplus">'
+      +(reste<=PAS ? 'Afficher les '+n+(n>1?' derniers':' dernier')
+                   : 'Afficher les '+n+' suivants')
+      +'</button>';
+  }
+  if(page>0) h+='<button class="bt-haut" id="bthaut">Revenir aux '
+    +PAS+' premiers</button>';
+  z.innerHTML=h;
+  const plus=document.getElementById('btplus');
+  if(plus) plus.onclick=function(){ page++; rendreLivres(); hautDeGrille(); };
+  const haut=document.getElementById('bthaut');
+  if(haut) haut.onclick=function(){ page=0; rendreLivres(); hautDeGrille(); };
+}
+rendreLivres();
 
 var tete=document.querySelector('.tete'),
     pied=document.querySelector('.pied-neuf'),
