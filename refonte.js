@@ -29,6 +29,7 @@ const PIED_COLONNES = [
    [['enseignements.html','Enseignements'],
    ['traites.html','Traités'],
    ['livres.html','Livres'],
+   ['textes.html','Les textes'],
    ['collections.html','Collections'],
    ['dimanche.html','Le dimanche'],
    ['videos.html','Les vidéos']]],

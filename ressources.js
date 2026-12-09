@@ -62,7 +62,8 @@ const LIVRES=[
  {n:4,t:"Le salut présent et le salut futur"},
  {n:5,t:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?"},
  {n:6,t:"Le testament de Dieu pour les nations"},
- {n:7,t:"Les aspects visibles et invisibles de Dieu"},
+ {n:7,t:"Les aspects visibles et invisibles de Dieu",
+  pdf:'documents/les-aspects-de-dieu.pdf'},
  {n:8,t:"Le chrétien et la tradition"},
  {n:9,t:"Le temps avant les temps des nations",pdf:'documents/le-temps-avant-les-temps-des-nations.pdf'},
  {n:10,t:"L'Ekklésia de Dieu"},
@@ -166,17 +167,6 @@ const TRAITES=[
  {n:74,t:"Croire et demeurer"}
 ];
 
-/* Un livret remis a part : il annonce lui-meme etre "un extrait du
-   livre revise intitule : Le Pere, le Fils, le Saint-Esprit : Trois ou
-   Un ?". C'est donc la definition du traite, en acte. */
-const LIVRETS=[
- {t:"Les aspects visibles et invisibles de Dieu",
-  /* tire : d'ou le livret dit lui-meme venir. CONSERVE MAIS PLUS
-     AFFICHE : le ministere ne souhaite pas qu'un document en
-     designe un autre. Le livret est presente seul. */
-  tire:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?",
-  pdf:'documents/les-aspects-de-dieu.pdf'}
-];
 
 /* --- les petits outils partages ----------------------------------- */
 function lienVideo(v){

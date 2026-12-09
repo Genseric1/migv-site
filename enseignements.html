@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <style>
 /* ===================================================================
    LA PAGE ENSEIGNEMENTS, DANS LE SYSTEME DE L'ACCUEIL.
@@ -77,8 +77,13 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .bloc .quoi{margin:0 0 clamp(18px,2.2vw,26px);color:var(--plomb);max-width:62ch}
 
 /* ---- les deux cartes de forme ------------------------------------ */
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));
+/* DEUX colonnes, et non « autant qu'il en tient ».
+   auto-fill decoupait la largeur en quatre colonnes de 212 px :
+   les deux tuiles se serraient a gauche et deux colonnes restaient
+   vides. La page n'a que deux portes, elle a donc deux colonnes. */
+.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(14px,1.7vw,22px)}
+@media(max-width:620px){.cartes{grid-template-columns:1fr}}
 .ct{display:flex;flex-direction:column;justify-content:space-between;
   min-height:246px;border-radius:12px;padding:22px 20px;color:inherit;
   transition:transform .35s var(--ease)}
@@ -240,12 +245,11 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <!-- EN DERNIER, ET C'EST VOLONTAIRE : une regle @media n'ajoute
      aucune specificite, donc le bloc mobile doit venir APRES les
      regles qu'il corrige, sans quoi il est ignore. -->
-<link rel="stylesheet" href="mobile.css?v=7">
+<link rel="stylesheet" href="mobile.css?v=8">
 
 </head>
 <body>
 
-<div class="jauge" id="jauge"></div>
 <header class="tete clair" id="entete"></header>
 
 <section class="haut">
@@ -282,23 +286,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     </div>
   </section>
 
-  <section class="bloc">
-    <h2 class="t2">Les textes du ministère</h2>
-    <p class="quoi">Vingt-quatre textes retrouvés sur l'ancien site. Cinq correspondent à
-    un traité de la liste officielle et portent son numéro ; les dix-neuf autres n'y figurent
-    pas encore, le ministère reste à les classer.</p>
-
-    <div class="barre">
-      <label class="rech">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--vert)" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="q" type="search" placeholder="Peut-on perdre le salut ?" autocomplete="off"
-               aria-label="Chercher dans les textes">
-      </label>
-      <div class="fil" id="fil"></div>
-      <span class="nb" id="nb"></span>
-    </div>
-    <div class="liste" id="liste"></div>
-  </section>
 
 </div>
 
@@ -317,6 +304,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
         <a href="enseignements.html">Enseignements</a>
         <a href="traites.html">Traités</a>
         <a href="livres.html">Livres</a>
+        <a href="textes.html">Les textes</a>
         <a href="collections.html">Collections</a>
         <a href="dimanche.html">Le dimanche</a>
         <a href="videos.html">Les vidéos</a>
@@ -358,130 +346,26 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   </div>
 </footer>
 
-<div class="lect" id="lect">
-  <div class="lbar"><div class="in">
-    <button class="bt2" id="fermer">&larr; Retour</button>
-    <span class="ti" id="lti"></span>
-    <div class="zoom"><button id="moins" aria-label="Réduire le texte">A&minus;</button><button id="plus" aria-label="Agrandir le texte">A+</button></div>
-    <button class="bt2" id="voix">Écouter</button>
-  </div></div>
-  <article class="art" id="lart"></article>
-</div>
-<div class="vc" id="vc"></div>
-<div class="part" id="part"><button id="pimg">Créer un visuel</button><button id="pcop">Copier</button></div>
 
 <script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=4"></script>
+<script src="ressources.js?v=5"></script>
 <script src="commun.js?v=21"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let DATA=DATA_ENSEIGNEMENTS,VERSETS=DATA_VERSETS,fam='Tous',taille=1.22;
-const THEMES=[...new Set(DATA.map(x=>x.theme))].sort();
-const mn=d=>Math.max(1,Math.round(d.mots/200));
-
-function filtres(){
-  $('#fil').innerHTML=['Tous',...THEMES].map(t=>`<button class="f" data-t="${t}" aria-pressed="${t===fam}">${t}</button>`).join('');
-  $$('.f').forEach(b=>b.onclick=()=>{fam=b.dataset.t;filtres();rendre()});
-}
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function surl(t,q){if(!q||q.length<2)return t;let o=t;
-  q.split(/\s+/).filter(m=>m.length>2).forEach(m=>{o=o.replace(new RegExp('('+m.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return o}
-const REF=/((?:[1-3]\s?)?(?:Gn|Ex|Lv|Nb|Dt|Jos|Jg|Rt|Sam|Rois|Ch|Esd|Ne|Est|Jb|Ps|Pr|Ec|Ct|Es|Jr|Lm|Ez|Dan|Os|Jl|Am|Ab|Jon|Mi|Na|Ha|So|Ag|Za|Ml|Mt|Mc|Lc|Jn|Ac|Rom|Cor|Gal|Ep|Ph|Col|Th|Tim|Tit|Phm|Hb|Jc|Pi|Jude|Ap|Hé|Héb)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
-
-function rendre(){
-  const q=norm($('#q').value.trim());
-  let r=DATA.filter(d=>fam==='Tous'||d.theme===fam);
-  if(q.length>1){const mots=q.split(/\s+/).filter(m=>m.length>2);
-    r=r.map(d=>{const h=norm(d.titre+' '+d.theme+' '+d.paras.join(' '));let sc=0;
-      mots.forEach(m=>{if(norm(d.titre).includes(m))sc+=14;sc+=h.split(m).length-1});return{...d,sc}})
-      .filter(d=>d.sc>0).sort((a,b)=>b.sc-a.sc)}
-  $('#nb').textContent=r.length+(r.length>1?' textes':' texte');
-  const L=$('#liste');
-  if(!r.length){L.innerHTML='<div class="rien">Aucun texte ne répond à cette question. Essayez « salut », « alliance » ou « royaume ».</div>';return}
-  /* L'ETIQUETTE : le type, puis le poids. C'est elle qui remplace les
-     paragraphes qui definissaient ce qu'est un traite ou un livre. */
-  L.innerHTML=r.map(d=>{
-    /* Si ce texte est l'un des traites de la liste du pasteur, c'est son
-       numero qui s'affiche : l'etiquette dit alors ce que l'objet EST,
-       et non la rubrique ou il se trouve. */
-    const tr=(typeof TRAITES!=='undefined') ? TRAITES.find(t=>t.txt===d.id) : null;
-    const etq=tr ? 'Traité n° '+tr.n+' &middot; '+mn(d)+' min de lecture'
-                 : 'Texte &middot; '+mn(d)+' min de lecture';
-    return `<button class="ligne" data-id="${d.id}">
-    <span><span class="etq">${etq}</span>
-    <h3>${surl(d.titre,q)}</h3></span>
-    <span class="tag">${d.theme}</span></button>`}).join('');
-  $$('.ligne').forEach(b=>b.onclick=()=>ouvrir(b.dataset.id));
-}
-$('#q').addEventListener('input',rendre);
-
-function ouvrir(id){
-  const d=DATA.find(x=>x.id===id);if(!d)return;
-  $('#lti').textContent=d.titre;
-  $('#lart').innerHTML=`<div class="th">Enseignement &middot; ${mn(d)} min de lecture</div><h2>${d.titre}</h2>
-    <div class="sous">Docteur Théodore Nettaud GUEU. ${d.mots} mots. Sujet : ${d.theme}.</div>
-    ${d.paras.map(p=>`<p class="${/^[«"\u201c]/.test(p.trim())?'cit':''}">${p.replace(REF,'<span class="vr" data-r="$1">$1</span>')}</p>`).join('')}`;
-  $('#lect').classList.add('on');$('#lect').scrollTop=0;document.body.style.overflow='hidden';
-  brancher();
-}
-$('#fermer').onclick=()=>{$('#lect').classList.remove('on');document.body.style.overflow='';
-  speechSynthesis.cancel();parle=false;$('#voix').textContent='Écouter';$('#jauge').style.width='0'};
-$('#lect').addEventListener('scroll',e=>{const el=e.target,h=el.scrollHeight-el.clientHeight;
-  $('#jauge').style.width=(h>0?el.scrollTop/h*100:0)+'%'});
-
-$('#plus').onclick=()=>{taille=Math.min(1.7,taille+.11);$('#lart').style.setProperty('--tp',taille+'rem')};
-$('#moins').onclick=()=>{taille=Math.max(.98,taille-.11);$('#lart').style.setProperty('--tp',taille+'rem')};
-
-function brancher(){
-  $$('.vr').forEach(el=>{
-    const show=()=>{const k=el.dataset.r.replace(/\s+/g,' ').trim();let t=VERSETS[k];
-      if(!t){const n=k.replace(/[.\s]/g,'').toLowerCase();
-        for(const key in VERSETS)if(key.replace(/[.\s]/g,'').toLowerCase()===n){t=VERSETS[key];break}}
-      const c=$('#vc');
-      c.innerHTML=`<b>${el.dataset.r}</b><i>${t?('« '+t+' »'):'Verset absent du corpus récupéré.'}</i><small>Louis Segond 1910, domaine public</small>`;
-      c.classList.add('on');const r=el.getBoundingClientRect();
-      c.style.left=Math.max(14,Math.min(r.left,innerWidth-396))+'px';c.style.top=(r.bottom+12)+'px'};
-    el.onmouseenter=show;el.onclick=ev=>{ev.stopPropagation();show()};
-    el.onmouseleave=()=>$('#vc').classList.remove('on');
-  });
-}
-document.addEventListener('click',e=>{if(!e.target.closest('.vr'))$('#vc').classList.remove('on')});
-
-let sel='';
-document.addEventListener('selectionchange',()=>{
-  const s=getSelection(),t=s.toString().trim(),p=$('#part');
-  if(t.length>18&&t.length<340&&$('#lect').classList.contains('on')){
-    sel=t;const r=s.getRangeAt(0).getBoundingClientRect();
-    p.style.left=Math.max(14,Math.min(r.left+r.width/2-110,innerWidth-240))+'px';
-    p.style.top=Math.max(14,r.top-58)+'px';p.classList.add('on');
-  }else p.classList.remove('on');
-});
-$('#pcop').onclick=()=>{navigator.clipboard?.writeText(sel+' (Dr Théodore Nettaud GUEU, MIGV)');$('#part').classList.remove('on')};
-$('#pimg').onclick=()=>{alert('Génération du visuel PNG à la charte MIGV');$('#part').classList.remove('on')};
-
-let parle=false;
-$('#voix').onclick=()=>{
-  if(parle){speechSynthesis.cancel();parle=false;$('#voix').textContent='Écouter';return}
-  const u=new SpeechSynthesisUtterance($('#lart').innerText);u.lang='fr-FR';u.rate=.95;
-  u.onend=()=>{parle=false;$('#voix').textContent='Écouter'};
-  speechSynthesis.speak(u);parle=true;$('#voix').textContent='Arrêter';
-};
-
-/* les comptes des deux cartes sont calcules, jamais ecrits a la main */
-document.getElementById('cpt-tr').textContent=TRAITES.length+' traités';
-document.getElementById('cpt-lv').textContent=LIVRES.length+' livres';
-
-filtres(); rendre();
+/* Cette page n'a plus qu'un role : mener aux traites ou aux livres.
+   Les deux comptes sont calcules sur les listes, jamais ecrits a la
+   main : un livre ajoute dans ressources.js se voit ici tout seul. */
+document.getElementById('cpt-tr').textContent = TRAITES.length + ' traités';
+document.getElementById('cpt-lv').textContent = LIVRES.length + ' livres';
 
 /* commun.js saute volontairement un entete marque "clair" : la page
    decide elle-meme quand il se pose. */
-var tete=document.querySelector('.tete'),
-    pied=document.querySelector('.pied-neuf'),
-    haut=document.querySelector('.haut');
+var tete = document.querySelector('.tete'),
+    pied = document.querySelector('.pied-neuf'),
+    haut = document.querySelector('.haut');
 function poser(){
   /* hauteur reelle de l'entete : 108 px au bureau, 68 au telephone */
-  var h=haut.offsetHeight-tete.offsetHeight;
-  tete.classList.toggle('clair', scrollY < h);
+  var h = haut.offsetHeight - tete.offsetHeight;
+  tete.classList.toggle('clair', scrollY <  h);
   tete.classList.toggle('pose',  scrollY >= h);
 }
 addEventListener('scroll', poser, {passive:true});
@@ -489,16 +373,7 @@ addEventListener('resize', poser, {passive:true});
 poser();
 new IntersectionObserver(function(es){
   tete.classList.toggle('efface', es[0].isIntersecting);
-},{rootMargin:'0px 0px -88% 0px'}).observe(pied);
-
-function inscrire(e){
-  e.preventDefault();
-  document.getElementById('note').textContent=
-    'Merci. Le formulaire sera relié dès la mise en ligne.';
-  return false;
-}
-
-window.__ens={get n(){return $$('.ligne').length},ouvrir};
+}, {rootMargin:'0px 0px -88% 0px'}).observe(pied);
 </script>
 </body>
 </html>
