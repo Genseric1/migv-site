@@ -113,10 +113,6 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 @media(max-width:560px){.tt .etat{display:none}}
 .rien{padding:38px 4px;color:var(--plomb)}
 
-/* Le renvoi d'un titre vers son double, voir ressources.js. */
-.aussi{display:block;margin-top:6px;font:500 .78rem/1.45 Inter,sans-serif;
-  color:var(--terre)}
-
 /* ---- le livret en PDF -------------------------------------------- */
 .livret{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   background:var(--brume);border-radius:12px;padding:clamp(18px,2.2vw,26px);
@@ -330,7 +326,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=18"></script>
-<script src="ressources.js?v=3"></script>
+<script src="ressources.js?v=4"></script>
 <script src="commun.js?v=21"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -357,9 +353,7 @@ function rendre(){
     return '<button class="tt'+(d?' lisible':'')+'"'+(d?' data-id="'+t.txt+'"':' disabled')+'>'
       +'<span class="no">'+t.n+'</span>'
       +'<span class="corps"><span class="etq">'+etq+'</span>'
-      +'<h3>'+surl(echapper(t.t),q)+'</h3>'
-      + (t.aussi ? '<span class="aussi">'+echapper(t.aussi)+'</span>' : '')
-      +'</span>'
+      +'<h3>'+surl(echapper(t.t),q)+'</h3></span>'
       +'<span class="etat '+(d?'ok':'att')+'">'+(d?'Lire':'Texte à venir')+'</span>'
       +'</button>';
   }).join('');
@@ -375,9 +369,7 @@ $('#flisible').onclick=function(){
 /* le livret remis en PDF */
 $('#livret').innerHTML=LIVRETS.map(l=>
   '<div><h3>'+echapper(l.t)+'</h3>'
-  +'<p>Extrait du livre « '+echapper(l.tire)+' ». PDF, 22 pages.</p>'
-  + (l.aussi ? '<span class="aussi">'+echapper(l.aussi)+'</span>' : '')
-  +'</div>'
+  +'<p>PDF, 22 pages.</p></div>'
   +'<a class="bt bt-plein" href="'+l.pdf+'" target="_blank" rel="noopener">'
   +'Ouvrir le PDF <span>&rarr;</span></a>').join('');
 

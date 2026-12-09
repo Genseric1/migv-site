@@ -95,7 +95,11 @@
    source sous la citation : la page s'ouvre toujours sur la parole de
    1984, mais elle porte enfin son nom, pour les moteurs de recherche
    et les lecteurs d'ecran autant que pour l'oeil. */
-.titre-page{margin:0 0 18px;font:500 .82rem/1.5 Inter,sans-serif;
+/* .haut .titre-page, et non .titre-page seul : refonte.css porte
+   une regle « .haut h1 » a deux crans de specificite, qui gagnait
+   et affichait le titre a 40 px. Il ecrasait alors la parole de
+   1984, qui doit rester l'ouverture de la page. */
+.haut .titre-page{margin:0 0 18px;font:500 .82rem/1.5 Inter,sans-serif;
   letter-spacing:.09em;text-transform:uppercase;color:var(--vert)}
 .parole{margin:0;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;line-height:1.1;
   letter-spacing:-.03em;color:var(--encre2);max-width:14ch}

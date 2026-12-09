@@ -62,15 +62,12 @@ const LIVRES=[
  {n:4,t:"Le salut présent et le salut futur"},
  {n:5,t:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?"},
  {n:6,t:"Le testament de Dieu pour les nations"},
- /* aussi : le meme titre existe ailleurs dans le corpus. La mention
-    s'affiche sous le titre, dans les deux listes. */
- {n:7,t:"Les aspects visibles et invisibles de Dieu",
-  aussi:"Un livret du même titre est en ligne, page des traités"},
+ {n:7,t:"Les aspects visibles et invisibles de Dieu"},
  {n:8,t:"Le chrétien et la tradition"},
  {n:9,t:"Le temps avant les temps des nations",pdf:'documents/le-temps-avant-les-temps-des-nations.pdf'},
  {n:10,t:"L'Ekklésia de Dieu"},
  {n:11,t:"Le royaume de Dieu est proche"},
- {n:12,t:"La prière par le silence",aussi:"Existe aussi comme traité n° 28"},
+ {n:12,t:"La prière par le silence"},
  {n:13,t:"Structure de l'Apocalypse"},
  {n:14,t:"Visions pérennes (Daniel-Apocalypse)"},
  {n:15,t:"Le sabbat, une pratique révolue"}
@@ -121,8 +118,7 @@ const TRAITES=[
  {n:25,t:"Dans le monde mais pas du monde",txt:'dans-le-monde-mais-pas-du-monde'},
  {n:26,t:"La perfection en Christ"},
  {n:27,t:"Aux pieds du Seigneur",txt:'aux-pieds-du-seigneur'},
- {n:28,t:"La prière par le silence",txt:'la-pri-re-par-le-silence',
-  aussi:"Existe aussi comme livre n° 12"},
+ {n:28,t:"La prière par le silence",txt:'la-pri-re-par-le-silence'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
@@ -175,7 +171,9 @@ const TRAITES=[
    Un ?". C'est donc la definition du traite, en acte. */
 const LIVRETS=[
  {t:"Les aspects visibles et invisibles de Dieu",
-  aussi:"Un livre du même titre figure à la bibliographie, n° 7",
+  /* tire : d'ou le livret dit lui-meme venir. CONSERVE MAIS PLUS
+     AFFICHE : le ministere ne souhaite pas qu'un document en
+     designe un autre. Le livret est presente seul. */
   tire:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?",
   pdf:'documents/les-aspects-de-dieu.pdf'}
 ];
