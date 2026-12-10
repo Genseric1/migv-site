@@ -119,7 +119,7 @@ const TRAITES=[
  {n:25,p:3,t:"Dans le monde mais pas du monde",txt:'dans-le-monde-mais-pas-du-monde'},
  {n:26,t:"La perfection en Christ"},
  {n:27,p:4,t:"Aux pieds du Seigneur",txt:'aux-pieds-du-seigneur'},
- {n:28,p:5,t:"La prière par le silence",txt:'la-pri-re-par-le-silence'},
+ {n:28,p:5,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
