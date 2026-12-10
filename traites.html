@@ -171,14 +171,53 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
   padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
 .art p{font-size:var(--tp);line-height:1.75;margin:0 0 1.15em;color:var(--encre2)}
-.art p.cit{padding-left:20px;border-left:3px solid var(--sable);color:var(--vert)}
-/* Les intertitres de l'original : « 1- IL FAUT FAIRE SILENCE »,
-   « CONCLUSION ». Ils arrivent tout en capitales, on ne les grossit
-   donc pas : du gras, un peu d'air au-dessus, et de l'espace entre
-   les lettres pour que les capitales restent lisibles. */
-.art h3.st{margin:34px 0 12px;font:700 .96rem/1.45 'Poppins',sans-serif;
-  letter-spacing:.04em;color:var(--encre)}
+/* ---- les trois voix d'un texte -----------------------------------
+   Un traite du pasteur alterne trois choses, et le lecteur doit les
+   distinguer d'un coup d'oeil :
+
+     L'AFFIRMATION  numerotee, c'est la charpente du traite ;
+     LE VERSET      la parole citee, en retrait sur fond pale ;
+     LA NOTE        le commentaire du pasteur. L'original l'ecrit en
+                    capitales ; on garde ses mots, mais on pose ces
+                    capitales en petit et espacees, car des capitales
+                    au corps du texte se lisent mal sur trois lignes.
+
+   Les trois tailles descendent de --tp, la taille que les boutons A+
+   et A- font varier : agrandir le texte agrandit tout l'ensemble. */
+
+/* L'affirmation. Son numero est une pastille : on suit la progression
+   du traite sans avoir a compter. Le texte arrive en capitales, on ne
+   le grossit donc pas, on l'aere. */
+.art h3.st{display:flex;gap:13px;align-items:flex-start;margin:46px 0 16px;
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:calc(var(--tp) * .78);
+  line-height:1.55;letter-spacing:.035em;color:var(--encre)}
 .art h3.st:first-child{margin-top:0}
+.art h3.st .no{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  min-width:27px;height:27px;padding:0 8px;border-radius:999px;
+  background:var(--vert);color:var(--craie);letter-spacing:0;
+  font-size:calc(var(--tp) * .68);line-height:1}
+/* Un intertitre sans numero : pas de pastille, mais il garde le retrait
+   des autres pour que la colonne de texte reste droite. */
+.art h3.st.st-seul{display:block;padding-left:40px}
+/* CONCLUSION et INTRODUCTION : un filet marque la fin ou le debut. */
+.art h3.st.st-fin{margin-top:52px;padding:24px 0 0;
+  border-top:1px solid var(--gris-chaud);
+  font-size:calc(var(--tp) * .66);letter-spacing:.15em;color:var(--terre)}
+
+/* Le verset. */
+.art p.cit{margin:0 0 15px;padding:15px 20px;color:var(--encre);
+  border-left:3px solid var(--vert);border-radius:0 9px 9px 0;
+  background:var(--brume);font-size:calc(var(--tp) * .95);line-height:1.68}
+
+/* La note du pasteur. */
+.art p.note{margin:5px 0 22px;padding:15px 18px;color:var(--plomb);
+  border:1px dashed var(--gris-chaud);border-radius:9px;
+  font-family:Inter,sans-serif;font-weight:500;letter-spacing:.035em;
+  font-size:calc(var(--tp) * .72);line-height:1.8}
+
+/* La reference d'un verset, (Exode 14:14), reste lisible sur le fond
+   pale de la citation. */
+.art p.cit .vr{color:var(--vert-vif)}
 
 /* ---- l'en-tete, le pied, les boutons ---------------------------- */
 /* L'entete n'est JAMAIS transparente ici : .haut est un aplat de
@@ -284,7 +323,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="wrap">
 
   <section class="bloc">
-    <h2 class="t2">Les traités en ligne</h2>
+    <h2 class="t2" id="t2"></h2>
 
     <div class="barre">
       <label class="rech">
@@ -364,8 +403,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   <article class="art" id="lart"></article>
 </div>
 
-<script src="donnees.js?v=20"></script>
-<script src="ressources.js?v=9"></script>
+<script src="donnees.js?v=21"></script>
+<script src="ressources.js?v=11"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -486,6 +525,12 @@ $('#fermer').onclick=()=>{$('#lect').classList.remove('on');
 $('#lect').addEventListener('scroll',e=>{const el=e.target,h=el.scrollHeight-el.clientHeight;
   $('#jauge').style.width=(h>0?el.scrollTop/h*100:0)+'%'});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#fermer').click()});
+
+
+/* Le titre s'accorde : un seul traite en ligne, « Le traite en
+   ligne ». Il n'y en a qu'un aujourd'hui, il y en aura plusieurs. */
+$('#t2').textContent = TRAITES_PARUS.length > 1
+  ? 'Les traités en ligne' : 'Le traité en ligne';
 
 rendre();
 

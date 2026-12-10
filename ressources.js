@@ -106,20 +106,20 @@ const TRAITES=[
  {n:12,t:"Le salut y parvenir ?"},
  {n:13,t:"La grâce a surabondé"},
  {n:14,t:"Les bénéfices du salut"},
- {n:15,p:1,t:"Peut-on perdre le salut ?",txt:'peut-on-perdre-le-salut'},
+ {n:15,t:"Peut-on perdre le salut ?",vieuxtxt:'peut-on-perdre-le-salut'},
  {n:16,t:"L'évangile le vrai"},
  {n:17,t:"La justification une bénédiction"},
- {n:18,p:2,t:"La régénération une métamorphose",txt:'la-r-g-n-ration'},
+ {n:18,t:"La régénération une métamorphose",vieuxtxt:'la-r-g-n-ration'},
  {n:19,t:"La repentance pourquoi ?"},
  {n:20,t:"Réconciliation en Christ"},
  {n:21,t:"L'homme naturel"},
  {n:22,t:"La nouvelle créature"},
  {n:23,t:"Le chrétien charnel"},
  {n:24,t:"Recréés pour vaincre"},
- {n:25,p:3,t:"Dans le monde mais pas du monde",txt:'dans-le-monde-mais-pas-du-monde'},
+ {n:25,t:"Dans le monde mais pas du monde",vieuxtxt:'dans-le-monde-mais-pas-du-monde'},
  {n:26,t:"La perfection en Christ"},
- {n:27,p:4,t:"Aux pieds du Seigneur",txt:'aux-pieds-du-seigneur'},
- {n:28,p:5,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence'},
+ {n:27,t:"Aux pieds du Seigneur",vieuxtxt:'aux-pieds-du-seigneur'},
+ {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
@@ -199,15 +199,36 @@ function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
    Les deux lecteurs du site, textes.html et traites.html, appellent
    cette seule fonction. Changer le rendu d'un texte se fait donc ici,
    a un seul endroit. */
-const REF=/((?:[1-3]\s?)?(?:Gn|Ex|Lv|Nb|Dt|Jos|Jg|Rt|Sam|Rois|Ch|Esd|Ne|Est|Jb|Ps|Pr|Ec|Ct|Es|Jr|Lm|Ez|Dan|Os|Jl|Am|Ab|Jon|Mi|Na|Ha|So|Ag|Za|Ml|Mt|Mc|Lc|Jn|Ac|Rom|Cor|Gal|Ep|Ph|Col|Th|Tim|Tit|Phm|Hb|Jc|Pi|Jude|Ap|Hé|Héb)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
-function rendrePara(p){
-  if(p.indexOf('# ')===0) return '<h3 class="st">'+echapper(p.slice(2))+'</h3>';
-  const cite = /^[«"“]/.test(p.trim()) ? 'cit' : '';
-  return '<p class="'+cite+'">'
-    +echapper(p).replace(REF,'<span class="vr" data-r="$1">$1</span>')
-    +'</p>';
+/* Les noms de livres bibliques, du plus long au plus court : sans cet
+   ordre « Ex » l'emporterait sur « Exode ». L'archive abrege (Jn. 3:16),
+   le document du pasteur ecrit en toutes lettres (Exode 14:14) ; les
+   deux formes doivent etre reconnues. */
+const REF=/((?:[1-3]\s?)?(?:Thessaloniciens|Ecclésiastes|Lamentations|Corinthiens|Deutéronome|Philippiens|Apocalypse|Colossiens|Ephésiens|Lévitique|Proverbes|Cantique|Ezéchiel|Malachie|Matthieu|Philémon|Sophonie|Timothée|Zacharie|Galates|Habacuc|Habaquq|Hébreux|Jacques|Jérémie|Mathieu|Nombres|Néhémie|Psaumes|Romains|Abdias|Daniel|Esdras|Esther|Genèse|Michée|Pierre|Actes|Aggée|Esaïe|Exode|Jonas|Josué|Juges|Nahum|Amos|Jean|Joël|Jude|Marc|Matt|Osée|Phlp|Rois|Ruth|Tite|Act|Apo|Col|Cor|Dan|Ecc|Eph|Esd|Est|Gal|Héb|Jcq|Jon|Jos|Luc|Mch|Nbr|Phm|Php|Rom|Sam|Ths|Tim|Tit|Zch|Ab|Ac|Ag|Ap|Ch|Ct|Dn|Dt|Es|Ex|Ez|Gn|Ha|Hb|Jb|Jg|Jl|Jn|Jq|Jr|Lm|Lv|Mc|Mi|Ml|Mt|Na|Nb|Ne|Pi|Pr|Ps|Rt|So|Za)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
+function estCapitales(t){
+  /* On enleve les accents avant de regarder : sans cela « PECHE » passe
+     mais « PECHÉ » echoue, les lettres accentuees n'ayant pas de
+     casse reconnue par isLowerCase sur certains navigateurs anciens. */
+  const nu = t.normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const lettres = nu.replace(/[^A-Za-z]/g,'');
+  return lettres.length > 0 && lettres === lettres.toUpperCase();
 }
-
+function rendrePara(p){
+  const verset = function(t){
+    return echapper(t).replace(REF,'<span class="vr" data-r="$1">$1</span>');
+  };
+  if(p.indexOf('# ')===0){
+    const t = p.slice(2);
+    /* Le numero d'une section : « 1- », mais aussi « I- », l'ancien
+       site numerotant certains textes en chiffres romains. */
+    const m = t.match(/^([IVX]{1,4}|\d{1,2})\s*-\s*([\s\S]+)$/);
+    return m
+      ? '<h3 class="st"><span class="no">'+m[1]+'</span><span>'+echapper(m[2])+'</span></h3>'
+      : '<h3 class="st st-seul'+(/^(CONCLUSION|INTRODUCTION)/.test(t) ? ' st-fin' : '')+'">'+echapper(t)+'</h3>';
+  }
+  if(/^[«"“]/.test(p.trim())) return '<p class="cit">'+verset(p)+'</p>';
+  if(estCapitales(p))                   return '<p class="note">'+verset(p)+'</p>';
+  return '<p>'+verset(p)+'</p>';
+}
 /* --- ce qui est en ligne, et ce qui suit ---------------------------
    Les quinze livres et les soixante-douze traites existent tous : ce
    n'est pas leur ecriture qui s'echelonne, c'est leur mise en ligne.
@@ -228,6 +249,17 @@ function rendrePara(p){
    Pour publier un traite : lui donner le p suivant, et son txt. Pour
    publier un livre : lui donner le p suivant, et son pdf. Rien
    d'autre a toucher, les pages se mettent a jour seules.          */
+/* txt et vieuxtxt. txt designe le texte que le ministere a valide :
+   aujourd'hui le seul traite du document « MIGV SITE WEB », le n° 28.
+   vieuxtxt designe un texte retrouve sur l'ancien site, en ligne de
+   2016 a 2025, dont rien ne dit qu'il soit a jour. La comparaison du
+   n° 28 a montre l'ecart : l'ancien site en donnait seize sections,
+   le document du pasteur dix-sept, et le titre lui-meme differait.
+   Ces textes-la restent ici parce qu'ils serviront le jour ou le
+   ministere les aura relus, mais ils ne s'affichent pas.
+
+   Pour mettre un traite en ligne : lui donner le p suivant, et un
+   txt dont le contenu vient du ministere. */
 const PAR_PARUTION    = (a,b) => a.p - b.p;
 const TRAITES_PARUS   = TRAITES.filter(t => t.p).sort(PAR_PARUTION);
 const LIVRES_PARUS    = LIVRES.filter(l => l.p).sort(PAR_PARUTION);
