@@ -210,11 +210,65 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   border-radius:999px;padding:9px 17px;cursor:pointer;
   font:500 .86rem/1 Inter,sans-serif;transition:background .25s,color .25s}
 .bt2:hover{background:var(--vert);color:var(--craie)}
-.art{--tp:1.22rem;max-width:68ch;margin:0 auto;
+ /* DEUX LARGEURS, ET C'EST VOULU.
+    LA ZONE va jusqu'a 940 px. L'en-tete s'y etale : la couverture a
+    gauche, a sa taille, et tout l'etat civil du traite a sa droite,
+    sans vide au milieu. Il faut cette largeur pour que les deux
+    boutons tiennent cote a cote (ils mesurent 523 px ensemble).
+
+    LA COLONNE DE LECTURE, elle, reste a 590 px, soit cinquante
+    caracteres par ligne : exactement ce qu'elle mesurait avant que
+    l'en-tete ne s'elargisse. Au-dela, l'oeil perd sa ligne en
+    revenant a la marge. On ne lit pas une page comme on lit une
+    affiche, et ce n'est pas parce que l'en-tete s'etale que le texte
+    doit suivre.
+
+    Elle n'est pas centree : son bord gauche tombe sous celui de la
+    couverture, ce qui tient toute la page sur un seul axe.
+
+    La contrainte de largeur quitte donc .art, qui n'est plus que la
+    zone, pour se poser sur les paragraphes et les intertitres. */
+.art{--tp:1.22rem;max-width:940px;margin:0 auto;
   padding:clamp(30px,4vw,54px) clamp(20px,4vw,48px) clamp(70px,8vw,110px)}
+.art > p, .art > h3{max-width:590px}
 .art .th{font:500 .78rem/1 Inter,sans-serif;letter-spacing:.14em;
   text-transform:uppercase;color:var(--terre);margin-bottom:12px}
 .art h2{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--encre)}
+ /* ---- L'EN-TETE DU LECTEUR, SUR DEUX COLONNES -------------------
+    A gauche la couverture, a sa taille. A droite, dans la place qui
+    restait vide, le numero du traite, son titre, son auteur, son
+    nombre de mots, et les deux boutons.
+    align-items:flex-start pour que la colonne de droite commence en
+    haut, a la hauteur du bord superieur de l'image, et non centree
+    sur elle. */
+.art .entete{display:flex;gap:clamp(22px,3vw,34px);align-items:flex-start;
+  margin:0 0 36px;padding-bottom:32px;
+  border-bottom:1px solid var(--gris-chaud)}
+.art .entete .ident{flex:1;min-width:0}
+.art .entete .sous{margin:11px 0 24px}
+/* Sans couverture, la colonne de droite prend toute la largeur. */
+.art .entete.sans-image{display:block}
+
+/* ---- LES DEUX BOUTONS, ANNONCES MAIS INACTIFS ------------------
+   Ils ne sont pas cliquables : le ministere n'a encore ni PDF ni
+   enregistrement. Pas de fausse promesse, donc, mais pas de page
+   muette non plus : on dit ce qui vient. */
+.art .actions{display:flex;flex-wrap:wrap;gap:11px}
+.art .actions button{display:inline-flex;align-items:center;gap:9px;
+  padding:11px 17px;border-radius:999px;
+  border:1px solid var(--gris-chaud);background:var(--craie);
+  color:var(--plomb);font:500 .87rem/1 Inter,sans-serif;
+  cursor:default;opacity:1}
+.art .actions button svg{flex:none;width:17px;height:17px;color:var(--vert)}
+/* La mention qui explique pourquoi le bouton ne repond pas. */
+.art .actions button em{font-style:normal;font-size:.69rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--terre);background:var(--sable);
+  border-radius:999px;padding:4px 8px;margin-left:2px}
+@media(max-width:700px){
+  .art .entete{display:block;padding-bottom:26px;margin-bottom:28px}
+  .art .actions button{padding:12px 15px;font-size:.83rem}
+}
+
  /* ---- LA COUVERTURE EN TETE DU LECTEUR --------------------------
     Memes regles que la vignette de la liste : l'image n'est jamais
     rognee (max-width et max-height l'empechent de depasser, width et
@@ -223,11 +277,11 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     qu'une seule forme.
     240 x 300, soit 4:5, le rapport des couvertures du ministere :
     une couverture remplit donc l'emplacement sans bande perdue. */
-.art .couv{margin:0 0 30px}
+.art .couv{flex:none;margin:0}
 .art .couv img{max-width:240px;max-height:300px;width:auto;height:auto;
   display:block;border-radius:12px;border:1px solid var(--gris-chaud);
   background:var(--brume)}
-@media(max-width:560px){
+@media(max-width:700px){
   .art .couv{margin-bottom:24px}
   .art .couv img{max-width:164px;max-height:205px}
 }
@@ -589,11 +643,51 @@ function ouvrir(id){
   const couv = t.img
     ? '<div class="couv"><img src="'+echapper(t.img)+'" alt=""></div>'
     : '';
-  $('#lart').innerHTML = couv
-    +'<div class="th">Traité n° '+t.p+' &middot; '
-    +minutesTexte(d.mots)+' min de lecture</div><h2>'+echapper(d.titre)+'</h2>'
-    +'<div class="sous">Docteur Théodore Nettaud GUEU. '+d.mots+' mots.</div>'
-    +d.paras.map(rendrePara).join('');
+
+  /* LES DEUX BOUTONS SONT VOLONTAIREMENT INACTIFS. Le ministere n'a
+     encore ni PDF ni enregistrement pour ce traite : un bouton qui
+     ne mene nulle part est pire que pas de bouton du tout. Ils sont
+     donc annonces, mais desactives.
+     <button disabled> et non un lien grise : le navigateur refuse
+     alors le clic ET le passe au clavier, au lieu de s'en remettre
+     a du CSS qu'un lecteur d'ecran ignorerait. La mention « bientot »
+     dit au visiteur pourquoi il ne peut pas cliquer.
+     Le jour ou le fichier existe, il suffira de remplacer le bouton
+     par <a href="..."> et de retirer la mention. */
+  const PDF_PICTO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+    + 'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    + 'stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/>'
+    + '<path d="M4 20h16"/></svg>';
+  const SON_PICTO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+    + 'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    + 'stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/>'
+    + '<path d="M20 15a2.5 2.5 0 0 1-2.5 2.5H17V13h.5A2.5 2.5 0 0 1 20 15z"/>'
+    + '<path d="M4 15a2.5 2.5 0 0 0 2.5 2.5H7V13h-.5A2.5 2.5 0 0 0 4 15z"/></svg>';
+
+  const actions =
+      '<div class="actions">'
+    +   '<button type="button" disabled>'+PDF_PICTO
+    +     '<span>Télécharger le PDF</span><em>bientôt</em></button>'
+    +   '<button type="button" disabled>'+SON_PICTO
+    +     '<span>Écouter l\'audio</span><em>bientôt</em></button>'
+    + '</div>';
+
+  /* L'en-tete tient sur deux colonnes : la couverture a gauche, a sa
+     taille, et tout l'etat civil du traite a sa droite, dans la place
+     restee vide. L'image n'est pas etiree : c'est la colonne voisine
+     qui occupe le reste de la largeur. */
+  $('#lart').innerHTML =
+      '<div class="entete'+(t.img ? '' : ' sans-image')+'">'
+    +   couv
+    +   '<div class="ident">'
+    +     '<div class="th">Traité n° '+t.p+' &middot; '
+    +       minutesTexte(d.mots)+' min de lecture</div>'
+    +     '<h2>'+echapper(d.titre)+'</h2>'
+    +     '<div class="sous">Docteur Théodore Nettaud GUEU. '+d.mots+' mots.</div>'
+    +     actions
+    +   '</div>'
+    + '</div>'
+    + d.paras.map(rendrePara).join('');
   $('#lect').classList.add('on'); $('#lect').scrollTop=0;
   document.body.style.overflow='hidden';
 }
