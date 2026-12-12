@@ -120,7 +120,7 @@ const TRAITES=[
  {n:26,t:"La perfection en Christ"},
  {n:27,t:"Aux pieds du Seigneur",vieuxtxt:'aux-pieds-du-seigneur'},
  {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence',
-  img:'images/traites/le-jeune-et-la-priere-par-le-silence.svg'},
+  img:'images/traites/le-jeune-et-la-priere-par-le-silence.webp'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
