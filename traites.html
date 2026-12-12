@@ -125,12 +125,24 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    Son contraire, cover, remplirait le cadre en coupant les bords.
    Le fond brume occupe les bandes laissees par une image qui n'est
    pas carree, pour qu'elles aient l'air voulues. */
-.tt .vg,.vl .vg{flex:none;width:62px;height:62px;border-radius:8px;
-  overflow:hidden;background:var(--brume);border:1px solid var(--gris-chaud);
+/* LE CADRE EPOUSE L'IMAGE, il ne l'enferme pas.
+   Le contour et l'arrondi sont portes par l'image ELLE-MEME, et non
+   par une boite autour d'elle. Sinon on verrait deux formes : une
+   boite carree aux coins arrondis, et dedans une image plus petite
+   aux coins droits, qui ne se superposent pas.
+   .vg n'est donc qu'un emplacement : il reserve 62 px de large pour
+   que tous les titres de la liste restent alignes, quelle que soit
+   la forme de l'image, et il centre l'image dedans. Il ne se voit
+   pas. */
+.tt .vg,.vl .vg{flex:none;width:62px;height:62px;
   display:flex;align-items:center;justify-content:center}
+/* L'image ne depasse jamais l'emplacement et garde ses proportions :
+   elle est donc entiere, jamais rognee. Portrait, paysage ou carree,
+   la bordure arrondie suit exactement son bord. */
 .tt .vg img,.vl .vg img{max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;display:block}
-/* Sur un telephone la ligne est plus serree : le cadre suit. */
+  display:block;border-radius:7px;border:1px solid var(--gris-chaud);
+  background:var(--brume)}
+/* Sur un telephone la ligne est plus serree : l'emplacement suit. */
 @media(max-width:560px){.tt .vg,.vl .vg{width:48px;height:48px}}
 .tt .corps{flex:1;min-width:0}
 .etq{display:block;font:500 .73rem/1 Inter,sans-serif;letter-spacing:.09em;
@@ -423,7 +435,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=14"></script>
+<script src="ressources.js?v=15"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
