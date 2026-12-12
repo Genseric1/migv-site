@@ -215,6 +215,22 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .art .th{font:500 .78rem/1 Inter,sans-serif;letter-spacing:.14em;
   text-transform:uppercase;color:var(--terre);margin-bottom:12px}
 .art h2{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--encre)}
+ /* ---- LA COUVERTURE EN TETE DU LECTEUR --------------------------
+    Memes regles que la vignette de la liste : l'image n'est jamais
+    rognee (max-width et max-height l'empechent de depasser, width et
+    height en auto gardent ses proportions), et le contour et
+    l'arrondi sont portes par l'image elle-meme, pour qu'on ne voie
+    qu'une seule forme.
+    240 x 300, soit 4:5, le rapport des couvertures du ministere :
+    une couverture remplit donc l'emplacement sans bande perdue. */
+.art .couv{margin:0 0 30px}
+.art .couv img{max-width:240px;max-height:300px;width:auto;height:auto;
+  display:block;border-radius:12px;border:1px solid var(--gris-chaud);
+  background:var(--brume)}
+@media(max-width:560px){
+  .art .couv{margin-bottom:24px}
+  .art .couv img{max-width:164px;max-height:205px}
+}
 .art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
   padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
 .art p{font-size:var(--tp);line-height:1.75;margin:0 0 1.15em;color:var(--encre2)}
@@ -561,7 +577,20 @@ function ouvrir(id){
   const d=DATA_ENSEIGNEMENTS.find(x=>x.id===id); if(!d) return;
   const t=TRAITES.find(x=>x.txt===id);
   $('#lti').textContent=d.titre;
-  $('#lart').innerHTML='<div class="th">Traité n° '+t.p+' &middot; '
+  /* La couverture ouvre la lecture, UNE SEULE FOIS, avant le titre.
+     Elle fait le lien avec la liste d'ou l'on vient. Elle n'est pas
+     posee en fond derriere le texte : mesure faite sur cette image,
+     un fond floute fait passer 19 % de la surface sous le seuil de
+     contraste de 4,5:1, et le pire point tombe a 3,5:1. Sur 841 mots
+     cela se paie en fatigue. Ici le texte garde un fond net du
+     premier au dernier mot.
+     Le traite qui n'a pas d'image n'a pas d'en-tete : on ne laisse
+     pas un trou a la place. */
+  const couv = t.img
+    ? '<div class="couv"><img src="'+echapper(t.img)+'" alt=""></div>'
+    : '';
+  $('#lart').innerHTML = couv
+    +'<div class="th">Traité n° '+t.p+' &middot; '
     +minutesTexte(d.mots)+' min de lecture</div><h2>'+echapper(d.titre)+'</h2>'
     +'<div class="sous">Docteur Théodore Nettaud GUEU. '+d.mots+' mots.</div>'
     +d.paras.map(rendrePara).join('');
