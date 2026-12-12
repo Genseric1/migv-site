@@ -228,45 +228,55 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
     La contrainte de largeur quitte donc .art, qui n'est plus que la
     zone, pour se poser sur les paragraphes et les intertitres. */
+/* La marge haute est plus genereuse que les laterales : la fiche se
+   posait juste sous la barre « Retour », sans respiration. */
 .art{--tp:1.22rem;max-width:940px;margin:0 auto;
-  padding:clamp(30px,4vw,54px) clamp(20px,4vw,48px) clamp(70px,8vw,110px)}
+  padding:clamp(44px,5.4vw,78px) clamp(20px,4vw,48px) clamp(70px,8vw,110px)}
 .art > p, .art > h3{max-width:590px}
 .art .th{font:500 .78rem/1 Inter,sans-serif;letter-spacing:.14em;
   text-transform:uppercase;color:var(--terre);margin-bottom:12px}
 .art h2{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--encre)}
- /* ---- L'EN-TETE DU LECTEUR, SUR DEUX COLONNES -------------------
+ /* ---- LA FICHE DU TRAITE, SUR DEUX COLONNES ---------------------
+
+    ATTENTION AU NOM. Ce bloc s'appelait « entete », et c'etait un
+    bug : style.css definit deja .entete pour les en-tetes de page,
+    avec un ::before de 100vw qui peint une bande teintee sur toute
+    la largeur de l'ecran. Notre bloc en heritait, d'ou la bande
+    bleue qui apparaissait derriere lui, sur ordinateur comme sur
+    telephone. Tous les noms d'ici sont donc prefixes « fiche- »,
+    qui n'existe nulle part ailleurs dans les feuilles du site.
     A gauche la couverture, a sa taille. A droite, dans la place qui
     restait vide, le numero du traite, son titre, son auteur, son
     nombre de mots, et les deux boutons.
     align-items:flex-start pour que la colonne de droite commence en
     haut, a la hauteur du bord superieur de l'image, et non centree
     sur elle. */
-.art .entete{display:flex;gap:clamp(22px,3vw,34px);align-items:flex-start;
+.art .fiche{display:flex;gap:clamp(22px,3vw,34px);align-items:flex-start;
   margin:0 0 36px;padding-bottom:32px;
   border-bottom:1px solid var(--gris-chaud)}
-.art .entete .ident{flex:1;min-width:0}
-.art .entete .sous{margin:11px 0 24px}
-/* Sans couverture, la colonne de droite prend toute la largeur. */
-.art .entete.sans-image{display:block}
+.art .fiche .fiche-txt{flex:1;min-width:0}
+.art .fiche .sous{margin:11px 0 24px}
+/* Sans couverture, la colonne de texte prend toute la largeur. */
+.art .fiche.seule{display:block}
 
 /* ---- LES DEUX BOUTONS, ANNONCES MAIS INACTIFS ------------------
    Ils ne sont pas cliquables : le ministere n'a encore ni PDF ni
    enregistrement. Pas de fausse promesse, donc, mais pas de page
    muette non plus : on dit ce qui vient. */
-.art .actions{display:flex;flex-wrap:wrap;gap:11px}
-.art .actions button{display:inline-flex;align-items:center;gap:9px;
+.art .fiche-bts{display:flex;flex-wrap:wrap;gap:11px}
+.art .fiche-bts button{display:inline-flex;align-items:center;gap:9px;
   padding:11px 17px;border-radius:999px;
   border:1px solid var(--gris-chaud);background:var(--craie);
   color:var(--plomb);font:500 .87rem/1 Inter,sans-serif;
   cursor:default;opacity:1}
-.art .actions button svg{flex:none;width:17px;height:17px;color:var(--vert)}
+.art .fiche-bts button svg{flex:none;width:17px;height:17px;color:var(--vert)}
 /* La mention qui explique pourquoi le bouton ne repond pas. */
-.art .actions button em{font-style:normal;font-size:.69rem;letter-spacing:.09em;
+.art .fiche-bts button em{font-style:normal;font-size:.69rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--terre);background:var(--sable);
   border-radius:999px;padding:4px 8px;margin-left:2px}
 @media(max-width:700px){
-  .art .entete{display:block;padding-bottom:26px;margin-bottom:28px}
-  .art .actions button{padding:12px 15px;font-size:.83rem}
+  .art .fiche{display:block;padding-bottom:26px;margin-bottom:28px}
+  .art .fiche-bts button{padding:12px 15px;font-size:.83rem}
 }
 
  /* ---- LA COUVERTURE EN TETE DU LECTEUR --------------------------
@@ -665,7 +675,7 @@ function ouvrir(id){
     + '<path d="M4 15a2.5 2.5 0 0 0 2.5 2.5H7V13h-.5A2.5 2.5 0 0 0 4 15z"/></svg>';
 
   const actions =
-      '<div class="actions">'
+      '<div class="fiche-bts">'
     +   '<button type="button" disabled>'+PDF_PICTO
     +     '<span>Télécharger le PDF</span><em>bientôt</em></button>'
     +   '<button type="button" disabled>'+SON_PICTO
@@ -677,9 +687,9 @@ function ouvrir(id){
      restee vide. L'image n'est pas etiree : c'est la colonne voisine
      qui occupe le reste de la largeur. */
   $('#lart').innerHTML =
-      '<div class="entete'+(t.img ? '' : ' sans-image')+'">'
+      '<div class="fiche'+(t.img ? '' : ' seule')+'">'
     +   couv
-    +   '<div class="ident">'
+    +   '<div class="fiche-txt">'
     +     '<div class="th">Traité n° '+t.p+' &middot; '
     +       minutesTexte(d.mots)+' min de lecture</div>'
     +     '<h2>'+echapper(d.titre)+'</h2>'
