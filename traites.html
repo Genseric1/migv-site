@@ -283,14 +283,28 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    ecran tres etroit leur libelle s'enroule sur deux lignes plutot
    que de deborder de l'ecran. */
 @media(max-width:700px){
-  .art .fiche{gap:14px;padding-bottom:24px;margin-bottom:26px}
+  /* LA COUVERTURE FLOTTE, AU LIEU D'ETRE UNE COLONNE.
+     En deux colonnes, le titre etait plus court que la couverture :
+     il restait un vide sous elle, a gauche des boutons. Ici elle
+     « flotte » a gauche : le numero, le titre et l'auteur se posent
+     a sa droite, puis les boutons passent SOUS elle et reprennent
+     toute la largeur. Le vide est comble sans rien deplacer.
+     overflow:hidden force le bloc a contenir la couverture flottante,
+     sinon son trait de separation remonterait au-dessus d'elle.
+     clear:left est ce qui envoie les boutons sous la couverture au
+     lieu de les coincer a cote. */
+  .art .fiche{display:block;overflow:hidden;padding-bottom:24px;margin-bottom:26px}
+  .art .fiche-bts{clear:left;padding-top:4px}
   .art .fiche .th{font-size:.68rem;letter-spacing:.11em;margin-bottom:7px}
   .art .fiche h2{font-size:1.18rem;line-height:1.24}
   .art .fiche .sous{margin:8px 0 16px;font-size:.8rem}
   .art .fiche-bts{gap:8px}
-  .art .fiche-bts button{width:100%;padding:9px 10px;font-size:.74rem;gap:5px}
-  .art .fiche-bts button svg{width:14px;height:14px}
-  .art .fiche-bts button em{font-size:.52rem;padding:3px 5px;letter-spacing:normal}
+  /* Les boutons disposent maintenant des 335 px de la page entiere :
+     ils reprennent une taille normale et se dimensionnent sur leur
+     texte, au lieu d'etre comprimes dans 209 px. */
+  .art .fiche-bts button{padding:10px 14px;font-size:.82rem;gap:8px}
+  .art .fiche-bts button svg{width:16px;height:16px}
+  .art .fiche-bts button em{font-size:.62rem;padding:4px 7px;letter-spacing:.07em}
 }
 
  /* ---- LA COUVERTURE EN TETE DU LECTEUR --------------------------
@@ -317,6 +331,11 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    195 px pour 209 disponibles. C'est ce calcul, et non le gout, qui
    a fixe la taille du texte et de la pastille. */
 @media(max-width:700px){
+  /* float ET margin sont ici, et pas plus haut avec le reste de la
+     fiche : la regle de base « .art .couv{flex:none;margin:0} » est
+     ecrite juste au-dessus, et elle effacait la marge. Le titre
+     venait alors toucher la couverture. */
+  .art .couv{float:left;margin:0 15px 12px 0}
   .art .couv img{max-width:112px;max-height:140px;border-radius:9px}
 }
 .art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
