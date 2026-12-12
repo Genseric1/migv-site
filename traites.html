@@ -105,45 +105,61 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .bt-plus:hover{background:var(--encre);border-color:var(--encre)}
 .bt-haut{border:1px solid var(--gris-chaud);background:transparent;color:var(--plomb)}
 .bt-haut:hover{background:var(--brume);color:var(--encre)}
-.tt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
-  background:transparent;border:0;padding:13px 4px;color:inherit;
+.tt{display:flex;align-items:center;gap:22px;width:100%;text-align:left;
+  background:transparent;border:0;padding:18px 4px;color:inherit;
   border-bottom:1px solid var(--gris-chaud);transition:background .25s;
   font-family:inherit;cursor:default}
 .tt.lisible{cursor:pointer}
 .tt.lisible:hover{background:var(--brume)}
-.tt .no{flex:none;width:34px;font:500 .84rem/1 Inter,sans-serif;color:var(--plomb);
-  text-align:right}
 
-/* ---- le cadre d'image d'un traite -------------------------------
-   Le cadre est petit et de taille fixe, mais L'IMAGE N'EST JAMAIS
-   ROGNEE. Trois declarations s'en chargent, et elles se doublent
-   volontairement :
-     max-width / max-height : la boite de l'image ne peut pas depasser
-       le cadre, quelle que soit la taille du fichier ;
-     width / height : auto   : ses proportions sont conservees ;
-     object-fit : contain    : la rend entiere a l'interieur.
-   Son contraire, cover, remplirait le cadre en coupant les bords.
-   Le fond brume occupe les bandes laissees par une image qui n'est
-   pas carree, pour qu'elles aient l'air voulues. */
-/* LE CADRE EPOUSE L'IMAGE, il ne l'enferme pas.
-   Le contour et l'arrondi sont portes par l'image ELLE-MEME, et non
-   par une boite autour d'elle. Sinon on verrait deux formes : une
-   boite carree aux coins arrondis, et dedans une image plus petite
-   aux coins droits, qui ne se superposent pas.
-   .vg n'est donc qu'un emplacement : il reserve 62 px de large pour
-   que tous les titres de la liste restent alignes, quelle que soit
-   la forme de l'image, et il centre l'image dedans. Il ne se voit
-   pas. */
-.tt .vg,.vl .vg{flex:none;width:62px;height:62px;
+/* ---- LA COUVERTURE D'UN TRAITE ----------------------------------
+
+   L'EMPLACEMENT. 112 x 140 px, soit 4:5, exactement les proportions
+   des couvertures remises par le ministere (1080 x 1350) : une
+   couverture le remplit donc entierement, sans bande perdue. Il est
+   de taille FIXE, pour que tous les titres de la liste restent
+   alignes quelle que soit la forme de l'image. .vg lui-meme ne se
+   voit pas : il ne fait que reserver la place et centrer l'image.
+
+   L'IMAGE N'EST JAMAIS ROGNEE. max-width et max-height l'empechent
+   de depasser l'emplacement, width et height en auto conservent ses
+   proportions. Une image plus large que haute laissera donc deux
+   bandes, une image plus haute deux bandes sur les cotes, mais on la
+   verra toujours entiere. Son contraire, object-fit: cover,
+   remplirait l'emplacement en coupant les bords : ce n'est pas ce
+   que nous voulons.
+
+   LE CADRE EPOUSE L'IMAGE. Le contour et l'arrondi sont portes par
+   l'image ELLE-MEME, pas par une boite autour. Sinon on verrait deux
+   formes qui ne se superposent pas : une boite aux coins arrondis,
+   et dedans une image plus petite aux coins droits. */
+.tt .vg{flex:none;width:112px;height:140px;
   display:flex;align-items:center;justify-content:center}
-/* L'image ne depasse jamais l'emplacement et garde ses proportions :
-   elle est donc entiere, jamais rognee. Portrait, paysage ou carree,
-   la bordure arrondie suit exactement son bord. */
-.tt .vg img,.vl .vg img{max-width:100%;max-height:100%;width:auto;height:auto;
-  display:block;border-radius:7px;border:1px solid var(--gris-chaud);
+.tt .vg img{max-width:100%;max-height:100%;width:auto;height:auto;
+  display:block;border-radius:10px;border:1px solid var(--gris-chaud);
   background:var(--brume)}
-/* Sur un telephone la ligne est plus serree : l'emplacement suit. */
-@media(max-width:560px){.tt .vg,.vl .vg{width:48px;height:48px}}
+
+/* Le traite qui n'a pas encore de couverture garde la meme place,
+   avec son numero au centre d'un cadre en pointilles : la liste
+   conserve son rythme, et le vide a l'air voulu plutot qu'oublie. */
+.tt .no{flex:none;width:112px;height:140px;display:flex;
+  align-items:center;justify-content:center;border-radius:10px;
+  border:1px dashed var(--gris-chaud);background:var(--brume);
+  font:500 1.05rem/1 Inter,sans-serif;color:var(--plomb)}
+
+/* Les lignes « bientot en ligne » restent legeres : elles annoncent,
+   elles ne presentent pas. Simple numero, comme avant. */
+.vl .vg{flex:none;width:34px;height:34px;display:flex;
+  align-items:center;justify-content:center}
+.vl .vg img{max-width:100%;max-height:100%;width:auto;height:auto;
+  display:block;border-radius:5px;border:1px solid var(--gris-chaud)}
+
+/* Sur un telephone la couverture se reduit, sans changer de rapport. */
+@media(max-width:560px){
+  .tt{gap:16px;padding:14px 4px}
+  .tt .vg,.tt .no{width:80px;height:100px}
+  .tt .no{font-size:.92rem}
+}
 .tt .corps{flex:1;min-width:0}
 .etq{display:block;font:500 .73rem/1 Inter,sans-serif;letter-spacing:.09em;
   text-transform:uppercase;color:var(--terre);margin-bottom:5px}
