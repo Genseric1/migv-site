@@ -1,0 +1,22 @@
+IMAGES DE COUVERTURE DES TRAITES
+================================
+
+Deposez ici le fichier image d'un traite, puis ouvrez ressources.js et
+ajoutez le champ « img » sur la ligne de ce traite :
+
+   {n:28,p:1,t:"Le jeune et la priere par le silence",
+    txt:'la-pri-re-par-le-silence',
+    img:'images/traites/le-silence.jpg'},
+
+C'est tout. La ligne de liste affichera l'image a la place de son numero.
+
+AUCUNE CONTRAINTE DE FORME. Le cadre fait 62 pixels de cote, mais
+l'image n'y est JAMAIS rognee : une image large laisse deux bandes en
+haut et en bas, une image haute deux bandes sur les cotes, et on la
+voit toujours entiere. Vous n'avez donc pas a la recadrer avant.
+
+Pour qu'elle reste nette sur un ecran fin, visez tout de meme au moins
+200 pixels sur son plus petit cote. Formats acceptes : jpg, png, webp.
+
+Si le fichier manque ou change de nom, la ligne revient d'elle-meme a
+son numero : rien ne casse.

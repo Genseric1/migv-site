@@ -113,6 +113,25 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .tt.lisible:hover{background:var(--brume)}
 .tt .no{flex:none;width:34px;font:500 .84rem/1 Inter,sans-serif;color:var(--plomb);
   text-align:right}
+
+/* ---- le cadre d'image d'un traite -------------------------------
+   Le cadre est petit et de taille fixe, mais L'IMAGE N'EST JAMAIS
+   ROGNEE. Trois declarations s'en chargent, et elles se doublent
+   volontairement :
+     max-width / max-height : la boite de l'image ne peut pas depasser
+       le cadre, quelle que soit la taille du fichier ;
+     width / height : auto   : ses proportions sont conservees ;
+     object-fit : contain    : la rend entiere a l'interieur.
+   Son contraire, cover, remplirait le cadre en coupant les bords.
+   Le fond brume occupe les bandes laissees par une image qui n'est
+   pas carree, pour qu'elles aient l'air voulues. */
+.tt .vg,.vl .vg{flex:none;width:62px;height:62px;border-radius:8px;
+  overflow:hidden;background:var(--brume);border:1px solid var(--gris-chaud);
+  display:flex;align-items:center;justify-content:center}
+.tt .vg img,.vl .vg img{max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block}
+/* Sur un telephone la ligne est plus serree : le cadre suit. */
+@media(max-width:560px){.tt .vg,.vl .vg{width:48px;height:48px}}
 .tt .corps{flex:1;min-width:0}
 .etq{display:block;font:500 .73rem/1 Inter,sans-serif;letter-spacing:.09em;
   text-transform:uppercase;color:var(--terre);margin-bottom:5px}
@@ -404,7 +423,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=11"></script>
+<script src="ressources.js?v=14"></script>
 <script src="commun.js?v=22"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -451,7 +470,7 @@ function rendre(garderLaPage){
     /* Le numero affiche est t.p, celui de la parution, et non t.n,
        celui du recueil du ministere : voir ressources.js. */
     return '<button class="tt lisible" data-id="'+t.txt+'">'
-      +'<span class="no">'+t.p+'</span>'
+      +vignette(t, t.p)
       +'<span class="corps"><span class="etq">Traité &middot; '
       +minutesTexte(d.mots)+' min de lecture</span>'
       +'<h3>'+surl(echapper(t.t),q)+'</h3></span>'
@@ -459,6 +478,7 @@ function rendre(garderLaPage){
       +'</button>';
   }).join('');
   document.querySelectorAll('.tt.lisible').forEach(b=>b.onclick=()=>ouvrir(b.dataset.id));
+  vignettesSures($('#liste'));
   poserCommandes(r.length);
 }
 
@@ -552,12 +572,13 @@ const APERCU=3;
   z.innerHTML='<p class="tit">Les prochains mis en ligne</p>'
     +montres.map(function(t,i){
        return '<div class="vl" aria-hidden="true">'
-         +'<span class="no">'+(TRAITES_PARUS.length+i+1)+'</span>'
+         +vignette(t, TRAITES_PARUS.length+i+1)
          +'<span class="fl">'+echapper(t.t)+'</span>'
          +'<span class="etat">Bientôt en ligne</span></div>';
      }).join('')
     +(reste ? '<p class="reste">Et '+reste+' autres suivront.</p>'
             : '');
+  vignettesSures(z);
 })();
 
 var tete=document.querySelector('.tete'),

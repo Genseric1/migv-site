@@ -119,7 +119,8 @@ const TRAITES=[
  {n:25,t:"Dans le monde mais pas du monde",vieuxtxt:'dans-le-monde-mais-pas-du-monde'},
  {n:26,t:"La perfection en Christ"},
  {n:27,t:"Aux pieds du Seigneur",vieuxtxt:'aux-pieds-du-seigneur'},
- {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence'},
+ {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence',
+  img:'images/traites/le-jeune-et-la-priere-par-le-silence.svg'},
  {n:29,t:"La maison de Dieu"},
  {n:30,t:"Le sacerdoce nouveau"},
  {n:31,t:"Adam, Moïse et Jésus-Christ"},
@@ -261,6 +262,65 @@ function rendrePara(p){
    Pour mettre un traite en ligne : lui donner le p suivant, et un
    txt dont le contenu vient du ministere. */
 const PAR_PARUTION    = (a,b) => a.p - b.p;
+/* ================= L'IMAGE D'UN TRAITE ==============================
+
+   Chaque traite PEUT porter une image de couverture. C'est un champ
+   facultatif, « img », a cote de « t » et de « txt » :
+
+     {n:28,p:1,t:"Le jeune et la priere par le silence",
+      txt:'la-pri-re-par-le-silence',
+      img:'images/traites/le-silence.jpg'},
+
+   Le fichier se depose dans maquette/images/traites/. Rien d'autre
+   n'est a toucher : la ligne de liste se met a afficher l'image a la
+   place de son numero, partout ou vignette() est appelee.
+
+   LA REGLE : LE CADRE EST PETIT, L'IMAGE N'EST JAMAIS ROGNEE.
+   Le cadre fait 62 px de cote. Une image large y laisse deux bandes
+   en haut et en bas, une image haute deux bandes sur les cotes, et
+   on la voit toujours ENTIERE. C'est « object-fit: contain » qui s'en
+   charge, dans la feuille de style de la page ; son contraire,
+   « cover », remplirait le cadre en coupant les bords, ce que nous ne
+   voulons pas. Le ministere peut donc deposer la photo qu'il veut,
+   quelle que soit sa forme, sans avoir a la recadrer.
+   =================================================================== */
+
+/* Pas de loading="lazy" ici, et c'est delibere : une image differee
+   n'est PAS chargee tant que sa ligne est hors de l'ecran, et le
+   cadre reste vide jusqu'a ce qu'on fasse defiler. Sur des vignettes
+   de 62 pixels, differer ne fait rien gagner et coute l'affichage.
+
+   Rend la pastille de gauche d'une ligne : l'image si le traite en a
+   une, son numero de parution sinon. Le numero est passe a part, car
+   il differe selon la liste (parution pour les traites en ligne,
+   rang pour ceux a venir). */
+function vignette(t, numero){
+  if(!t || !t.img) return '<span class="no">'+numero+'</span>';
+  return '<span class="vg" data-no="'+echapper(String(numero))+'">'
+       + '<img src="'+echapper(t.img)+'" alt=""></span>';
+}
+
+/* Un filet de securite : si le fichier manque ou a ete renomme, la
+   ligne retombe sur son numero plutot que d'afficher l'icone d'image
+   cassee. On traite les deux cas : l'image qui echouera tout a
+   l'heure (onerror), et celle qui a DEJA echoue avant que ce code ne
+   passe (complete sans naturalWidth). */
+function vignettesSures(racine){
+  var zone = racine || document;
+  Array.prototype.forEach.call(zone.querySelectorAll('.vg img'), function(im){
+    function retomber(){
+      var cadre = im.parentNode;
+      if(!cadre) return;
+      var s = document.createElement('span');
+      s.className = 'no';
+      s.textContent = cadre.getAttribute('data-no') || '';
+      cadre.parentNode.replaceChild(s, cadre);
+    }
+    im.addEventListener('error', retomber);
+    if(im.complete && !im.naturalWidth) retomber();
+  });
+}
+
 const TRAITES_PARUS   = TRAITES.filter(t => t.p).sort(PAR_PARUTION);
 const LIVRES_PARUS    = LIVRES.filter(l => l.p).sort(PAR_PARUTION);
 const TRAITES_A_VENIR = TRAITES.filter(t => !t.p);
