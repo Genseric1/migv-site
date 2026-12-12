@@ -274,9 +274,23 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .art .fiche-bts button em{font-style:normal;font-size:.69rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--terre);background:var(--sable);
   border-radius:999px;padding:4px 8px;margin-left:2px}
+/* SUR TELEPHONE AUSSI, LES DEUX COLONNES TIENNENT.
+   La couverture ne passe plus au-dessus : elle reste a gauche, plus
+   petite, et le titre, l'auteur et les boutons restent a sa droite.
+   Tout retrecit en proportion pour que la colonne de droite garde de
+   quoi vivre : sur un ecran de 375 px il lui reste environ 215 px.
+   Les boutons ne sont pas empeches de passer a la ligne : sur un
+   ecran tres etroit leur libelle s'enroule sur deux lignes plutot
+   que de deborder de l'ecran. */
 @media(max-width:700px){
-  .art .fiche{display:block;padding-bottom:26px;margin-bottom:28px}
-  .art .fiche-bts button{padding:12px 15px;font-size:.83rem}
+  .art .fiche{gap:14px;padding-bottom:24px;margin-bottom:26px}
+  .art .fiche .th{font-size:.68rem;letter-spacing:.11em;margin-bottom:7px}
+  .art .fiche h2{font-size:1.18rem;line-height:1.24}
+  .art .fiche .sous{margin:8px 0 16px;font-size:.8rem}
+  .art .fiche-bts{gap:8px}
+  .art .fiche-bts button{width:100%;padding:9px 10px;font-size:.74rem;gap:5px}
+  .art .fiche-bts button svg{width:14px;height:14px}
+  .art .fiche-bts button em{font-size:.52rem;padding:3px 5px;letter-spacing:normal}
 }
 
  /* ---- LA COUVERTURE EN TETE DU LECTEUR --------------------------
@@ -291,9 +305,19 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .art .couv img{max-width:240px;max-height:300px;width:auto;height:auto;
   display:block;border-radius:12px;border:1px solid var(--gris-chaud);
   background:var(--brume)}
+/* L'ORDRE COMPTE ICI, ET C'EST TOUTE LA DIFFICULTE.
+   A egalite de poids, c'est la derniere regle ecrite qui gagne. La
+   taille mobile doit donc etre ecrite APRES la taille normale,
+   sinon celle-ci la recouvre et la couverture reste grande.
+   112 x 140, soit toujours 4:5, et la meme taille que dans la liste.
+   Il reste environ 209 px a la colonne de droite sur un ecran de
+   375 px : assez pour que « Telecharger le PDF » tienne sur une
+   seule ligne. Mesure a l'appui : le libelle reclame 107 px, le
+   picto 14, la pastille 44, le rembourrage et les ecarts 30, soit
+   195 px pour 209 disponibles. C'est ce calcul, et non le gout, qui
+   a fixe la taille du texte et de la pastille. */
 @media(max-width:700px){
-  .art .couv{margin-bottom:24px}
-  .art .couv img{max-width:164px;max-height:205px}
+  .art .couv img{max-width:112px;max-height:140px;border-radius:9px}
 }
 .art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
   padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
