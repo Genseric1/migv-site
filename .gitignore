@@ -52,3 +52,5 @@ images/sources/
 # sont plus publies : douze pages hors circuit trainaient en ligne, avec
 # d anciens pieds, d anciennes polices et une bibliotheque de 670 Ko.
 prototypes/
+_donnees.json
+_err.txt

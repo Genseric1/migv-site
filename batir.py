@@ -67,6 +67,7 @@ injecte peut deformer une page, il ne peut pas voler de donnees.
 
 import json, io, re, os, hashlib, sys
 import batir_enseignements
+import prerendu
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DEBUT  = '<!-- DEBUT TETE AUTOMATIQUE'
@@ -388,9 +389,15 @@ def main():
     cfg  = json.load(io.open(os.path.join(RACINE, 'pages.json'), encoding='utf-8'))
     site, pages = cfg['site'], cfg['pages']
 
-    n = prerendre_textes(site)
-    print('%d enseignements ecrits dans la liste de textes.html.' % n)
     alertes, faits = [], 0
+
+    # Le pre-rendu D'ABORD : il ecrit dans le corps des pages, et les
+    # empreintes de la CSP doivent etre calculees sur le HTML final.
+    n = prerendre_textes(site)
+    pr, alertes_pr = prerendu.fabriquer()
+    alertes.extend(alertes_pr)
+    print('%d enseignements ecrits dans la liste de textes.html.' % n)
+    print('%d conteneurs pre-rendus dans les pages de liste.' % pr)
 
     for nom, p in pages.items():
         chemin = os.path.join(RACINE, nom)

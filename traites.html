@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2fQdypSUJ7rsv9pR5njvYyBOc3exu8ruNVXQoZJnNdQ='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-cUzBH+F6FqI6TkbvcjtcWpB1v9KiVWMnsDiKTSeMwMg='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -543,7 +543,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=18"></script>
+<script src="ressources.js?v=19"></script>
 <script src="commun.js?v=27"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -590,7 +590,7 @@ function rendre(garderLaPage){
     /* Le numero affiche est t.p, celui de la parution, et non t.n,
        celui du recueil du ministere : voir ressources.js. */
     return '<button class="tt lisible" data-id="'+t.txt+'">'
-      +vignette(t, t.p)
+      +vignetteTraite(t, t.p)
       +'<span class="corps"><span class="etq">Traité &middot; '
       +minutesTexte(d.mots)+' min de lecture</span>'
       +'<h3>'+surl(echapper(t.t),q)+'</h3></span>'
@@ -745,7 +745,7 @@ const APERCU=3;
   z.innerHTML='<p class="tit">Les prochains mis en ligne</p>'
     +montres.map(function(t,i){
        return '<div class="vl" aria-hidden="true">'
-         +vignette(t, TRAITES_PARUS.length+i+1)
+         +vignetteTraite(t, TRAITES_PARUS.length+i+1)
          +'<span class="fl">'+echapper(t.t)+'</span>'
          +'<span class="etat">Bientôt en ligne</span></div>';
      }).join('')

@@ -296,7 +296,17 @@ const PAR_PARUTION    = (a,b) => a.p - b.p;
 
    Le fichier se depose dans maquette/images/traites/. Rien d'autre
    n'est a toucher : la ligne de liste se met a afficher l'image a la
-   place de son numero, partout ou vignette() est appelee.
+   place de son numero, partout ou vignetteTraite() est appelee.
+
+   LE NOM EST « vignetteTraite » ET NON « vignette », ET C'EST UNE
+   CORRECTION. Appelee « vignette », cette fonction ecrasait la
+   declaration const vignette=vignetteVideo que videos.html et
+   videos-toutes.html portent depuis le premier jour. Deux
+   declarations du meme nom au premier niveau levent une
+   SyntaxError, et une SyntaxError n'arrete pas une ligne : elle
+   annule TOUT le script de la page. Les deux pages de videos
+   n'affichaient donc plus rien du tout. Mesure du 14 decembre sur le
+   site en ligne : zero video, zero theme, titre de la vedette vide.
 
    LA REGLE : LE CADRE EST PETIT, L'IMAGE N'EST JAMAIS ROGNEE.
    Le cadre fait 62 px de cote. Une image large y laisse deux bandes
@@ -317,7 +327,7 @@ const PAR_PARUTION    = (a,b) => a.p - b.p;
    une, son numero de parution sinon. Le numero est passe a part, car
    il differe selon la liste (parution pour les traites en ligne,
    rang pour ceux a venir). */
-function vignette(t, numero){
+function vignetteTraite(t, numero){
   if(!t || !t.img) return '<span class="no">'+numero+'</span>';
   return '<span class="vg" data-no="'+echapper(String(numero))+'">'
        + '<img src="'+echapper(t.img)+'" alt="" width="1080" height="1350"></span>';
