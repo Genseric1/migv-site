@@ -78,99 +78,106 @@ function carteCI(hote){
   const LON=[-8.72,-2.41], LAT=[4.26,10.82];
   const dLon=LON[1]-LON[0], dLat=LAT[1]-LAT[0];
   const kmLon=dLon*110.6*Math.cos(7.5*Math.PI/180), kmLat=dLat*110.6;
-  const MH=596, MW=MH*(kmLon/kmLat);
-  const MX=(VB_W-MW)/2, MY=42;
-  const px=lon=>MX+((lon-LON[0])/dLon)*MW;
-  const py=lat=>MY+((LAT[1]-lat)/dLat)*MH;
-  const GAUCHE=MX-40, DROITE=MX+MW+40;
 
-  const trace='M'+CONTOUR.map(p=>px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)).join(' L')+' Z';
-  /* labms / flms : la version telephone des etiquettes, voir plus bas. */
-  let pts='',labs='',fls='',mbs='',labms='',flms='';
+  /* LA TAILLE DU PAYS DEPEND DE LA LARGEUR DE L'ECRAN, ET VOICI
+     POURQUOI. Le dessin fait toujours 1240 unites de large. Ce que
+     le pays n'occupe pas, ce sont les deux marges ou s'ecrivent le
+     nom de la ville et sa region.
 
-  ASSEMBLEES.forEach((v,i)=>{
-    const x=px(v.lon), y=py(v.lat);
-    pts+=`<g class="g-ville" data-i="${i}">
-        <circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18"/>
-        <circle class="pt${v.siege?' siege':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v.siege?12:9}"/>
-      </g>`;
-    const dr=v.cote==='d', lx=dr?DROITE:GAUCHE, anc=dr?'start':'end';
-    const contact=[v.pasteur,v.tel].filter(Boolean).join(' · ');
-    labs+=`<g class="lab" data-i="${i}">
-        <rect class="zone" x="${dr?lx-10:lx-270}" y="${v.ly-32}" width="280" height="84"/>
-        <text class="nom" x="${lx}" y="${v.ly}" text-anchor="${anc}">${v.n}</text>
-        <text class="reg" x="${lx}" y="${v.ly+27}" text-anchor="${anc}">${v.r}</text>
-        <text class="past" x="${lx}" y="${v.ly+49}" text-anchor="${anc}">${contact}</text>
-      </g>`;
-    const dep=dr?lx-18:lx+18, dx=x-(dr?14:-14), cx=(dep+dx)/2, cy=v.ly-52;
-    fls+=`<path class="fleche" data-i="${i}" marker-end="url(#fl-${hote.id})"
-        d="M${dep} ${v.ly-9} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${dx.toFixed(1)} ${y.toFixed(1)}"/>`;
-    /* --- l'etiquette compacte, posee contre le point ---------------
-       Sous 820 px les etiquettes laterales et leurs fleches sont
-       cachees : a cette largeur elles sont illisibles. Il ne restait
-       alors, au doigt, que la pastille qui s'allumait SOUS la carte.
-       La carte elle-meme ne repondait pas, et l'animation de la
-       fleche disparaissait.
+     Sur ordinateur le pays mesure 596 de haut et laisse 296 unites
+     de chaque cote : largement assez, puisque le dessin y est
+     reduit de 11 pour cent seulement.
 
-       Chaque ville recoit donc une seconde etiquette, plantee contre
-       son point comme un petit drapeau, avec sa propre hampe qui se
-       trace. Elle ne sert qu'au telephone, et seule celle de la ville
-       choisie s'affiche : deux voisines ne peuvent pas se chevaucher.
+     Sur telephone le meme dessin est reduit au quart. Pour que la
+     region reste lisible il lui faut environ 30 unites de corps, et
+     « Vallee du Bandama » en reclame alors pres de 370. Les 296
+     disponibles ne suffisaient pas : c'est la raison pour laquelle
+     la region avait d'abord disparu.
 
-       Le drapeau part vers l'interieur du pays, pour ne pas sortir du
-       cadre quand la ville est sur un bord.                        */
-    const ins = x < MX + MW/2 ? 1 : -1;
-    const hx = x + ins*52, hy = y - 46;
-    flms+=`<path class="flm" data-i="${i}" d="M${x.toFixed(1)} ${(y-10).toFixed(1)}
-        V${hy.toFixed(1)} H${hx.toFixed(1)}"/>`;
-    labms+=`<text class="nomm" data-i="${i}" x="${(hx+ins*7).toFixed(1)}"
-        y="${(hy-11).toFixed(1)}" text-anchor="${ins>0?'start':'end'}">${v.n}</text>`;
+     On retrecit donc le pays sur telephone, de 596 a 430 de haut.
+     Les marges passent de 296 a 375 unites, et la region tient. Le
+     pays y perd : d'environ 142 px de large il descend vers 102. Le
+     CSS grossit ses points en consequence.
 
-    mbs+=`<button class="mb" data-i="${i}">${v.n}<small>${v.r}</small>${
-      contact?`<em>${contact}</em>`:''}</button>`;
-  });
+     Il faut redessiner, et non pas seulement recadrer : la position
+     des etiquettes et le trace des fleches dependent tous deux de
+     la taille du pays. */
+  const petit = matchMedia('(max-width:820px)');
 
-  hote.innerHTML=`<svg viewBox="0 0 ${VB_W} ${VB_H}" class="carte-ci" role="img"
-      aria-label="Carte de la Côte d'Ivoire situant les huit assemblées du ministère">
-    <defs><marker id="fl-${hote.id}" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-    <path class="pays" d="${trace}"/>
-    <g class="g-fl">${fls}</g><g class="g-flm">${flms}</g>${pts}${labs}<g class="g-labm">${labms}</g>
-  </svg><div class="mobiles">${mbs}</div>`;
+  function dessiner(){
+    const MH = petit.matches ? 430 : 596;
+    const MW = MH*(kmLon/kmLat);
+    const MX = (VB_W-MW)/2, MY = petit.matches ? (VB_H-MH)/2 : 42;
+    const px=lon=>MX+((lon-LON[0])/dLon)*MW;
+    const py=lat=>MY+((LAT[1]-lat)/dLat)*MH;
+    /* L'ecart entre la cote et l'etiquette : 40 unites sur
+       ordinateur, 30 sur telephone. Dix unites de moins de chaque
+       cote, ce sont dix unites de plus pour ecrire la region. */
+    const ECART = petit.matches ? 30 : 40;
+    const GAUCHE=MX-ECART, DROITE=MX+MW+ECART;
+    /* L'ecart entre le nom et sa region. Sur telephone les deux
+       lignes sont ecrites plus gros pour rester lisibles : il faut
+       donc les eloigner, sans quoi le bas du nom vient toucher le
+       haut de la region. */
+    const DY = petit.matches ? 36 : 27, DY2 = petit.matches ? 62 : 49;
 
-  hote.querySelectorAll('.fleche,.flm').forEach(f=>f.style.setProperty('--len',f.getTotalLength()));
+    const trace='M'+CONTOUR.map(p=>px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)).join(' L')+' Z';
+    let pts='',labs='',fls='';
 
-  /* --- le cadrage : le meme dessin a toutes les largeurs ----------
-     Le telephone montrait auparavant une carte recadree sur le pays
-     seul, sans les etiquettes laterales, remplacees par une liste de
-     pastilles sous la carte. Le ministere veut le dessin de
-     l'ordinateur partout : le pays au milieu, les noms de part et
-     d'autre. On ne recadre donc plus.
+    ASSEMBLEES.forEach((v,i)=>{
+      const x=px(v.lon), y=py(v.lat);
+      pts+=`<g class="g-ville" data-i="${i}">
+          <circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18"/>
+          <circle class="pt${v.siege?' siege':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v.siege?12:9}"/>
+        </g>`;
+      const dr=v.cote==='d', lx=dr?DROITE:GAUCHE, anc=dr?'start':'end';
+      const contact=[v.pasteur,v.tel].filter(Boolean).join(' · ');
+      labs+=`<g class="lab" data-i="${i}">
+          <rect class="zone" x="${dr?lx-10:lx-270}" y="${v.ly-32}" width="280" height="84"/>
+          <text class="nom" x="${lx}" y="${v.ly}" text-anchor="${anc}">${v.n}</text>
+          <text class="reg" x="${lx}" y="${v.ly+DY}" text-anchor="${anc}">${v.r}</text>
+          <text class="past" x="${lx}" y="${v.ly+DY2}" text-anchor="${anc}">${contact}</text>
+        </g>`;
+      const dep=dr?lx-ECART*0.45:lx+ECART*0.45, dx=x-(dr?14:-14),
+            cx=(dep+dx)/2, cy=v.ly-52;
+      fls+=`<path class="fleche" data-i="${i}" marker-end="url(#fl-${hote.id})"
+          d="M${dep} ${v.ly-9} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${dx.toFixed(1)} ${y.toFixed(1)}"/>`;
+    });
 
-     Le prix est connu et assume : le dessin fait 1240 unites de
-     large alors que le pays n'en occupe que 569. Les 671 restantes
-     sont les deux marges ou s'ecrivent les noms. Sur un telephone de
-     375 px, le pays tombe a environ 153 px et les noms sont agrandis
-     par le CSS pour rester lisibles.                              */
+    hote.innerHTML=`<svg viewBox="0 0 ${VB_W} ${VB_H}" class="carte-ci" role="img"
+        aria-label="Carte de la Côte d'Ivoire situant les huit assemblées du ministère">
+      <defs><marker id="fl-${hote.id}" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+      <path class="pays" d="${trace}"/>
+      <g class="g-fl">${fls}</g>${pts}${labs}
+    </svg>`;
 
-  let actif=null;
-  const eteindre=()=>{actif=null;
-    hote.querySelectorAll('.fleche.on,.flm.on,.lab.actif,.nomm.actif,.mb.actif,.g-ville.actif,.halo.on')
-      .forEach(e=>e.classList.remove('on','actif'))};
-  const choisir=i=>{
-    if(actif===i){eteindre();return}
-    eteindre(); actif=i;
-    hote.querySelector(`.fleche[data-i="${i}"]`).classList.add('on');
-    hote.querySelector(`.lab[data-i="${i}"]`).classList.add('actif');
-    hote.querySelector(`.flm[data-i="${i}"]`).classList.add('on');
-    hote.querySelector(`.nomm[data-i="${i}"]`).classList.add('actif');
-    hote.querySelector(`.mb[data-i="${i}"]`).classList.add('actif');
-    const g=hote.querySelector(`.g-ville[data-i="${i}"]`);
-    g.classList.add('actif'); g.querySelector('.halo').classList.add('on');
-  };
-  hote.querySelectorAll('.lab,.g-ville,.mb').forEach(el=>
-    el.addEventListener('click',e=>{e.stopPropagation();choisir(+el.dataset.i)}));
-  hote.querySelector('svg').addEventListener('click',eteindre);
+    hote.querySelectorAll('.fleche').forEach(f=>f.style.setProperty('--len',f.getTotalLength()));
+    brancher();
+  }
+
+  /* Les ecouteurs sont reposes a chaque dessin : innerHTML remplace
+     les elements, donc ceux d'avant n'existent plus. */
+  function brancher(){
+    let actif=null;
+    const eteindre=()=>{actif=null;
+      hote.querySelectorAll('.fleche.on,.lab.actif,.g-ville.actif,.halo.on')
+        .forEach(e=>e.classList.remove('on','actif'))};
+    const choisir=i=>{
+      if(actif===i){eteindre();return}
+      eteindre(); actif=i;
+      hote.querySelector(`.fleche[data-i="${i}"]`).classList.add('on');
+      hote.querySelector(`.lab[data-i="${i}"]`).classList.add('actif');
+      const g=hote.querySelector(`.g-ville[data-i="${i}"]`);
+      g.classList.add('actif'); g.querySelector('.halo').classList.add('on');
+    };
+    hote.querySelectorAll('.lab,.g-ville').forEach(el=>
+      el.addEventListener('click',e=>{e.stopPropagation();choisir(+el.dataset.i)}));
+    hote.querySelector('svg').addEventListener('click',eteindre);
+  }
+
+  dessiner();
+  petit.addEventListener('change', dessiner);
 }
 
 function entete(actif){

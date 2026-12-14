@@ -235,25 +235,19 @@ p{margin:0 0 1.1em}
    ailleurs sur le site.                                          */
 .carte-ci .g-flm,.carte-ci .g-labm,.mobiles{display:none}
 @media(max-width:820px){
-  /* LA REGION NE S'AFFICHE PLUS, ET C'EST UNE MESURE QUI L'A DECIDE.
-     « Vallee du Bandama » reclame 347 unites pour les 296 qui
-     separent le bord du dessin de la cote du pays. Pour la faire
-     tenir il faudrait descendre a 24 unites, soit 6 px a l'ecran :
-     elle serait la sans etre lisible. Entre une region illisible et
-     un nom de ville lisible, on garde le nom. La region reste
-     visible sur ordinateur, ou la place existe.
-
-     40 unites pour le nom : « Zouan-Hounien », le plus long,
-     reclame alors 293 unites pour les 296 disponibles. C'est la
-     plus grande taille qui tienne, et elle rend 10 px. */
-  .carte-ci .nom{font-size:40px}
-  .carte-ci .reg,.carte-ci .past{display:none}
+  /* LA VILLE ET SA REGION, COMME SUR ORDINATEUR. commun.js retrecit
+     le pays sur telephone, ce qui porte chaque marge de 296 a 375
+     unites : la region y tient enfin. Les corps ci-dessous sont
+     calcules pour cette place, et verifies au navigateur. */
+  .carte-ci .nom{font-size:48px}
+  .carte-ci .reg{font-size:32px;letter-spacing:.04em}
+  .carte-ci .past{font-size:32px}
   .carte-ci .fleche{stroke-width:4}
-  /* Le pays ne fait plus que 142 px de large : un point de rayon 9
-     y tomberait a 2 px. */
-  .carte-ci .pt{r:13;stroke-width:5}
-  .carte-ci .pt.siege{r:16}
-  .carte-ci .g-ville:hover .pt,.carte-ci .g-ville.actif .pt{r:19}
+  /* Le pays ne fait plus qu'une centaine de pixels de large : un
+     point de rayon 9 y tomberait a 2 px. */
+  .carte-ci .pt{r:15;stroke-width:5}
+  .carte-ci .pt.siege{r:19}
+  .carte-ci .g-ville:hover .pt,.carte-ci .g-ville.actif .pt{r:22}
   .carte-ci .pays{stroke-width:5}
 }
 
