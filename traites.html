@@ -778,8 +778,10 @@ const APERCU=3;
          +'<span class="fl">'+echapper(t.t)+'</span>'
          +'<span class="etat">Bientôt en ligne</span></div>';
      }).join('')
-    +(reste ? '<p class="reste">Et '+reste+' autres suivront.</p>'
-            : '');
+    /* Le nombre n'est plus annonce. « reste » sert encore, mais
+       uniquement a savoir s'il faut afficher la phrase : s'il ne
+       reste rien apres l'apercu, il n'y a rien a annoncer. */
+    +(reste ? '<p class="reste">D\'autres suivront.</p>' : '');
   vignettesSures(z);
 })();
 
