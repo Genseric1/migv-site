@@ -20,3 +20,41 @@ Pour qu'elle reste nette sur un ecran fin, visez tout de meme au moins
 
 Si le fichier manque ou change de nom, la ligne revient d'elle-meme a
 son numero : rien ne casse.
+
+COMMENT NOMMER LE FICHIER
+=========================
+
+Le nom du fichier compte un peu pour Google Images : c'est un signal
+qu'il lit pour comprendre ce que l'image montre, surtout quand le
+reste de la page en dit peu. Un signal secondaire, moins fort que le
+texte autour de l'image, mais reel.
+
+LA REGLE : le nom dit CE QUE L'IMAGE MONTRE, c'est-a-dire le titre du
+traite. Il ne dit pas a qui elle appartient.
+
+   le-jeune-et-la-priere-par-le-silence.webp     OUI
+   migv-traite-28.webp                           NON
+   migv-couverture.webp                          NON
+   IMG_4821.jpg                                  NON
+
+NE PAS METTRE « MIGV » DANS LE NOM. Trois raisons :
+
+1. « MIGV » ne dit pas ce que l'image montre. Un moteur de recherche
+   sait deja a qui appartient le site : c'est ecrit dans son adresse
+   et dans ses donnees structurees.
+
+2. L'adresse du fichier contient DEJA le mot. Elle s'ecrit en entier
+   genseric1.github.io/migv-site/images/traites/..., ce qui donnerait
+   .../migv-site/images/traites/migv-quelque-chose.webp. Deux fois le
+   meme mot dans la meme adresse.
+
+3. Repeter le meme mot dans tous les noms de fichiers est exactement
+   le motif que les moteurs traitent comme du bourrage de mots-cles.
+   Cela ne fait pas monter, cela peut faire descendre.
+
+DANS LE DETAIL :
+- tout en minuscules ;
+- des traits d'union entre les mots, jamais d'espace ni de soulignement ;
+- pas d'accents : « priere » et non « prière », « jeune » et non « jeûne » ;
+- le format webp de preference, sinon jpg ;
+- 1080 x 1350 pixels est la taille ideale, mais rien n'y oblige.
