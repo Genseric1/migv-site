@@ -382,11 +382,132 @@ function dernierDimanche(){
   return cles[cles.length-1];
 }
 
+
+/* ================= LE PIED DE PAGE REFONDU =================
+   IL ETAIT ECRIT A DIX ENDROITS, EN TROIS VERSIONS QUI AVAIENT
+   DIVERGE. Cinq pages le recevaient de refonte.js ; les neuf autres
+   le portaient en clair dans leur HTML. Et sur ces neuf, index.html
+   n'avait pas tout a fait le meme que les huit autres.
+
+   Resultat : corriger le pied demandait dix modifications, et il a
+   suffi d'en oublier une pour que les versions s'ecartent. C'est ce
+   qui s'est passe trois fois : les icones, la mention de droits, et
+   le message du formulaire.
+
+   Il est desormais ici, dans commun.js, que LES QUATORZE PAGES
+   chargent deja. Un seul endroit, donc plus de derive possible.
+
+   CE QUI A ETE RETENU DE CHAQUE VERSION, ET POURQUOI :
+   - LES ICONES viennent d'index.html. Les neuf autres pages et
+     refonte.js portaient un TikTok deforme et un microphone ; sur
+     index.html le TikTok est correct et le dernier cercle est la
+     marque Spotify, qui correspond au canal annonce sur la page
+     Contact. C'est une correction, pas une preference.
+   - LA MENTION DE DROITS garde « Tous droits reserves », que treize
+     pages sur quatorze affichaient. Seule index.html ne l'avait pas.
+   - LE MESSAGE DU FORMULAIRE garde la formulation precise des neuf
+     pages, et non le « sera relie des la mise en ligne » de
+     refonte.js, qui promet une date que personne ne tient.
+
+   Les deux colonnes de liens portent chacune un titre. Sur un grand
+   ecran elles se lisaient d'elles-memes ; sur un telephone elles
+   s'empilent, et le pied devenait douze liens d'affilee sans la
+   moindre articulation. Les titres sont ecrits ici plutot qu'en CSS
+   parce qu'ils disent quelque chose, et qu'ils servent aussi a la
+   lecture vocale.
+
+   SIX LIENS ET SIX, et non sept et cinq : la seconde colonne
+   s'arretait deux lignes trop tot et le bas du bloc faisait un
+   escalier. « Le dimanche » dit QUAND l'assemblee se reunit, ce qui
+   n'est ni a lire ni a voir ; il se tient a cote de « Nos
+   assemblees », qui dit OU.                                      */
+const PIED_COLONNES = [
+  ['\u00c0 lire et \u00e0 voir',
+   [['enseignements.html','Enseignements'],
+   ['traites.html','Trait\u00e9s'],
+   ['livres.html','Livres'],
+   ['textes.html','Les textes'],
+   ['collections.html','Collections'],
+   ['videos.html','Les vid\u00e9os']]],
+  ['Le minist\u00e8re',
+   [['actualites.html','Actualit\u00e9s'],
+   ['histoire.html','Notre histoire'],
+   ['biographie.html','Le fondateur'],
+   ['dimanche.html','Le dimanche'],
+   ['contact.html','Nos assembl\u00e9es'],
+   ['contact.html','Nous \u00e9crire']]]
+];
+
+/* Un trace SVG par reseau, sans fichier a telecharger ni police
+   d'icones. Les liens sont encore des diese : le ministere n'a pas
+   transmis les adresses. */
+const PIED_RESEAUX = [
+  ['YouTube',  '<path d="M3 7.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/><path d="M10 9.2 15 12l-5 2.8Z"/>'],
+  ['Facebook', '<path d="M14.5 21v-8h2.7l.5-3h-3.2V8.2c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h3.1v8Z"/>'],
+  ['Instagram','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r=".9" fill="currentColor" stroke="none"/>'],
+  ['WhatsApp', '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 9.4c.3-.7.6-.7.9-.7.3 0 .6.1.8.6l.5 1.2-.7.8c.5 1 1.3 1.8 2.3 2.3l.8-.7 1.2.5c.5.2.6.5.6.8 0 .3 0 .6-.7.9-.8.3-2 .2-3.5-.8a7 7 0 0 1-2.4-2.5c-.8-1.4-.9-2.1-.6-2.4Z"/>'],
+  ['TikTok',   '<path d="M10.5 21a4.2 4.2 0 1 1 4.2-4.2V3.2c.3 2.3 2 4 4.3 4.2"/>'],
+  ['Podcast',  '<circle cx="12" cy="12" r="8.5"/><path d="M7.6 9.6q4.4-1.2 8.8.9M8.1 13q3.6-1 7.1.8M8.7 16q2.7-.8 5.3.6"/>']
+];
+
+function piedRefonte(){
+  const cols = PIED_COLONNES.map(function(c){
+    return '<div><h4>' + c[0] + '</h4>' + c[1].map(function(l){
+      return '<a href="' + l[0] + '">' + l[1] + '</a>';
+    }).join('') + '</div>';
+  }).join('');
+
+  const res = PIED_RESEAUX.map(function(r){
+    return '<li><a href="#" aria-label="' + r[0] + '" title="' + r[0] + '">'
+         + '<svg viewBox="0 0 24 24" aria-hidden="true">' + r[1] + '</svg></a></li>';
+  }).join('');
+
+  return '<div class="wrap">'
+    + '<div class="appel">'
+    +   '<p>Tout ce que le minist\u00e8re publie est en acc\u00e8s libre, et le restera.</p>'
+    + '</div>'
+    + '<div class="corps">'
+    +   '<div class="colonnes">' + cols + '</div>'
+    +   '<div class="lettre">'
+    +     '<form id="lettre-form">'
+    +       '<input id="courriel" type="email" placeholder="Adresse e-mail" required '
+    +              'aria-label="Votre adresse e-mail">'
+    +       '<button type="submit">Abonnez-vous</button>'
+    +     '</form>'
+    +     '<p class="note" id="note"></p>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="bas">'
+    +   '<ul class="reseaux">' + res + '</ul>'
+    +   '<p class="droits">&copy; 2026 Minist\u00e8re International Gr\u00e2ce et V\u00e9rit\u00e9. '
+    +   'Tous droits r\u00e9serv\u00e9s.</p>'
+    + '</div>'
+    + '</div>';
+}
+
 (function(){
   const actif=(location.pathname.split('/').pop()||'index.html');
   const e=document.querySelector('#entete'), p=document.querySelector('#pied');
   if(e)e.innerHTML=entete(actif);
   if(p)p.innerHTML=pied();
+
+  /* Le pied refondu. refonte.js l'ecrivait pour cinq pages ; il
+     est ecrit ici pour les quatorze. Le formulaire est branche
+     juste apres, car il n'existe qu'une fois le pied pose.
+     L'ancien pied ci-dessus (#pied) sert aux prototypes, qui ne
+     portent pas de .pied-neuf : les deux cohabitent sans se
+     marcher dessus. */
+  const pn=document.querySelector('.pied-neuf');
+  if(pn){
+    pn.innerHTML=piedRefonte();
+    const f=document.getElementById('lettre-form');
+    if(f)f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      document.getElementById('note').textContent =
+        "Merci. Le formulaire n'est pas encore reli\u00e9 : il le sera quand "
+        + "le minist\u00e8re aura choisi son service d'envoi.";
+    });
+  }
 
   const burger=document.querySelector('#burger'), nav=document.querySelector('#nav');
   if(burger&&nav)burger.onclick=()=>{
