@@ -1,18 +1,14 @@
-# Maquette du site du Ministere International Grace et Verite.
-#
-# Cette version n'est pas le site definitif. Elle est en ligne pour
-# etre relue, pas pour etre trouvee : plusieurs informations restent
-# a confirmer par le ministere, et elles ne doivent pas remonter dans
-# un moteur de recherche au nom du MIGV avant de l'avoir ete.
-#
-# Le jour de la vraie mise en ligne, remplacer les deux lignes
-# ci-dessous par :   User-agent: *
-#                    Allow: /
+# Ministere International Grace et Verite
+# Ecrit par batir.py. Ne pas modifier a la main : la
+# prochaine construction effacerait la modification.
+
+# LE SITE EST EN RELECTURE. Tout est ferme, robots de
+# citation compris : une maquette ne doit pas etre citee
+# au nom du ministere. Passer indexable a true dans
+# pages.json ouvre la porte et retire les noindex.
 
 User-agent: *
 Disallow: /
 
-# Le plan du site. Il est deja a jour : batir.py le reecrit a chaque
-# fois. Les moteurs ne le liront que le jour ou la ligne Disallow
-# ci-dessus sera remplacee par Allow.
+
 Sitemap: https://genseric1.github.io/migv-site/sitemap.xml

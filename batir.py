@@ -136,10 +136,16 @@ def structurees(nom, site):
         "url": r,
         "logo": r + "images/logo.png",
         "image": r + site['image_partage'],
-        "email": "contact@migv.ci",
+        # NI ADRESSE NI COURRIEL SUR L'ACCUEIL. Decision du ministere,
+        # 14 decembre 2026 : aucune coordonnee de contact ne figure sur
+        # la page d'accueil. contact@migv.ci reste sur la page Contact,
+        # dont c'est le role. Le pays seul est conserve : il dit ou le
+        # ministere exerce, il ne mene chez personne.
+        "areaServed": {"@type": "Country", "name": "Côte d'Ivoire"},
         "founder": {"@type": "Person", "name": "Théodore Nettaud GUEU"},
-        "address": {"@type": "PostalAddress", "addressCountry": "CI",
-                    "addressLocality": "Abidjan"},
+        # Comment le ministere veut etre nomme quand on le cite : son
+        # nom complet, puis le sigle. Voir batir_enseignements.py.
+        "creditText": "%s (%s)" % (site['nom_affiche'], site['sigle']),
         "sameAs": [
             "https://www.youtube.com/@migvci1572",
             "https://www.facebook.com/people/Minist%C3%A8re-International-"
@@ -296,6 +302,88 @@ f"""{DEBUT} : ecrit par batir.py, a partir de pages.json.
 {FIN}""")
 
 
+# Les robots d'intelligence artificielle, separes en deux familles.
+# DECISION DU MINISTERE, 14 decembre 2026 : les enseignements peuvent
+# etre CITES dans les reponses des moteurs, ils ne doivent pas servir
+# a ENTRAINER des modeles.
+#
+# Les deux familles portent des noms differents, c'est ce qui rend la
+# distinction possible. Verifie avant d'ecrire ces listes : un blocage
+# trop large attrape le robot de citation en meme temps que celui
+# d'entrainement, et fait disparaitre le ministere des reponses.
+ROBOTS_ENTRAINEMENT = [
+    ('GPTBot',               "OpenAI, entrainement des modeles"),
+    ('ClaudeBot',            "Anthropic, entrainement"),
+    ('anthropic-ai',         "Anthropic, ancien nom"),
+    ('CCBot',                "Common Crawl, qui alimente de nombreux corpus"),
+    ('Applebot-Extended',    "Apple, entrainement"),
+    ('Meta-ExternalAgent',   "Meta, entrainement"),
+    ('Bytespider',           "ByteDance, entrainement"),
+    ('Omgilibot',            "revente de corpus"),
+]
+ROBOTS_CITATION = [
+    ('OAI-SearchBot',   "ce qui permet a ChatGPT de citer le ministere"),
+    ('ChatGPT-User',    "une page ouverte a la demande d'un utilisateur"),
+    ('Claude-SearchBot', "ce qui permet a Claude de citer le ministere"),
+    ('Claude-User',     "une page ouverte a la demande d'un utilisateur"),
+    ('PerplexityBot',   "Perplexity"),
+    ('Perplexity-User', "une page ouverte a la demande d'un utilisateur"),
+]
+
+
+def robots(site):
+    """Ecrit robots.txt, pilote par le meme interrupteur que les pages.
+
+    Tant que pages.json dit indexable: false, TOUT est ferme, y compris
+    les robots de citation : une maquette ne doit pas etre citee.
+
+    GOOGLE-EXTENDED N'EST PAS BLOQUE, ET C'EST UN ARBITRAGE.
+    Ce reglage commande deux choses a la fois chez Google : l'
+    entrainement de Gemini ET le fait que Gemini puisse s'appuyer sur
+    le site pour repondre. On ne peut pas refuser l'un en gardant
+    l'autre. Le ministere a choisi la citation : le reglage reste donc
+    ouvert, au prix de l'entrainement de Gemini. Pour trancher dans
+    l'autre sens, ajouter Google-Extended a ROBOTS_ENTRAINEMENT.
+
+    Googlebot n'est jamais bloque : c'est la recherche Google
+    ordinaire, et c'est aussi lui qui commande les resumes d'IA
+    affiches dans les resultats."""
+    ouvert = bool(site.get('indexable'))
+    L = ["# Ministere International Grace et Verite",
+         "# Ecrit par batir.py. Ne pas modifier a la main : la",
+         "# prochaine construction effacerait la modification.",
+         ""]
+    if not ouvert:
+        L += ["# LE SITE EST EN RELECTURE. Tout est ferme, robots de",
+              "# citation compris : une maquette ne doit pas etre citee",
+              "# au nom du ministere. Passer indexable a true dans",
+              "# pages.json ouvre la porte et retire les noindex.",
+              "", "User-agent: *", "Disallow: /", ""]
+    else:
+        L += ["# LES MOTEURS DE RECHERCHE ORDINAIRES : bienvenue.",
+              "User-agent: *", "Allow: /", "",
+              "# CITATION AUTORISEE. Le ministere accepte d'etre cite",
+              "# dans les reponses des assistants, a condition que le",
+              "# credit lui soit donne sous son nom complet. Aucun",
+              "# fichier ne peut imposer ce credit : robots.txt ouvre",
+              "# ou ferme une porte, il ne dicte pas une conduite. Ce",
+              "# que le site fait, lui, c'est rendre le credit facile",
+              "# et difficile a se tromper : chaque page porte le nom",
+              "# complet et le sigle en donnees structurees, et chaque",
+              "# enseignement porte un champ creditText qui dit mot",
+              "# pour mot comment citer le ministere."]
+        for nom, quoi in ROBOTS_CITATION:
+            L += ["", "User-agent: %s" % nom, "Allow: /", "# %s" % quoi]
+        L += ["", "# ENTRAINEMENT REFUSE. Les enseignements du ministere",
+              "# ne doivent pas servir a entrainer des modeles."]
+        for nom, quoi in ROBOTS_ENTRAINEMENT:
+            L += ["", "User-agent: %s" % nom, "Disallow: /", "# %s" % quoi]
+    L += ["", "Sitemap: %ssitemap.xml" % site['racine'], ""]
+    io.open(os.path.join(RACINE, 'robots.txt'), 'w',
+            encoding='utf-8', newline='\n').write('\n'.join(L))
+    return ouvert
+
+
 def main():
     cfg  = json.load(io.open(os.path.join(RACINE, 'pages.json'), encoding='utf-8'))
     site, pages = cfg['site'], cfg['pages']
@@ -369,7 +457,10 @@ def main():
     io.open(os.path.join(RACINE, 'sitemap.xml'), 'w',
             encoding='utf-8', newline='\n').write('\n'.join(lignes) + '\n')
 
-    print('%d pages ecrites, plus sitemap.xml.' % faits)
+    ouvert = robots(site)
+    print('%d pages ecrites, plus sitemap.xml et robots.txt.' % faits)
+    print('Robots : %s' % ('citation autorisee, entrainement refuse'
+                           if ouvert else 'tout ferme (site en relecture)'))
     print('Indexable : %s' % ('OUI' if site.get('indexable') else 'non, noindex pose sur toutes les pages'))
     if alertes:
         print('\nA REGARDER :')

@@ -323,6 +323,21 @@ def versets_cites(d, tous):
 
 
 def structurees(d, url, site):
+    """Le bloc Article, et la facon de citer le ministere.
+
+    creditText EST LE CHAMP QUI PORTE LA CONDITION DU MINISTERE.
+    Il accepte d'etre cite par les assistants a condition que le
+    credit lui soit donne sous son nom complet, pas sous le seul
+    sigle. Aucun fichier ne peut imposer cela : un robots.txt ouvre ou
+    ferme une porte, il ne dicte pas une conduite. En revanche
+    creditText dit, en toutes lettres et en langage machine, comment
+    le ministere veut etre nomme. C'est le champ prevu pour cela par
+    schema.org, et c'est le levier le plus direct dont on dispose.
+
+    copyrightHolder dit a qui le texte appartient, ce qui est une
+    affirmation differente et tout aussi utile."""
+    nom = site['nom_affiche']
+    credit = "%s (%s)" % (nom, site['sigle'])
     return json.dumps({
         "@context": "https://schema.org",
         "@type": "Article",
@@ -337,8 +352,13 @@ def structurees(d, url, site):
                       "url": site['racine'],
                       "logo": {"@type": "ImageObject",
                                "url": site['racine'] + "images/logo.png"}},
-        "isPartOf":  {"@type": "WebSite", "name": site['nom_affiche'],
+        "isPartOf":  {"@type": "WebSite", "name": nom,
                       "url": site['racine']},
+        "creditText": credit,
+        "copyrightHolder": {"@type": "Organization", "name": nom,
+                            "alternateName": site['sigle'],
+                            "url": site['racine']},
+        "isAccessibleForFree": True,
     }, ensure_ascii=False, indent=2)
 
 

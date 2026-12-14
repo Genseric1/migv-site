@@ -18,17 +18,22 @@ const PAGES=[
 
 /* Les huit assemblées du ministère.
    lat/lon : position réelle. cote/ly : place de l'étiquette sur la carte.
-   pasteur/tel : à renseigner quand le ministère aura transmis les noms et
-   les numéros, avec l'accord des intéressés. Vides, ils ne s'affichent pas. */
+   AUCUN NOM DE PASTEUR, AUCUN TELEPHONE, AUCUNE RUE. Decision du
+   ministere, 14 decembre 2026. Les champs pasteur et tel ont ete
+   retires, ainsi que la ligne de la carte qui les affichait : ce
+   n'etait pas une donnee en attente, c'est une donnee qui ne viendra
+   pas. Le champ a garde « Adresse a preciser » pour les sept
+   assemblees, lat et lon ne servent qu'a placer les reperes sur la
+   carte, qui illustre et n'affirme rien. */
 const ASSEMBLEES=[
-  {n:'Abidjan',      r:'Siège du ministère', a:'21 BP 374 Abidjan 21', pasteur:'', tel:'', lat:5.32, lon:-4.03, cote:'d', ly:530, siege:true},
-  {n:'Yamoussoukro', r:'District autonome',  a:'Adresse à préciser', pasteur:'', tel:'',   lat:6.82, lon:-5.28, cote:'d', ly:400},
-  {n:'Bouaké',       r:'Vallée du Bandama',  a:'Adresse à préciser', pasteur:'', tel:'',   lat:7.69, lon:-5.03, cote:'d', ly:250},
-  {n:'Vavoua',       r:'Haut-Sassandra',     a:'Adresse à préciser', pasteur:'', tel:'',   lat:7.38, lon:-6.48, cote:'g', ly:180},
-  {n:'Bazra-Nattis', r:'Haut-Sassandra',     a:'Adresse à préciser', pasteur:'', tel:'',   lat:7.28, lon:-6.63, cote:'g', ly:295},
-  {n:'Senoufla',     r:'Marahoué',           a:'Adresse à préciser', pasteur:'', tel:'',   lat:7.00, lon:-6.00, cote:'g', ly:410},
-  {n:'Danané',       r:'Tonkpi',             a:'Adresse à préciser', pasteur:'', tel:'',   lat:7.26, lon:-8.16, cote:'g', ly:520},
-  {n:'Zouan-Hounien',r:'Tonkpi',             a:'Adresse à préciser', pasteur:'', tel:'',   lat:6.90, lon:-8.20, cote:'g', ly:625}
+  {n:'Abidjan',      r:'Siège du ministère', a:'21 BP 374 Abidjan 21', lat:5.32, lon:-4.03, cote:'d', ly:530, siege:true},
+  {n:'Yamoussoukro', r:'District autonome',  a:'Adresse à préciser', lat:6.82, lon:-5.28, cote:'d', ly:400},
+  {n:'Bouaké',       r:'Vallée du Bandama',  a:'Adresse à préciser', lat:7.69, lon:-5.03, cote:'d', ly:250},
+  {n:'Vavoua',       r:'Haut-Sassandra',     a:'Adresse à préciser', lat:7.38, lon:-6.48, cote:'g', ly:180},
+  {n:'Bazra-Nattis', r:'Haut-Sassandra',     a:'Adresse à préciser', lat:7.28, lon:-6.63, cote:'g', ly:295},
+  {n:'Senoufla',     r:'Marahoué',           a:'Adresse à préciser', lat:7.00, lon:-6.00, cote:'g', ly:410},
+  {n:'Danané',       r:'Tonkpi',             a:'Adresse à préciser', lat:7.26, lon:-8.16, cote:'g', ly:520},
+  {n:'Zouan-Hounien',r:'Tonkpi',             a:'Adresse à préciser', lat:6.90, lon:-8.20, cote:'g', ly:625}
 ];
 
 /* Contour officiel de la Cote d'Ivoire (geoBoundaries ADM0, simplifie a 209 points),
@@ -167,12 +172,10 @@ function carteCI(hote){
           <circle class="pt${v.siege?' siege':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v.siege?12:9}"/>
         </g>`;
       const dr=v.cote==='d', lx=dr?DROITE:GAUCHE, anc=dr?'start':'end';
-      const contact=[v.pasteur,v.tel].filter(Boolean).join(' · ');
       labs+=`<g class="lab" data-i="${i}">
           <rect class="zone" x="${dr?lx-10:lx-270}" y="${(ly-32*KY).toFixed(1)}" width="280" height="${(84*KY).toFixed(1)}"/>
           <text class="nom" x="${lx}" y="${ly.toFixed(1)}" text-anchor="${anc}">${v.n}</text>
           <text class="reg" x="${lx}" y="${(ly+DY).toFixed(1)}" text-anchor="${anc}">${v.r}</text>
-          <text class="past" x="${lx}" y="${(ly+DY2).toFixed(1)}" text-anchor="${anc}">${contact}</text>
         </g>`;
       const dep=dr?lx-ECART*0.45:lx+ECART*0.45, dx=x-(dr?14:-14),
             cx=(dep+dx)/2, cy=ly-52*KY;
