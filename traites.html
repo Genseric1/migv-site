@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-cUzBH+F6FqI6TkbvcjtcWpB1v9KiVWMnsDiKTSeMwMg='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-tvP5E4rANyoS3BOYomeluXoxqG5lydNEaXuFN/XEsps='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -542,7 +542,10 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   <article class="art" id="lart"></article>
 </div>
 
-<script src="donnees.js?v=21"></script>
+<!-- Cette page ne lit plus le fichier des archives de l'ancien
+     site : elle ne publie que des traites valides par le
+     ministere, et leur texte vit dans textes-valides.js. -->
+<script src="textes-valides.js?v=1"></script>
 <script src="ressources.js?v=19"></script>
 <script src="commun.js?v=27"></script>
 <script>
@@ -563,7 +566,7 @@ function surl(t,q){if(!q||q.length<2)return t;let o=t;
   q.split(/\s+/).filter(m=>m.length>2).forEach(m=>{
     o=o.replace(new RegExp('('+m.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});
   return o}
-function texteDe(tr){ return tr.txt ? DATA_ENSEIGNEMENTS.find(d=>d.id===tr.txt) : null; }
+function texteDe(tr){ return tr.txt ? DATA_VALIDES.find(d=>d.id===tr.txt) : null; }
 
 function rendre(garderLaPage){
   if(!garderLaPage) page=0;
@@ -650,7 +653,7 @@ if(TRAITES_PARUS.length<10) $('.rech').style.display='none';
 
 /* --- le lecteur --------------------------------------------------- */
 function ouvrir(id){
-  const d=DATA_ENSEIGNEMENTS.find(x=>x.id===id); if(!d) return;
+  const d=DATA_VALIDES.find(x=>x.id===id); if(!d) return;
   const t=TRAITES.find(x=>x.txt===id);
   $('#lti').textContent=d.titre;
   /* La couverture ouvre la lecture, UNE SEULE FOIS, avant le titre.
