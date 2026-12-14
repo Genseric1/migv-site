@@ -24,6 +24,20 @@
    la moindre articulation : « c'est tout droit ». Les titres sont
    ajoutes ici plutot qu'en CSS parce qu'ils disent quelque chose, et
    qu'ils servent aussi a la lecture vocale.                       */
+/* SIX ET SIX, ET NON SEPT ET CINQ.
+   Le ministere veut que le pied forme un rectangle net. Le cadre
+   exterieur l'etait deja : sur toute largeur mesuree, de 320 a 1440
+   px, chaque bloc part du meme bord gauche et finit sur le meme bord
+   droit. Mais a l'interieur, la premiere colonne portait sept liens
+   et la seconde cinq : la seconde s'arretait deux lignes trop tot et
+   le bas du bloc etait en escalier. C'est tres visible sur un
+   telephone, ou les deux colonnes sont etroites et cote a cote.
+
+   « Le dimanche » passe donc dans « Le ministere ». Ce n'est pas un
+   deplacement d'arrangement : cette page dit QUAND l'assemblee se
+   reunit, ce qui n'est ni a lire ni a voir. Elle se tient mieux a
+   cote de « Nos assemblees », qui dit OU. Les deux colonnes comptent
+   desormais six liens chacune. */
 const PIED_COLONNES = [
   ['À lire et à voir',
    [['enseignements.html','Enseignements'],
@@ -31,12 +45,12 @@ const PIED_COLONNES = [
    ['livres.html','Livres'],
    ['textes.html','Les textes'],
    ['collections.html','Collections'],
-   ['dimanche.html','Le dimanche'],
    ['videos.html','Les vidéos']]],
   ['Le ministère',
    [['actualites.html','Actualités'],
    ['histoire.html','Notre histoire'],
    ['biographie.html','Le fondateur'],
+   ['dimanche.html','Le dimanche'],
    ['contact.html','Nos assemblées'],
    ['contact.html','Nous écrire']]]
 ];
