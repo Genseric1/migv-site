@@ -1,18 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dMPxQQpIuy42ulqiwe/rUs8cmLx83ub9M/CA9TYcBAM='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>Collection · MIGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="Une collection d'enseignements du Ministère International Grâce et Vérité, réunis autour d'un même thème.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/collection.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Collection · MIGV">
+<meta property="og:description" content="Une collection d'enseignements du Ministère International Grâce et Vérité, réunis autour d'un même thème.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/collection.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* ===================================================================
    UNE COLLECTION : UN SUJET, ET TOUT CE QUI LE PORTE.
@@ -142,7 +164,7 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
 .chantier{max-width:560px;margin:0 auto;padding:clamp(48px,7vw,96px) 0
   clamp(64px,8vw,110px);text-align:center}
 .chantier .dessin{width:min(280px,72vw);height:auto;display:block;margin:0 auto}
-.chantier h2{margin:clamp(22px,3vw,34px) 0 0;font-family:'Poppins',sans-serif;
+.chantier h2{margin:clamp(22px,3vw,34px) 0 0;font-family:'Inter',sans-serif;
   font-weight:700;letter-spacing:-.02em;color:var(--encre);
   font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2}
 .chantier p{margin:14px auto 0;max-width:46ch;color:var(--plomb);
@@ -231,8 +253,8 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
 </div></div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=16"></script>
-<script src="commun.js?v=26"></script>
+<script src="ressources.js?v=17"></script>
+<script src="commun.js?v=27"></script>
 <script>
 /* --- quel sujet ? ------------------------------------------------- */
 var demande=new URLSearchParams(location.search).get('t');
@@ -288,7 +310,7 @@ function collectionComplete(){
           .filter(n=>n!==sujet.img).map(n=>'images/'+n+'.jpg');
     var src=['images/'+sujet.img+'.jpg'].concat(v).concat(p).slice(0,6);
     document.getElementById('bande').innerHTML=
-      src.map(u=>'<img loading="lazy" decoding="async" src="'+u+'" alt="">').join('');
+      src.map(u=>'<img loading="lazy" decoding="async" src="'+u+'" alt="" width="1080" height="1350">').join('');
   })();
 
   /* --- les objets du sujet, tous types confondus -------------------- */
@@ -303,7 +325,7 @@ function collectionComplete(){
   }
   function ligneVideo(v){
     return '<a class="obj" href="#" data-i="'+VIDS.indexOf(v)+'">'
-     +'<span class="vign"><img loading="lazy" decoding="async" src="'+vignetteVideo(v)+'" alt=""></span>'
+     +'<span class="vign"><img loading="lazy" decoding="async" src="'+vignetteVideo(v)+'" alt="" width="480" height="360"></span>'
      +'<span class="corps"><span class="etq">Vidéo &middot; '+echapper(v.d)+'</span>'
      +'<h4>'+echapper(v.t)+'</h4></span></a>';
   }

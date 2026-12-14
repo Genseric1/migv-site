@@ -1,18 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2fQdypSUJ7rsv9pR5njvYyBOc3exu8ruNVXQoZJnNdQ='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>Traités · MIGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="Les traités du Ministère International Grâce et Vérité : des brochures courtes, chacune sur une question précise.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/traites.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Traités · MIGV">
+<meta property="og:description" content="Les traités du Ministère International Grâce et Vérité : des brochures courtes, chacune sur une question précise.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/traites.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* ===================================================================
    LES TRAITES.
@@ -359,7 +381,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
    du traite sans avoir a compter. Le texte arrive en capitales, on ne
    le grossit donc pas, on l'aere. */
 .art h3.st{display:flex;gap:13px;align-items:flex-start;margin:46px 0 16px;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:calc(var(--tp) * .78);
+  font-family:'Inter',sans-serif;font-weight:700;font-size:calc(var(--tp) * .78);
   line-height:1.55;letter-spacing:.035em;color:var(--encre)}
 .art h3.st:first-child{margin-top:0}
 .art h3.st .no{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
@@ -478,7 +500,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <section class="haut">
   <div class="wrap">
     <figure class="banniere">
-      <img src="images/h-brochures.jpg" alt="Une pile de traités imprimés posée sur une table">
+      <img src="images/h-brochures.jpg" alt="Une pile de traités imprimés posée sur une table" width="325" height="532">
     </figure>
     <p class="fil"><a href="enseignements.html">Enseignements</a></p>
     <h1>Les traités</h1>
@@ -521,8 +543,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 </div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=16"></script>
-<script src="commun.js?v=26"></script>
+<script src="ressources.js?v=17"></script>
+<script src="commun.js?v=27"></script>
 <script>
 const $=s=>document.querySelector(s);
 
@@ -641,7 +663,7 @@ function ouvrir(id){
      Le traite qui n'a pas d'image n'a pas d'en-tete : on ne laisse
      pas un trou a la place. */
   const couv = t.img
-    ? '<div class="couv"><img src="'+echapper(t.img)+'" alt=""></div>'
+    ? '<div class="couv"><img src="'+echapper(t.img)+'" alt="" width="1080" height="1350"></div>'
     : '';
 
   /* LES DEUX BOUTONS SONT VOLONTAIREMENT INACTIFS. Le ministere n'a

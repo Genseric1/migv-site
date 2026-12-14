@@ -43,3 +43,7 @@ images/texte-bleu.png
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Les originaux des images, gardes pour pouvoir regenerer les tailles
+# reduites. Inutiles en ligne, et lourds.
+images/sources/

@@ -1,0 +1,219 @@
+# -*- coding: utf-8 -*-
+"""
+BATIR : ecrit la tete des quatorze pages du site, a partir de pages.json.
+
+A QUOI CA SERT
+--------------
+Avant, chaque page portait son titre et ses balises dans son propre
+fichier. Quatorze endroits a modifier pour un changement, et treize
+pages sur quatorze n'avaient aucune description. Maintenant tout vient
+d'un seul fichier, pages.json, que vous pouvez ouvrir et modifier sans
+toucher a une ligne de code.
+
+COMMENT S'EN SERVIR
+-------------------
+    python batir.py
+
+Le script ecrit, dans chaque page, le bloc situe entre les deux
+marqueurs DEBUT TETE AUTOMATIQUE et FIN TETE AUTOMATIQUE. Il ne touche
+a rien d'autre.
+
+A LANCER AVANT CHAQUE PUSH. C'est important : la politique de securite
+contient l'empreinte du script de chaque page (voir plus bas). Si vous
+modifiez un script sans relancer batir.py, le navigateur refusera de
+l'executer et la page restera vide.
+
+CE QUE LE BLOC CONTIENT, ET POURQUOI
+------------------------------------
+- le titre et la description, pris dans pages.json ;
+- la balise canonique, qui dit a Google quelle est la bonne adresse
+  d'une page. Sans elle, collections.html?t=Alliances et
+  collections.html?t=alliances passent pour deux pages differentes au
+  contenu identique, ce que Google penalise ;
+- les balises Open Graph, qui font apparaitre un titre, une phrase et
+  une image quand on colle un lien du site dans WhatsApp, sur Facebook
+  ou sur LinkedIn. Sans elles : l'adresse brute, rien d'autre ;
+- l'icone de l'onglet, qui n'existait sur aucune page ;
+- la politique de securite du contenu (CSP), expliquee ci-dessous ;
+- la balise noindex, tant que pages.json dit indexable: false.
+
+LA POLITIQUE DE SECURITE DU CONTENU
+-----------------------------------
+C'est la liste des endroits d'ou la page accepte de charger quelque
+chose. Tout le reste est refuse par le navigateur.
+
+GitHub Pages ne permet pas d'envoyer d'en-tetes HTTP personnalises. La
+seule voie est la balise <meta http-equiv>. Elle fonctionne, avec une
+limite documentee : la directive frame-ancestors, qui empeche qu'on
+affiche votre site dans un cadre sur un autre site, est ignoree sous
+cette forme. Pour l'obtenir il faudrait changer d'hebergeur.
+
+Le point delicat, ce sont les scripts ecrits directement dans la page.
+Deux facons de les autoriser :
+  - 'unsafe-inline', qui autorise n'importe quel script en ligne, y
+    compris un script injecte par un attaquant. Cela revient a ne rien
+    proteger du tout.
+  - l'empreinte SHA-256 de chaque script, calculee ici. Le navigateur
+    recalcule l'empreinte de ce qu'il trouve dans la page : si elle ne
+    correspond pas au caractere pres, il refuse d'executer.
+C'est la seconde qui est utilisee. D'ou l'obligation de relancer
+batir.py apres chaque modification d'un script.
+
+Pour les styles, en revanche, 'unsafe-inline' est inevitable : le site
+utilise des attributs style="..." dans son HTML, et aucune empreinte
+ne peut couvrir un attribut. Le risque est bien moindre : un style
+injecte peut deformer une page, il ne peut pas voler de donnees.
+"""
+
+import json, io, re, os, hashlib, sys
+
+RACINE = os.path.dirname(os.path.abspath(__file__))
+DEBUT  = '<!-- DEBUT TETE AUTOMATIQUE'
+FIN    = '<!-- FIN TETE AUTOMATIQUE -->'
+
+
+def echapper(t):
+    """Un guillemet droit dans une description casserait l'attribut."""
+    return (t.replace('&', '&amp;').replace('<', '&lt;')
+             .replace('>', '&gt;').replace('"', '&quot;'))
+
+
+def empreintes_scripts(html):
+    """L'empreinte SHA-256 de chaque script ecrit dans la page.
+
+    Le navigateur hache le contenu du script exactement tel qu'il le
+    trouve, entre la balise ouvrante et la balise fermante. Un espace
+    de plus et l'empreinte change."""
+    out = []
+    for m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S):
+        h = hashlib.sha256(m.group(1).encode('utf-8')).digest()
+        import base64
+        out.append("'sha256-" + base64.b64encode(h).decode() + "'")
+    return out
+
+
+def politique(hashes):
+    d = [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "script-src 'self' " + ' '.join(hashes) if hashes else "script-src 'self'",
+        "connect-src 'self'",
+        # Les videos. youtube-nocookie et non youtube : voir ressources.js.
+        "frame-src https://www.youtube-nocookie.com https://www.facebook.com",
+        "form-action 'self'",
+        "upgrade-insecure-requests",
+    ]
+    return '; '.join(d)
+
+
+def bloc(nom, p, site, hashes):
+    r   = site['racine']
+    url = r + ('' if nom == 'index.html' else nom)
+    img = r + site['image_partage']
+    t, desc = echapper(p['titre']), echapper(p['description'])
+    noindex = ('' if site.get('indexable') else
+               '<meta name="robots" content="noindex, nofollow">\n'
+               '<!-- Le site est encore en relecture. Cette balise part toute seule\n'
+               '     le jour ou pages.json dira indexable: true. -->\n')
+    return (
+f"""{DEBUT} : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{politique(hashes)}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{noindex}<title>{t}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{echapper(site['nom_affiche'])}">
+<meta property="og:locale" content="{site['langue']}">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{echapper(site['nom_affiche'])}">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+{FIN}""")
+
+
+def main():
+    cfg  = json.load(io.open(os.path.join(RACINE, 'pages.json'), encoding='utf-8'))
+    site, pages = cfg['site'], cfg['pages']
+    alertes, faits = [], 0
+
+    for nom, p in pages.items():
+        chemin = os.path.join(RACINE, nom)
+        if not os.path.exists(chemin):
+            alertes.append('%s : fichier introuvable' % nom); continue
+
+        s  = io.open(chemin, encoding='utf-8', newline='').read()
+        nl = '\r\n' if '\r\n' in s else '\n'
+        plat = s.replace('\r\n', '\n')
+
+        neuf = bloc(nom, p, site, empreintes_scripts(plat))
+
+        if DEBUT in plat:
+            i = plat.find(DEBUT)
+            j = plat.find(FIN) + len(FIN)
+        else:
+            # Premier passage : on remplace la tete d'origine, du charset
+            # jusqu'au lien vers les polices Google, qui disparait avec.
+            i = plat.find('<meta charset')
+            k = plat.find('fonts.googleapis.com/css2')
+            if i < 0 or k < 0:
+                alertes.append('%s : tete non reconnue, page ignoree' % nom); continue
+            j = plat.find('rel="stylesheet">', k) + len('rel="stylesheet">')
+
+        plat = plat[:i] + neuf + plat[j:]
+        # Toujours en LF : c'est ce que GitHub Pages sert, et c'est donc
+        # sur du LF que le navigateur recalculera l'empreinte du script.
+        io.open(chemin, 'w', encoding='utf-8', newline='\n').write(plat)
+        faits += 1
+
+        n = len(p['description'])
+        if n < 120: alertes.append('%s : description de %d caracteres, un peu courte (viser 120 a 160)' % (nom, n))
+        if n > 160: alertes.append('%s : description de %d caracteres, Google la coupera (viser 120 a 160)' % (nom, n))
+
+    # Le plan du site : la liste des adresses que l'on veut voir
+    # indexees. Il est ecrit a chaque fois, pour qu'il ne puisse pas
+    # dire autre chose que pages.json. Tant que le site est en
+    # relecture, il est ecrit mais ne sert a personne : robots.txt
+    # ferme encore la porte.
+    r = site['racine']
+    lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for nom in pages:
+        adr = r + ('' if nom == 'index.html' else nom)
+        prio = '1.0' if nom == 'index.html' else '0.7'
+        lignes += ['  <url>', '    <loc>%s</loc>' % adr,
+                   '    <priority>%s</priority>' % prio, '  </url>']
+    lignes.append('</urlset>')
+    io.open(os.path.join(RACINE, 'sitemap.xml'), 'w',
+            encoding='utf-8', newline='\n').write('\n'.join(lignes) + '\n')
+
+    print('%d pages ecrites, plus sitemap.xml.' % faits)
+    print('Indexable : %s' % ('OUI' if site.get('indexable') else 'non, noindex pose sur toutes les pages'))
+    if alertes:
+        print('\nA REGARDER :')
+        for a in alertes: print('  - ' + a)
+    return 0 if faits == len(pages) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

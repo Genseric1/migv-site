@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- CETTE PAGE N'EST PAS ECRITE PAR batir.py.
+     Elle doit rester autonome : GitHub la sert pour n'importe quelle
+     adresse fausse, a n'importe quelle profondeur. Ses chemins sont
+     donc absolus (/migv-site/...) et non relatifs, sans quoi une
+     adresse comme /migv-site/truc/machin chercherait la feuille de
+     style dans /migv-site/truc/. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page introuvable · MIGV</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/migv-site/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/migv-site/style.css?v=28">
+<style>
+  .perdu{min-height:78vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:40px 24px;gap:6px}
+  .perdu .num{font-size:clamp(68px,16vw,132px);font-weight:700;
+    line-height:1;letter-spacing:-.05em;color:var(--bleu-brume)}
+  .perdu h1{margin:0;font-size:clamp(1.4rem,4.6vw,2rem);
+    letter-spacing:-.02em;color:var(--bleu-nuit)}
+  .perdu p{margin:14px 0 30px;max-width:46ch;color:var(--gris);
+    line-height:1.7}
+  .perdu .liens{display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:center}
+  .perdu a{display:inline-block;padding:13px 24px;border-radius:999px;
+    font-weight:600;font-size:.95rem;border:1.5px solid var(--bleu-brume);
+    color:var(--bleu-nuit);transition:border-color .25s,background .25s}
+  .perdu a:hover{border-color:var(--accent);background:var(--bleu-brume)}
+  .perdu a.plein{background:var(--accent);border-color:var(--accent);
+    color:#fff}
+  .perdu a.plein:hover{background:var(--bleu-nuit);
+    border-color:var(--bleu-nuit)}
+</style>
+</head>
+<body>
+
+<main class="perdu">
+  <div class="num" aria-hidden="true">404</div>
+  <h1>Cette page n'existe pas</h1>
+  <p>L'adresse est peut-être mal recopiée, ou la page a changé de nom.
+     Voici par où reprendre.</p>
+  <div class="liens">
+    <a class="plein" href="/migv-site/">Accueil</a>
+    <a href="/migv-site/enseignements.html">Enseignements</a>
+    <a href="/migv-site/traites.html">Traités</a>
+    <a href="/migv-site/livres.html">Livres</a>
+    <a href="/migv-site/contact.html">Nous écrire</a>
+  </div>
+</main>
+
+</body>
+</html>

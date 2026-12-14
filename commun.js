@@ -220,7 +220,7 @@ function entete(actif){
   const liens=PAGES.map(([h,t])=>`<a href="${h}"${h===actif?' class="ici"':''}>${t}</a>`).join('');
   return `<div class="bar">
     <a class="logo" href="index.html">
-      <img src="images/logo.png" alt="">
+      <img src="images/logo.png" alt="" width="130" height="156">
       <b>MIGV<span>Ministère International Grâce &amp; Vérité</span></b>
     </a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -327,7 +327,7 @@ const PRED={
    orateur:"Pasteur Théodore Nettaud GUEU",
    cit:"« C'est lui qui change les temps et les circonstances, qui renverse et qui établit les rois. »",
    ref:"Daniel 2:21",
-   img:"images/dim-2026-08-02.png",
+   img:"images/dim-2026-08-02.webp",
    chapo:"En partant de la campagne de Kedorlaomer et de la rencontre d'Abraham avec Melchisédek, le pasteur montre comment Dieu gouverne les temps, ce qu'implique la consécration totale, et pourquoi le croyant se soumet aux autorités établies.",
    points:[
      {t:"Dieu change les temps",
@@ -353,7 +353,7 @@ const PRED={
    orateur:"Pasteur Théodore Nettaud GUEU",
    cit:"« Nous n'avons pas à lutter contre la chair et le sang, mais contre les dominations, contre les autorités, contre les princes de ce monde de ténèbres. »",
    ref:"Éphésiens 6:12",
-   img:"images/dim-2026-08-16.png",
+   img:"images/dim-2026-08-16.webp",
    chapo:"Le combat du croyant ne se livre pas sur le terrain des hommes. Le pasteur montre contre qui il se livre réellement, ce que la croix a déjà réglé, et l'autorité que le croyant a reçue pour délivrer les autres.",
    points:[
      {t:"Une guerre spirituelle, pas humaine",

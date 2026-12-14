@@ -173,7 +173,12 @@ const TRAITES=[
 function lienVideo(v){
   return v.src==='facebook'
     ? 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(v.id)+'&autoplay=1'
-    : 'https://www.youtube.com/embed/'+v.id+'?autoplay=1';
+    /* youtube-nocookie et non youtube : sur le domaine ordinaire,
+       YouTube depose ses cookies de suivi des que le cadre s'ouvre,
+       avant meme que le visiteur ait lance la video. Le domaine
+       -nocookie est celui que YouTube publie lui-meme pour cet usage.
+       La video fonctionne exactement pareil. */
+    : 'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1';
 }
 function vignetteVideo(v){ return 'images/videos/'+v.id+'.jpg'; }
 function minutesVideo(v){ return parseInt(v.d,10)||0; }
@@ -297,7 +302,7 @@ const PAR_PARUTION    = (a,b) => a.p - b.p;
 function vignette(t, numero){
   if(!t || !t.img) return '<span class="no">'+numero+'</span>';
   return '<span class="vg" data-no="'+echapper(String(numero))+'">'
-       + '<img src="'+echapper(t.img)+'" alt=""></span>';
+       + '<img src="'+echapper(t.img)+'" alt="" width="1080" height="1350"></span>';
 }
 
 /* Un filet de securite : si le fichier manque ou a ete renomme, la

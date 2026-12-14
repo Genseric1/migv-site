@@ -1,18 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-1Y1Hax7lxI81zLl6ZspZN0gojQbpKRhaykNwt0nG/OY='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>Notre histoire · MIGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="L'histoire du Ministère International Grâce et Vérité, de sa fondation à ses huit assemblées de Côte d'Ivoire.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/histoire.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Notre histoire · MIGV">
+<meta property="og:description" content="L'histoire du Ministère International Grâce et Vérité, de sa fondation à ses huit assemblées de Côte d'Ivoire.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/histoire.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <link rel="stylesheet" href="refonte.css?v=8">
 <style>
 /* ===================================================================
@@ -396,7 +418,7 @@ html.anime .ep.vu > div > *{opacity:1;transform:none}
 
 <footer class="pied-neuf"></footer>
 
-<script src="commun.js?v=26"></script>
+<script src="commun.js?v=27"></script>
 <script src="refonte.js?v=9"></script>
 <script>
 /* L'ARRIVEE PROGRESSIVE DU RECIT.

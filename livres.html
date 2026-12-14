@@ -1,18 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dUEOWGTqN/Atbwh6n12iwlT2+wTbYOmw26Zrc6IrMZU='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>Livres · MIGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="Les livres publiés par le Ministère International Grâce et Vérité, ouvrages de fond sur les grandes questions de la foi.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/livres.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Livres · MIGV">
+<meta property="og:description" content="Les livres publiés par le Ministère International Grâce et Vérité, ouvrages de fond sur les grandes questions de la foi.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/livres.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* ===================================================================
    LES LIVRES.
@@ -205,7 +227,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <section class="haut">
   <div class="wrap">
     <figure class="banniere">
-      <img src="images/h-carnet.jpg" alt="Un carnet ouvert et un stylo, posés à côté d'un livre">
+      <img src="images/h-carnet.jpg" alt="Un carnet ouvert et un stylo, posés à côté d'un livre" width="483" height="540">
     </figure>
     <p class="fil"><a href="enseignements.html">Enseignements</a></p>
     <h1>Les livres</h1>
@@ -225,8 +247,8 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 <footer class="pied-neuf"></footer>
 
-<script src="ressources.js?v=16"></script>
-<script src="commun.js?v=26"></script>
+<script src="ressources.js?v=17"></script>
+<script src="commun.js?v=27"></script>
 <script>
 /* --- la bibliographie par pages de cinq ----------------------------
    PAS : le nombre de livres par page. page : laquelle est ouverte,

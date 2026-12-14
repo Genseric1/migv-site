@@ -1,19 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-5kLbJq95MQT3ZrrLAeOLrYSu1d/ojL3McagIE7MfFwA='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>MIGV · Ministère International Grâce et Vérité</title>
-<meta name="description" content="Ministère International Grâce et Vérité. Enseignements, traités, livres et prédications du Docteur Théodore Nettaud GUEU.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="Ministère International Grâce et Vérité. Enseignements, traités, livres et prédications du Docteur Théodore Nettaud GUEU, à Abidjan.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MIGV · Ministère International Grâce et Vérité">
+<meta property="og:description" content="Ministère International Grâce et Vérité. Enseignements, traités, livres et prédications du Docteur Théodore Nettaud GUEU, à Abidjan.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* ===================================================================
    LANDING PAGE : habillage propre, independant du reste du site.
@@ -460,7 +481,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
 
 <!-- ===== 1. LA COUVERTURE ===== -->
 <section class="couv">
-  <img src="images/heros-croix.jpg" alt="Une croix dressée sur une colline au lever du soleil">
+  <img src="images/heros-croix.jpg" alt="Une croix dressée sur une colline au lever du soleil" width="2400" height="1121">
   <div class="wrap dedans">
     <div class="sur" style="color:var(--vert)">Ministère International Grâce et Vérité</div>
     <h1 class="ttl t1">Jusqu'aux <span class="ital">extrémités de la terre</span></h1>
@@ -584,7 +605,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
 <!-- ===== 7. LE PIED ===== -->
 <footer class="pied-neuf"></footer>
 
-<script src="commun.js?v=26"></script>
+<script src="commun.js?v=27"></script>
 <script>
 /* ---- 3. les trois derniers dimanches publies, pris dans commun.js ----
    Une affiche ajoutee la-bas apparait ici toute seule, et la plus
@@ -597,7 +618,7 @@ h1,h2,h3,h4,h5{font-family:inherit}
     var p = PRED[k], d = new Date(k + 'T00:00:00Z');
     var joli = d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()].toLowerCase() + ' ' + d.getUTCFullYear();
     return '<a href="dimanche.html" title="Dimanche ' + joli + '">'
-         + '<img src="' + p.img + '" alt="Visuel de la prédication du dimanche ' + joli + '"></a>';
+         + '<img src="' + p.img + '" alt="Visuel de la prédication du dimanche ' + joli + '" width="806" height="1140"></a>';
   }).join('');
 })();
 

@@ -1,18 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-tMo95ecVqPa46WI1TvPKKVICX/ToLdzUiw3MGF20YFc='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette en relecture. robots.txt demande aux moteurs de ne pas
-     parcourir le site ; cette balise leur demande en plus de ne pas
-     indexer la page, meme s'ils l'atteignent par un lien. A retirer
-     le jour de la vraie mise en ligne. -->
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
 <title>Vidéos · MIGV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<meta name="description" content="Les prédications et les enseignements du Ministère International Grâce et Vérité en vidéo.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/videos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Vidéos · MIGV">
+<meta property="og:description" content="Les prédications et les enseignements du Ministère International Grâce et Vérité en vidéo.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/videos.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* ===================================================================
    LA PAGE VIDEOS, DANS LE SYSTEME DE L'ACCUEIL.
@@ -295,7 +317,7 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
       <a class="bt bt-plein" href="#" id="phare-b">Regarder <span>&rarr;</span></a>
     </div>
     <a class="affiche rv" href="#" id="phare-a" aria-label="Lancer la vidéo mise en avant">
-      <img id="phare-i" src="" alt="">
+      <img id="phare-i" alt="" width="480" height="360">
       <span class="jouer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
     </a>
   </div>
@@ -348,8 +370,8 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="ressources.js?v=16"></script>
-<script src="commun.js?v=26"></script>
+<script src="ressources.js?v=17"></script>
+<script src="commun.js?v=27"></script>
 <script>
 
 
@@ -376,7 +398,7 @@ function carte(v){
   var i=VIDS.indexOf(v);
   return '<a class="vd" href="#" data-i="'+i+'">'
    +'<span class="cadre">'
-     +'<img loading="lazy" decoding="async" src="'+vignette(v)+'" alt="">'
+     +'<img loading="lazy" decoding="async" src="'+vignette(v)+'" alt="" width="480" height="360">'
      +'<span class="lire"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>'
      +'<span class="duree">'+ech(v.d)+'</span>'
    +'</span>'
@@ -414,7 +436,7 @@ document.getElementById('debuter').innerHTML=
   document.getElementById('themes').innerHTML=ordre.map(function(v){
     var n=VIDS.filter(function(x){return x.s===v.s}).length;
     return '<a class="th" href="#toutes" data-theme="'+ech(v.s)+'">'
-     +'<img loading="lazy" decoding="async" src="'+vignette(v)+'" alt="">'
+     +'<img loading="lazy" decoding="async" src="'+vignette(v)+'" alt="" width="480" height="360">'
      +'<span class="voile"></span>'
      +'<span class="dedans"><h3>'+ech(v.s)+'</h3>'
      +'<span class="cpt">'+n+(n>1?' vidéos':' vidéo')+'</span></span></a>';
