@@ -103,15 +103,30 @@ def structurees(nom, site):
     """Le bloc que les moteurs lisent pour comprendre ce qu'est le MIGV.
 
     Sur l'accueil : l'organisation elle-meme.
-    Sur Contact : les huit assemblees, chacune comme un lieu de culte,
-    avec ses coordonnees geographiques. C'est ce bloc qui donne au
-    ministere une chance d'apparaitre quand quelqu'un cherche
-    « eglise evangelique Bouake ».
+    Sur Contact : les huit assemblees, chacune comme un lieu de culte.
 
-    ATTENTION : sept adresses sur huit disent encore « Adresse a
-    preciser » dans commun.js, et aucun telephone n'est renseigne. Une
-    adresse absente n'est pas ecrite ici : mieux vaut ne rien declarer
-    qu'annoncer un lieu que personne ne peut trouver."""
+    CE QUI N'EST PAS DECLARE ICI, ET POURQUOI. Corrige le 14 decembre
+    2026, apres verification de mes propres affirmations.
+
+    PAS DE COORDONNEES GEOGRAPHIQUES. commun.js en porte pour les huit
+    assemblees, mais ce sont des centres-villes arrondis au centieme
+    de degre, soit environ un kilometre : Yamoussoukro vaut
+    6.82 / -5.28, ce qui designe la ville, pas le lieu de culte. Un
+    bloc geo sur un type Church affirme « cette eglise se trouve a ce
+    point ». Personne ne connait ce point, puisque sept adresses sur
+    huit restent a preciser. Les coordonnees continuent de placer les
+    points sur la carte de la page, qui est une illustration ; elles
+    ne sont pas affirmees a un moteur de recherche.
+
+    PAS DE streetAddress POUR ABIDJAN. « 21 BP 374 Abidjan 21 » est
+    une boite postale, pas une rue. schema.org a un champ pour cela,
+    postOfficeBoxNumber, et c'est celui qui est employe.
+
+    addressRegion SEULEMENT QUAND C'EN EST UNE. Le champ r de
+    commun.js porte de vraies regions ivoiriennes (Haut-Sassandra,
+    Marahoue, Tonkpi, Vallee du Bandama, District autonome), mais pour
+    Abidjan il porte « Siege du ministere », qui est un role et non un
+    territoire. Il n'est donc pas ecrit dans ce cas."""
     r = site['racine']
     org = {
         "@context": "https://schema.org",
@@ -122,7 +137,6 @@ def structurees(nom, site):
         "logo": r + "images/logo.png",
         "image": r + site['image_partage'],
         "email": "contact@migv.ci",
-        "foundingDate": "1984",
         "founder": {"@type": "Person", "name": "Théodore Nettaud GUEU"},
         "address": {"@type": "PostalAddress", "addressCountry": "CI",
                     "addressLocality": "Abidjan"},
@@ -144,16 +158,21 @@ def structurees(nom, site):
                                            "name": site['nom_affiche'],
                                            "url": r},
                     "url": r + "contact.html"}
-            if a['lat'] is not None:
-                lieu["geo"] = {"@type": "GeoCoordinates",
-                               "latitude": a['lat'], "longitude": a['lon']}
             adr = {"@type": "PostalAddress", "addressCountry": "CI",
-                   "addressLocality": a['nom'],
-                   "addressRegion": a['region']}
-            # Une adresse encore a preciser n'est pas declaree.
+                   "addressLocality": a['nom']}
+            # « Siege du ministere » n'est pas une region : seules les
+            # vraies circonscriptions ivoiriennes sont declarees.
+            if a['region'] and 'siège' not in a['region'].lower() \
+               and 'siege' not in a['region'].lower():
+                adr["addressRegion"] = a['region']
+            # Une adresse encore a preciser n'est pas declaree. Une
+            # boite postale non plus : elle a son propre champ.
             if a['adresse'] and 'preciser' not in a['adresse'].lower() \
                and 'préciser' not in a['adresse'].lower():
-                adr["streetAddress"] = a['adresse']
+                if ' BP ' in a['adresse'].upper():
+                    adr["postOfficeBoxNumber"] = a['adresse']
+                else:
+                    adr["streetAddress"] = a['adresse']
             lieu["address"] = adr
             if a['tel']: lieu["telephone"] = a['tel']
             lieux.append(lieu)

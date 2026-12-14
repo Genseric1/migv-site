@@ -13,18 +13,20 @@ personnes : vous avez tranché, je ne les demanderai plus.
 Elles sont dans **`pages.json`**, un fichier fait pour être ouvert sans
 rien connaître au code. Il ne contient que des titres et des phrases.
 
-Celles qui y sont aujourd'hui sont **mes propositions**. Vous
-connaissez le ministère, pas moi. Remplacez-les par vos mots.
+**Le 14 décembre, après votre remarque, je les ai toutes refaites.**
+Vous aviez relevé que les enseignements ne sont pas classés par thème :
+j'ai alors vérifié les quatorze pages une à une, et **cinq de mes
+descriptions décrivaient une version du site qui n'existe plus**. Le
+détail est dans `AUDIT-2026-12-14.md`, section CORRECTIONS DU
+14 DÉCEMBRE.
 
-C'est la phrase que Google affichera sous le titre, et celle qui
-apparaîtra quand quelqu'un collera un lien du site dans WhatsApp.
+Celles qui y sont maintenant collent à ce que chaque page contient
+aujourd'hui, et tiennent toutes entre 120 et 160 caractères. Elles
+restent **mes propositions** : vous connaissez le ministère, pas moi.
+Remplacez-les par vos mots si elles ne vous vont pas.
 
-Visez entre 120 et 160 caractères. Dix des quatorze sont un peu
-courtes aujourd'hui : `batir.py` vous le dit quand vous le lancez.
-
-Quand vous avez fini, dites-le-moi : je lance `batir.py` et je pousse.
-
----
+Quand vous changez quelque chose, dites-le-moi : je lance `batir.py`
+et je pousse.
 
 ## 2. Une décision : les robots d'intelligence artificielle
 

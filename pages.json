@@ -1,24 +1,19 @@
 {
   "_lisez_moi": [
-    "CE FICHIER EST LE VOTRE.",
+    "LES QUATORZE DESCRIPTIONS DE CE FICHIER ONT ETE VERIFIEES PAGE PAR PAGE",
+    "le 14 decembre 2026 : chacune a ete relue en regard de ce que la page",
+    "contient REELLEMENT aujourd'hui, et non de ce qu'elle contenait autrefois.",
+    "Cinq etaient fausses et ont ete refaites. Le detail est dans AUDIT-2026-12-14.md,",
+    "section CORRECTIONS DU 14 DECEMBRE.",
     "",
-    "Il contient le titre et la description de chaque page du site.",
-    "Ce sont les deux lignes que Google affiche dans ses resultats, et",
-    "celles qui apparaissent quand quelqu'un colle un lien du site dans",
-    "WhatsApp, sur Facebook ou sur LinkedIn.",
+    "Ce sont des propositions : remplacez-les par vos mots si elles ne vous vont pas.",
+    "Visez entre 120 et 160 caracteres ; batir.py vous previent si vous sortez de la.",
+    "C'est la phrase que Google affiche sous le titre, et celle qui apparait quand",
+    "quelqu'un colle un lien du site dans WhatsApp.",
     "",
-    "Les descriptions ecrites ici sont des PROPOSITIONS. Remplacez-les",
-    "par vos mots : vous connaissez le ministere, pas moi. Visez entre",
-    "120 et 160 caracteres. En dessous, Google trouve cela maigre.",
-    "Au-dessus, il coupe la phrase au milieu.",
-    "",
-    "Quand vous avez fini, dites-le-moi : je lance batir.py, qui ecrit",
-    "vos textes dans les quatorze pages, et je pousse.",
-    "",
-    "Ne touchez pas aux noms de fichiers a gauche des deux-points.",
-    "Tout le reste vous appartient."
+    "NE CHANGEZ PAS les noms de fichiers a gauche : ce sont les pages du site.",
+    "Apres toute modification ici, lancez : python batir.py"
   ],
-
   "site": {
     "racine": "https://genseric1.github.io/migv-site/",
     "nom": "Ministere International Grace et Verite",
@@ -29,63 +24,62 @@
     "_indexable": "Mettre a true le jour de la vraie mise en ligne. Cela retire d'un seul coup les quatorze balises noindex. Il faudra aussi changer robots.txt.",
     "indexable": false
   },
-
   "pages": {
     "index.html": {
       "titre": "MIGV · Ministère International Grâce et Vérité",
-      "description": "Ministère International Grâce et Vérité. Enseignements, traités, livres et prédications du Docteur Théodore Nettaud GUEU, à Abidjan."
+      "description": "Le Ministère International Grâce et Vérité à Abidjan : les enseignements du Docteur Théodore Nettaud GUEU, le culte du dimanche et nos huit assemblées."
     },
     "enseignements.html": {
       "titre": "Enseignements · MIGV",
-      "description": "Les enseignements du Docteur Théodore Nettaud GUEU, classés par thème et consultables librement en texte intégral."
+      "description": "Les écrits du Docteur Théodore Nettaud GUEU rangés par forme : les traités, brochures courtes sur une question précise, et les livres, ouvrages de fond."
     },
     "textes.html": {
       "titre": "Les textes · MIGV",
-      "description": "Les enseignements du MIGV en texte intégral, chaque verset biblique cité étant donné en entier."
+      "description": "Les enseignements du Docteur Théodore Nettaud GUEU en texte intégral, avec une recherche par mot et chaque verset biblique cité donné en entier."
     },
     "traites.html": {
       "titre": "Traités · MIGV",
-      "description": "Les traités du Ministère International Grâce et Vérité : des brochures courtes, chacune sur une question précise."
+      "description": "Les traités du Ministère International Grâce et Vérité : des brochures courtes, chacune consacrée à une seule question de la foi. D'autres suivront."
     },
     "livres.html": {
       "titre": "Livres · MIGV",
-      "description": "Les livres publiés par le Ministère International Grâce et Vérité, ouvrages de fond sur les grandes questions de la foi."
+      "description": "Les livres du Docteur Théodore Nettaud GUEU : des ouvrages de fond sur les grandes questions de la foi chrétienne. D'autres suivront."
     },
     "collections.html": {
       "titre": "Collections · MIGV",
-      "description": "Les enseignements du MIGV rassemblés par thème : les alliances, le royaume, la grâce, le salut, la vie chrétienne, l'apologétique."
+      "description": "Les ressources du MIGV classées par sujet : les alliances, le Royaume, la grâce, le salut, la vie chrétienne et l'apologétique."
     },
     "collection.html": {
       "titre": "Collection · MIGV",
-      "description": "Une collection d'enseignements du Ministère International Grâce et Vérité, réunis autour d'un même thème."
+      "description": "Un sujet du Ministère International Grâce et Vérité et tout ce qui s'y rapporte : les enseignements à lire en entier et les prédications en vidéo."
     },
     "videos.html": {
       "titre": "Vidéos · MIGV",
-      "description": "Les prédications et les enseignements du Ministère International Grâce et Vérité en vidéo."
+      "description": "Les prédications du Docteur Théodore Nettaud GUEU en vidéo, à regarder sur place, rassemblées par thème pour trouver celle que l'on cherche."
     },
     "videos-toutes.html": {
       "titre": "Toutes les vidéos · MIGV",
-      "description": "Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut filtrer par thème et trier par durée."
+      "description": "Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut filtrer par thème et trier par durée pour trouver la bonne."
     },
     "actualites.html": {
       "titre": "Actualités · MIGV",
-      "description": "Les nouvelles du Ministère International Grâce et Vérité : annonces, rencontres et publications récentes."
+      "description": "Les annonces du Ministère International Grâce et Vérité à mesure qu'elles paraissent : séminaires, conventions, baptêmes et nouvelles publications."
     },
     "histoire.html": {
       "titre": "Notre histoire · MIGV",
-      "description": "L'histoire du Ministère International Grâce et Vérité, de sa fondation à ses huit assemblées de Côte d'Ivoire."
+      "description": "L'histoire du Ministère International Grâce et Vérité, de sa fondation par le Docteur Théodore Nettaud GUEU à ses huit assemblées de Côte d'Ivoire."
     },
     "biographie.html": {
       "titre": "Le fondateur · MIGV",
-      "description": "Le Docteur Théodore Nettaud GUEU, fondateur du Ministère International Grâce et Vérité : son parcours et son enseignement."
+      "description": "Le Docteur Théodore Nettaud GUEU, fondateur du Ministère International Grâce et Vérité : son parcours, ses fonctions et son œuvre écrite."
     },
     "dimanche.html": {
       "titre": "Le dimanche · MIGV",
-      "description": "Le culte du dimanche au Ministère International Grâce et Vérité : comment il se déroule et ce qu'on y enseigne."
+      "description": "La prédication du dimanche au Ministère International Grâce et Vérité, résumée et illustrée, avec le calendrier pour retrouver celle de chaque semaine."
     },
     "contact.html": {
       "titre": "Contact · MIGV",
-      "description": "Écrire au Ministère International Grâce et Vérité et retrouver ses huit assemblées en Côte d'Ivoire."
+      "description": "Écrire au Ministère International Grâce et Vérité et retrouver sur la carte ses huit assemblées de Côte d'Ivoire. Venez comme vous êtes."
     }
   }
 }
