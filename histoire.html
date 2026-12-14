@@ -206,13 +206,56 @@
       page blanche.
 
    2. Qui a demande a son systeme de reduire les animations ne voit
-      rien bouger : le recit est simplement la.                   */
-html.anime .ep > *{opacity:0;transform:translateY(18px);
-  transition:opacity .7s var(--ease),transform .7s var(--ease)}
-html.anime .ep > * + *{transition-delay:.09s}
-html.anime .ep.vu > *{opacity:1;transform:none}
+      rien bouger : le recit est simplement la.
+
+   TROIS CORRECTIONS, APRES MESURE. L'animation tournait, mais on ne
+   la voyait pas. Pour trois raisons qui s'additionnaient.
+
+   1. ELLE SE DECLENCHAIT TROP BAS. Le script allumait un episode des
+      que son haut passait sous 92 % de la hauteur d'ecran : sur un
+      ecran de 768 px, 61 px seulement de l'episode etaient visibles,
+      soit 9 a 19 % de sa surface selon l'episode. Le mouvement avait
+      donc lieu SOUS LE BORD DE L'ECRAN. Le seuil passe a 80 %, ce qui
+      porte la part visible au declenchement a 154 px. Corrige dans le
+      script, en bas de page.
+
+   2. LA COURBE SE DEPENSAIT TOUT DE SUITE. Declaree a 0,7 s, elle
+      faisait la moitie du trajet en 140 ms et 90 % en 381 ms : les
+      0,7 s affichees etaient une illusion. La nouvelle courbe demarre
+      doucement au lieu de partir d'un coup : moitie du trajet a
+      315 ms, 90 % a 570 ms. L'opacite garde une courbe plus vive et
+      une duree plus courte, pour que le texte soit LISIBLE avant que
+      le mouvement ne se pose.
+
+   3. IL N'Y AVAIT PAS DE CASCADE. Un episode ne contient que deux
+      elements, la date et le bloc de texte, et l'ancienne regle
+      « .ep > * + * » donnait le MEME retard de 0,09 s a tout ce qui
+      suit le premier, au lieu de l'augmenter element par element. Il
+      n'y avait donc pas cinq arrivees mais deux, separees de 90 ms,
+      sous le seuil ou l'oeil distingue deux evenements.
+      On anime maintenant les ENFANTS du bloc de texte, et non le
+      bloc : la date, puis le titre, puis les paragraphes, chacun
+      80 ms apres le precedent. Attention a ne pas animer le bloc ET
+      ses enfants : les deux deplacements s'additionneraient.
+      Le retard est plafonne au quatrieme element, sans quoi la fin
+      d'un long episode arriverait trop tard pour qui lit vite.
+
+   Le deplacement passe de 18 a 26 px : 18, c'etait la hauteur d'une
+   ligne, trop peu pour se remarquer.                              */
+html.anime .ep > .quand,
+html.anime .ep > div > *{opacity:0;transform:translateY(26px);
+  transition:opacity .72s cubic-bezier(.25,.46,.45,.94),
+             transform .9s cubic-bezier(.4,0,.2,1)}
+html.anime .ep > .quand{transition-delay:0s}
+html.anime .ep > div > *{transition-delay:.08s}
+html.anime .ep > div > *:nth-child(2){transition-delay:.16s}
+html.anime .ep > div > *:nth-child(3){transition-delay:.24s}
+html.anime .ep > div > *:nth-child(n+4){transition-delay:.32s}
+html.anime .ep.vu > .quand,
+html.anime .ep.vu > div > *{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  html.anime .ep > *{opacity:1;transform:none;transition:none}
+  html.anime .ep > .quand,
+  html.anime .ep > div > *{opacity:1;transform:none;transition:none}
 }
 
 /* --- ce qui manque ----------------------------------------------------
@@ -385,7 +428,10 @@ html.anime .ep.vu > *{opacity:1;transform:none}
 
   function servir(){
     demande = false;
-    var bas = window.innerHeight * 0.92;   /* un peu avant le bord */
+    /* 0,80 et non 0,92 : voir le point 1 du commentaire de style.
+       A 0,92 l'episode s'animait alors qu'il etait encore sous le
+       bord de l'ecran. */
+    var bas = window.innerHeight * 0.80;
     restants = restants.filter(function(ep){
       if(ep.getBoundingClientRect().top > bas) return true;
       ep.classList.add('vu');
