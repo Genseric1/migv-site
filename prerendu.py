@@ -21,9 +21,9 @@ D'OU VIENNENT LES DONNEES, ET POURQUOI PAS DE SECOND ANALYSEUR.
 
 _donnees.js charge ressources.js et commun.js dans un vrai moteur
 JavaScript et rend leur contenu en JSON. Python lit donc EXACTEMENT ce
-que lit le navigateur. C'est deliberé : pour textes.html, j'avais
-reecrit le rendu en Python, ce qui faisait deux programmes a maintenir
-et un risque permanent d'ecart. Ici, la source est unique.
+que lit le navigateur. C'est delibere : reecrire le rendu en Python
+ferait deux programmes a maintenir et un risque permanent d'ecart.
+Ici, la source est unique.
 
 CE QUE LE JAVASCRIPT DEVIENT.
 
@@ -123,7 +123,8 @@ def collections(d):
             % (_url(s['n']), ech(s['img']), ech(s['n']), ech(s['ligne']), mot))
     return [('collections.html', 'grille', ''.join(out),
              'Les six sujets, ecrits par prerendu.py. Le JavaScript les '
-             'remplace par les memes, avec les compteurs.')]
+             'reecrit a l identique : les collections sont en chantier, '
+             'la carte porte MOT_ATTENTE et aucun compte.')]
 
 
 def _url(t):

@@ -66,7 +66,6 @@ injecte peut deformer une page, il ne peut pas voler de donnees.
 """
 
 import json, io, re, os, hashlib, sys
-import batir_enseignements
 import prerendu
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
@@ -145,7 +144,7 @@ def structurees(nom, site):
         "areaServed": {"@type": "Country", "name": "Côte d'Ivoire"},
         "founder": {"@type": "Person", "name": "Théodore Nettaud GUEU"},
         # Comment le ministere veut etre nomme quand on le cite : son
-        # nom complet, puis le sigle. Voir batir_enseignements.py.
+        # nom complet, puis le sigle.
         "creditText": "%s (%s)" % (site['nom_affiche'], site['sigle']),
         "sameAs": [
             "https://www.youtube.com/@migvci1572",
@@ -187,38 +186,6 @@ def structurees(nom, site):
 
     return None
 
-
-
-def prerendre_textes(site):
-    """Ecrit la liste des vingt-quatre enseignements dans textes.html."""
-    E, _ = batir_enseignements.donnees()
-    lignes = []
-    for d in sorted(E, key=lambda x: x['titre']):
-        lignes.append(
-            '<a class="ligne" href="%s" data-id="%s">'
-            '<span><span class="etq">Texte &middot; %d min de lecture</span>'
-            '<h3>%s</h3></span>'
-            '<span class="tag">%s</span></a>'
-            % (batir_enseignements.PREFIXE
-               + batir_enseignements.glisse(d['titre']) + '.html',
-               batir_enseignements.ech(d['id']),
-               batir_enseignements.minutes(d['mots']),
-               batir_enseignements.ech(d['titre']),
-               batir_enseignements.ech(d['theme'])))
-
-    chemin = os.path.join(RACINE, 'textes.html')
-    s = io.open(chemin, encoding='utf-8', newline='').read()
-    deb = '<div class="liste" id="liste">'
-    i = s.find(deb)
-    if i < 0: return 0
-    j = s.find('</div>', i)
-    neuf = (deb + '\n<!-- Liste ecrite par batir.py. Le JavaScript la remplace\n'
-            '     par la meme, enrichie de la recherche et des filtres.\n'
-            '     Elle est ici pour qui ne lit pas le JavaScript. -->\n'
-            + '\n'.join(lignes) + '\n')
-    s = s[:i] + neuf + s[j:]
-    io.open(chemin, 'w', encoding='utf-8', newline='\n').write(s)
-    return len(lignes)
 
 
 def echapper(t):
@@ -393,10 +360,8 @@ def main():
 
     # Le pre-rendu D'ABORD : il ecrit dans le corps des pages, et les
     # empreintes de la CSP doivent etre calculees sur le HTML final.
-    n = prerendre_textes(site)
     pr, alertes_pr = prerendu.fabriquer()
     alertes.extend(alertes_pr)
-    print('%d enseignements ecrits dans la liste de textes.html.' % n)
     print('%d conteneurs pre-rendus dans les pages de liste.' % pr)
 
     for nom, p in pages.items():
@@ -435,16 +400,6 @@ def main():
     # Les vingt-quatre pages d'enseignement. Elles recoivent la meme
     # tete que les autres : meme politique de securite, meme image de
     # partage, meme icone. Leur titre et leur description ne sont pas
-    # dans pages.json : ils sont tires du texte lui-meme, parce que
-    # vingt-quatre descriptions a ecrire a la main seraient vingt-quatre
-    # occasions d'oublier.
-    def tete_pour(nom, titre, desc, html):
-        return bloc(nom, {'titre': titre, 'description': desc},
-                    site, empreintes_scripts(html))
-
-    textes = batir_enseignements.fabriquer(site, tete_pour)
-    print('%d pages d\'enseignement fabriquees.' % len(textes))
-
     # Le plan du site : la liste des adresses que l'on veut voir
     # indexees. Il est ecrit a chaque fois, pour qu'il ne puisse pas
     # dire autre chose que pages.json. Tant que le site est en
@@ -453,11 +408,9 @@ def main():
     r = site['racine']
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for nom in list(pages) + textes:
+    for nom in list(pages):
         adr = r + ('' if nom == 'index.html' else nom)
-        prio = ('1.0' if nom == 'index.html'
-                else '0.6' if nom.startswith(batir_enseignements.PREFIXE)
-                else '0.7')
+        prio = '1.0' if nom == 'index.html' else '0.7'
         lignes += ['  <url>', '    <loc>%s</loc>' % adr,
                    '    <priority>%s</priority>' % prio, '  </url>']
     lignes.append('</urlset>')

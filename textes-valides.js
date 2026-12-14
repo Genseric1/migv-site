@@ -5,13 +5,12 @@
    par le silence », tire du document PDF « MIGV SITE WEB » remis par
    le ministere. Il n'a RIEN a voir avec l'ancien site migv.ci.
 
-   POURQUOI UN FICHIER A PART (14 decembre 2026). Ce texte vivait
-   jusqu'ici dans donnees.js, dans le meme tableau que les textes
-   recuperes sur l'ancien site, et traites.html allait l'y chercher.
-   Un traite publie par le ministere dependait donc d'un fichier
-   d'archives. Ce n'est plus le cas : donnees.js ne contient plus que
-   des archives, ce fichier-ci ne contient que du valide, et
-   traites.html ne lit plus que celui-ci.
+   POURQUOI CE FICHIER (14 decembre 2026). Ce texte vivait dans
+   donnees.js, melange aux textes recuperes sur l'ancien site migv.ci,
+   et traites.html allait l'y chercher : un traite publie par le
+   ministere dependait d'un fichier d'archives. Ces archives ont
+   ensuite ete supprimees du site. Il ne reste que ce fichier, et il
+   ne contient que ce que le ministere a fourni.
 
    POUR AJOUTER UN TEXTE VALIDE : ajouter une entree ici, puis donner
    son id au champ txt du traite, dans ressources.js. Rien d'autre.

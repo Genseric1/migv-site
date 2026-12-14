@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dMPxQQpIuy42ulqiwe/rUs8cmLx83ub9M/CA9TYcBAM='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-IrYeKPHMgJdCDFNanR6obgoOwHpleW+VH8axQ/CemnA='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -252,7 +252,6 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="donnees.js?v=21"></script>
 <script src="ressources.js?v=19"></script>
 <script src="commun.js?v=27"></script>
 <script>
@@ -293,8 +292,8 @@ function avisDeChantier(){
   +     '<path stroke-width="4" opacity=".5" d="M190 104h16M198 96v16"/>'
   +   '</g></svg>'
   + '<h2>Cette page est en construction</h2>'
-  + '<p>Les textes et les vidéos du sujet « ' + echapper(sujet.n) + ' » y seront'
-  +   ' réunis. En attendant, ce qui est déjà en ligne se lit ici.</p>'
+  + '<p>Ce qui reviendra au sujet « ' + echapper(sujet.n) + ' » reste à décider'
+  +   ' par le ministère. En attendant, ce qui est déjà en ligne se lit ici.</p>'
   + '<div class="actions">'
   +   '<a class="bt bt-vert" href="traites.html">Les traités en ligne <span>&rarr;</span></a>'
   +   '<a class="bt bt-vide" href="collections.html">Revenir aux collections</a>'
@@ -314,15 +313,8 @@ function collectionComplete(){
   })();
 
   /* --- les objets du sujet, tous types confondus -------------------- */
-  var textes=DATA_ENSEIGNEMENTS.filter(d=>d.theme===sujet.n);
   var videos=VIDS.filter(x=>x.s===sujet.n);
 
-  function ligneTexte(d){
-    return '<a class="obj" href="textes.html#'+encodeURIComponent(d.id)+'">'
-     +'<span class="vign papier"></span><span class="corps">'
-     +'<span class="etq">Enseignement &middot; '+minutesTexte(d.mots)+' min de lecture</span>'
-     +'<h4>'+echapper(d.titre)+'</h4></span></a>';
-  }
   function ligneVideo(v){
     return '<a class="obj" href="#" data-i="'+VIDS.indexOf(v)+'">'
      +'<span class="vign"><img loading="lazy" decoding="async" src="'+vignetteVideo(v)+'" alt="" width="480" height="360"></span>'
@@ -355,8 +347,6 @@ function collectionComplete(){
       html+='<section class="partie"><span class="num">Partie '+(i+1)+'</span>'
         +'<h2 class="t2">'+echapper(p.titre)+'</h2>'
         +(p.intro?'<p class="intro">'+echapper(p.intro)+'</p>':'');
-      html+=blocObjets('Enseignements', p.amorceTextes||'',
-        (p.textes||[]).map(id=>textes.find(d=>d.id===id)).filter(Boolean).map(ligneTexte));
       html+=blocObjets('Vidéos associées', p.amorceVideos||'',
         (p.videos||[]).map(id=>videos.find(v=>v.id===id)).filter(Boolean).map(ligneVideo));
       html+='</section>';
@@ -366,9 +356,8 @@ function collectionComplete(){
     html+='<section class="partie">'
       +'<h2 class="t2">Les ressources de ce sujet</h2>'
   ;
-    html+=blocObjets('Enseignements','',textes.map(ligneTexte));
     html+=blocObjets('Vidéos','',videos.map(ligneVideo));
-    if(!textes.length && !videos.length)
+    if(!videos.length)
       html+='<div class="bloc"><div class="objets"><p class="vide">'
         +'Rien n\'est encore rattaché à ce sujet.</p></div></div>';
     html+='</section>';

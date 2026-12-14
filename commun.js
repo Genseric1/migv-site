@@ -419,9 +419,10 @@ function dernierDimanche(){
    parce qu'ils disent quelque chose, et qu'ils servent aussi a la
    lecture vocale.
 
-   SIX LIENS ET SIX, et non sept et cinq : la seconde colonne
-   s'arretait deux lignes trop tot et le bas du bloc faisait un
-   escalier. « Le dimanche » dit QUAND l'assemblee se reunit, ce qui
+   CINQ LIENS ET SIX depuis le 14 decembre 2026 : « Les textes »
+   a quitte la premiere colonne avec la page qu'il ouvrait. Le bas
+   du bloc fait donc un escalier d'une ligne. A rattraper le jour ou
+   la premiere colonne gagnera une entree. « Le dimanche » dit QUAND l'assemblee se reunit, ce qui
    n'est ni a lire ni a voir ; il se tient a cote de « Nos
    assemblees », qui dit OU.                                      */
 const PIED_COLONNES = [
@@ -429,7 +430,6 @@ const PIED_COLONNES = [
    [['enseignements.html','Enseignements'],
    ['traites.html','Trait\u00e9s'],
    ['livres.html','Livres'],
-   ['textes.html','Les textes'],
    ['collections.html','Collections'],
    ['videos.html','Les vid\u00e9os']]],
   ['Le minist\u00e8re',

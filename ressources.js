@@ -6,7 +6,8 @@
    chaque page : une correction devait etre faite plusieurs fois, et une
    page finissait toujours par etre oubliee. Elle n'existe plus qu'ici.
 
-   Les textes, eux, restent dans donnees.js (DATA_ENSEIGNEMENTS).
+   Les textes des traites, eux, sont dans textes-valides.js
+   (DATA_VALIDES) : un texte par traite, fourni par le ministere.
    =================================================================== */
 
 /* --- les videos ---------------------------------------------------
@@ -84,9 +85,10 @@ const LIVRES=[
    gardons telle quelle plutot que de renumeroter, pour qu'un traite
    porte toujours le meme numero ici et dans ses papiers.
 
-   txt : l'identifiant du texte dans DATA_ENSEIGNEMENTS, quand nous
-   l'avons. Cinq seulement pour l'instant : ce sont les seuls dont le
-   texte a ete retrouve sur l'ancien site.
+   txt : l'identifiant du texte dans DATA_VALIDES, quand le ministere
+   nous l'a fourni. Un traite se publie avec son texte brut, son PDF a
+   telecharger et son audio ; les deux derniers ne sont pas encore
+   actifs.
    pdf : le fichier, quand il nous a ete remis.
 
    Aucun sujet n'est attribue ici. Classer 72 traites par theme serait
@@ -106,19 +108,19 @@ const TRAITES=[
  {n:12,t:"Le salut y parvenir ?"},
  {n:13,t:"La grâce a surabondé"},
  {n:14,t:"Les bénéfices du salut"},
- {n:15,t:"Peut-on perdre le salut ?",vieuxtxt:'peut-on-perdre-le-salut'},
+ {n:15,t:"Peut-on perdre le salut ?"},
  {n:16,t:"L'évangile le vrai"},
  {n:17,t:"La justification une bénédiction"},
- {n:18,t:"La régénération une métamorphose",vieuxtxt:'la-r-g-n-ration'},
+ {n:18,t:"La régénération une métamorphose"},
  {n:19,t:"La repentance pourquoi ?"},
  {n:20,t:"Réconciliation en Christ"},
  {n:21,t:"L'homme naturel"},
  {n:22,t:"La nouvelle créature"},
  {n:23,t:"Le chrétien charnel"},
  {n:24,t:"Recréés pour vaincre"},
- {n:25,t:"Dans le monde mais pas du monde",vieuxtxt:'dans-le-monde-mais-pas-du-monde'},
+ {n:25,t:"Dans le monde mais pas du monde"},
  {n:26,t:"La perfection en Christ"},
- {n:27,t:"Aux pieds du Seigneur",vieuxtxt:'aux-pieds-du-seigneur'},
+ {n:27,t:"Aux pieds du Seigneur"},
  {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence',
   img:'images/traites/le-jeune-et-la-priere-par-le-silence.webp'},
  {n:29,t:"La maison de Dieu"},
@@ -185,31 +187,13 @@ function minutesVideo(v){ return parseInt(v.d,10)||0; }
 function echapper(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 }
-/* --- l'adresse d'un enseignement -----------------------------------
-   Chaque enseignement a maintenant sa page : enseignement-<titre>.html.
-   On repart du titre et non de l'identifiant de donnees.js, parce que
-   celui-ci est illisible : une vieille extraction a retire les accents
-   en laissant des trous (abraham-mo-se-j-sus).
-
-   LA MEME FONCTION EXISTE EN PYTHON, dans batir_enseignements.py, sous
-   le nom glisse(). Les deux doivent rendre exactement la meme chose,
-   sans quoi les liens de cette page pointeraient vers des pages qui
-   n'existent pas. verifier-rendu.html le controle sur les 24 titres. */
-function glisseTexte(titre){
-  var t = String(titre).normalize('NFD').replace(/[̀-ͯ]/g, '');
-  t = t.toLowerCase().replace(/['’]/g, ' ');
-  t = t.replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
-  return t.slice(0, 70).replace(/-+$/, '');
-}
-function pageTexte(titre){ return 'enseignement-' + glisseTexte(titre) + '.html'; }
 
 /* le temps de lecture : 200 mots a la minute, jamais moins d'une minute */
 function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
 
 /* --- un paragraphe de texte ----------------------------------------
-   Les textes viennent de l'ancien site migv.ci, archive. Chaque entree
-   de paras est un paragraphe, a trois exceptions pres que l'on
-   reconnait ici :
+   Chaque entree de paras est un paragraphe, a trois exceptions pres
+   que l'on reconnait ici :
 
    - celle qui commence par « # » est un INTERTITRE de l'original
      (« 1- IL FAUT FAIRE SILENCE », « CONCLUSION »). Elle devient un
@@ -220,13 +204,12 @@ function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
    - partout, REF repere les references de versets, « (Jn. 3:16) », et
      les enveloppe pour que la feuille de style les distingue.
 
-   Les deux lecteurs du site, textes.html et traites.html, appellent
-   cette seule fonction. Changer le rendu d'un texte se fait donc ici,
+   Le lecteur de traites.html appelle cette seule fonction. Changer le rendu d'un texte se fait donc ici,
    a un seul endroit. */
 /* Les noms de livres bibliques, du plus long au plus court : sans cet
-   ordre « Ex » l'emporterait sur « Exode ». L'archive abrege (Jn. 3:16),
-   le document du pasteur ecrit en toutes lettres (Exode 14:14) ; les
-   deux formes doivent etre reconnues. */
+   ordre « Ex » l'emporterait sur « Exode ». Les documents du ministere
+   ecrivent tantot en abrege (Jn. 3:16), tantot en toutes lettres
+   (Exode 14:14) ; les deux formes doivent etre reconnues. */
 const REF=/((?:[1-3]\s?)?(?:Thessaloniciens|Ecclésiastes|Lamentations|Corinthiens|Deutéronome|Philippiens|Apocalypse|Colossiens|Ephésiens|Lévitique|Proverbes|Cantique|Ezéchiel|Malachie|Matthieu|Philémon|Sophonie|Timothée|Zacharie|Galates|Habacuc|Habaquq|Hébreux|Jacques|Jérémie|Mathieu|Nombres|Néhémie|Psaumes|Romains|Abdias|Daniel|Esdras|Esther|Genèse|Michée|Pierre|Actes|Aggée|Esaïe|Exode|Jonas|Josué|Juges|Nahum|Amos|Jean|Joël|Jude|Marc|Matt|Osée|Phlp|Rois|Ruth|Tite|Act|Apo|Col|Cor|Dan|Ecc|Eph|Esd|Est|Gal|Héb|Jcq|Jon|Jos|Luc|Mch|Nbr|Phm|Php|Rom|Sam|Ths|Tim|Tit|Zch|Ab|Ac|Ag|Ap|Ch|Ct|Dn|Dt|Es|Ex|Ez|Gn|Ha|Hb|Jb|Jg|Jl|Jn|Jq|Jr|Lm|Lv|Mc|Mi|Ml|Mt|Na|Nb|Ne|Pi|Pr|Ps|Rt|So|Za)\.?\s?\d{1,3}\s?[:.]\s?\d{1,3}(?:\s?-\s?\d{1,3})?)/g;
 function estCapitales(t){
   /* On enleve les accents avant de regarder : sans cela « PECHE » passe
@@ -273,14 +256,13 @@ function rendrePara(p){
    Pour publier un traite : lui donner le p suivant, et son txt. Pour
    publier un livre : lui donner le p suivant, et son pdf. Rien
    d'autre a toucher, les pages se mettent a jour seules.          */
-/* txt et vieuxtxt. txt designe le texte que le ministere a valide :
-   aujourd'hui le seul traite du document « MIGV SITE WEB », le n° 28.
-   vieuxtxt designe un texte retrouve sur l'ancien site, en ligne de
-   2016 a 2025, dont rien ne dit qu'il soit a jour. La comparaison du
-   n° 28 a montre l'ecart : l'ancien site en donnait seize sections,
-   le document du pasteur dix-sept, et le titre lui-meme differait.
-   Ces textes-la restent ici parce qu'ils serviront le jour ou le
-   ministere les aura relus, mais ils ne s'affichent pas.
+/* txt. Un seul champ, et une seule provenance : le ministere.
+
+   Il n'y a plus de second champ. Un champ vieuxtxt a existe ici : il
+   renvoyait a des textes recuperes sur l'ancien site migv.ci, que
+   personne n'avait relus. Ces textes ont ete supprimes du site le
+   14 decembre 2026, et le champ avec eux. Le site ne porte que ce que
+   le ministere lui donne.
 
    Pour mettre un traite en ligne : lui donner le p suivant, et un
    txt dont le contenu vient du ministere. */
