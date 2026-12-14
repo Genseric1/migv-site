@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <link rel="stylesheet" href="refonte.css?v=8">
 <style>
 /* ===================================================================
@@ -61,18 +61,21 @@
    carteCI() vient de commun.js et dessine un SVG style par style.css,
    dans les bleus d'origine. Les quelques regles ci-dessous le font
    passer dans la palette de la refonte, sans toucher au trace.     */
-/* style.css encadre la carte d'un trait bleu electrique de 3 px
-   (--dom). C'est exactement le bleu dont la refonte se debarrasse. */
-.carte-hote{margin:clamp(24px,3vw,36px) 0 clamp(10px,1.4vw,18px);
-  border:1px solid rgba(12,20,40,.12);border-radius:12px;
-  background:var(--craie2);padding:clamp(12px,1.6vw,24px)}
-.carte-ci .pays{fill:var(--brume);stroke:var(--vert);stroke-width:3}
-.carte-ci .pt{fill:var(--vert);stroke:var(--craie)}
-.carte-ci .pt.siege{fill:var(--terre)}
-.carte-ci .halo{stroke:var(--vert)}
-.carte-ci .fleche{stroke:var(--vert)}
-.carte-ci .nom{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:var(--encre)}
-.carte-ci .reg{font-family:Inter,system-ui,sans-serif;font-weight:500;fill:var(--plomb)}
+/* LA CARTE EST RENDUE EXACTEMENT COMME SUR L'ACCUEIL.
+   Elle y etait posee dans un cadre creme a bord arrondi, alors que
+   l'accueil la laisse respirer sans cadre, sur le fond de la page.
+   Le ministere prefere l'accueil : on enleve donc le cadre, le fond
+   et le rembourrage.
+
+   Et surtout, on cesse de teinter la carte regle par regle. L'accueil
+   s'y prend autrement, et mieux : il redefinit les VARIABLES dont la
+   feuille partagee se sert, et tout suit d'un coup. On reprend la
+   meme liste, aux memes valeurs : impossible, desormais, que les deux
+   pages derivent l'une de l'autre. */
+.carte-hote{margin:clamp(24px,3vw,36px) auto clamp(10px,1.4vw,18px);
+  border:0;padding:0;background:transparent;max-width:720px;
+  --accent:#264D54;--bleu-brume:#EBF3F2;--ambre:#72573A;
+  --texte:#1B1B1B;--gris:#5B5B5B;--creme:#FFFFFF}
 .carte-ci .past{font-family:Inter,system-ui,sans-serif;fill:var(--terre)}
 .carte-ci .lab:hover .nom,.carte-ci .lab.actif .nom{fill:var(--vert)}
 .carte-ci .lab.actif .reg{fill:var(--vert)}

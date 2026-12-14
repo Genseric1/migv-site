@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <style>
 /* ===================================================================
    LANDING PAGE : habillage propre, independant du reste du site.
@@ -261,9 +261,17 @@ h1,h2,h3,h4,h5{font-family:inherit}
 .zone-carte{--accent:#264D54;--bleu-brume:#EBF3F2;--ambre:#72573A;
   --texte:#1B1B1B;--gris:#5B5B5B;--creme:#FFFFFF}
 /* la carte dessine dans un cadre de 1240 de large, affiche sur 720 :
-   tout y est reduit de 42 %. On grossit donc les etiquettes d'autant. */
-.zone-carte .carte-ci .nom{font-size:31px}
-.zone-carte .carte-ci .reg{font-size:19px}
+   tout y est reduit de 42 %. On grossit donc les etiquettes d'autant.
+
+   SOUS 821 PX, CETTE REGLE NE S'APPLIQUE PLUS, et c'est voulu. Le
+   telephone a ses propres corps, calcules dans style.css pour la
+   place qu'il reste une fois le pays retreci. Cette regle-ci, plus
+   precise, les ecrasait : l'accueil et la page Contact n'avaient donc
+   pas les memes etiquettes. */
+@media(min-width:821px){
+  .zone-carte .carte-ci .nom{font-size:31px}
+  .zone-carte .carte-ci .reg{font-size:19px}
+}
 .zone-carte .carte-ci .past{font-size:21px}
 /* chaque ville porte sa propre teinte, posee par le script ci-dessous.
    Au repos la carte reste unie ; la couleur n'apparait qu'au clic. */

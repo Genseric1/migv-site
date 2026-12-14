@@ -171,11 +171,16 @@ p{margin:0 0 1.1em}
 .carte-ci .pt.siege{fill:var(--ambre)}
 .carte-ci .g-ville:hover .pt,.carte-ci .g-ville.actif .pt{r:14}
 .carte-ci .lab{cursor:pointer}
-.carte-ci .nom{font-family:'Poppins',sans-serif;font-weight:800;font-size:23px;fill:var(--texte);
+/* Inter, et non 'Poppins' : cette police-la n'est chargee par aucune
+   page du site, si bien que les etiquettes retombaient sur celle du
+   systeme. La page Contact corrigeait le tir dans son propre style,
+   l'accueil non : les deux cartes n'etaient pas ecrites de la meme
+   main. La correction est faite ici une seule fois, pour toutes. */
+.carte-ci .nom{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:23px;fill:var(--texte);
   letter-spacing:-.02em;transition:fill .25s}
-.carte-ci .reg{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;fill:var(--gris);
+.carte-ci .reg{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:13px;fill:var(--gris);
   letter-spacing:.08em;text-transform:uppercase}
-.carte-ci .past{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;fill:var(--ambre);
+.carte-ci .past{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;fill:var(--ambre);
   letter-spacing:-.01em;opacity:0;transition:opacity .3s}
 .carte-ci .lab.actif .past{opacity:1}
 .carte-ci .zone{fill:transparent}
