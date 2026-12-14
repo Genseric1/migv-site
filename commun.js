@@ -13,7 +13,6 @@ const PAGES=[
   ['collections.html','Collections'],
   ['videos.html','Vidéos'],
   ['actualites.html','Actualités'],
-  ['soutenir.html','Nous soutenir'],
   ['contact.html','Contact']
 ];
 
@@ -141,24 +140,18 @@ function carteCI(hote){
 
   hote.querySelectorAll('.fleche,.flm').forEach(f=>f.style.setProperty('--len',f.getTotalLength()));
 
-  /* --- le cadrage, selon la largeur -------------------------------
-     Le dessin occupe 1240 unites de large, mais le pays n'en occupe
-     que 569 : le reste est la marge ou s'ecrivent les etiquettes
-     laterales. Sur telephone ces etiquettes n'existent pas, et cette
-     marge vide reduisait le pays a la moitie de la largeur
-     disponible. Les points tombaient a 2,5 px : un changement de
-     taille y etait invisible.
+  /* --- le cadrage : le meme dessin a toutes les largeurs ----------
+     Le telephone montrait auparavant une carte recadree sur le pays
+     seul, sans les etiquettes laterales, remplacees par une liste de
+     pastilles sous la carte. Le ministere veut le dessin de
+     l'ordinateur partout : le pays au milieu, les noms de part et
+     d'autre. On ne recadre donc plus.
 
-     On recadre donc sur le pays seul. A 350 px de large, l'echelle
-     passe de 0,28 a 0,56 : tout double.                           */
-  const svg = hote.querySelector('svg');
-  const LARGE = `0 0 ${VB_W} ${VB_H}`;
-  const SERRE = `${(MX-26).toFixed(0)} ${(MY-30).toFixed(0)} `
-              + `${(MW+52).toFixed(0)} ${(MH+62).toFixed(0)}`;
-  const petit = matchMedia('(max-width:820px)');
-  const cadrer = () => svg.setAttribute('viewBox', petit.matches ? SERRE : LARGE);
-  petit.addEventListener('change', cadrer);
-  cadrer();
+     Le prix est connu et assume : le dessin fait 1240 unites de
+     large alors que le pays n'en occupe que 569. Les 671 restantes
+     sont les deux marges ou s'ecrivent les noms. Sur un telephone de
+     375 px, le pays tombe a environ 153 px et les noms sont agrandis
+     par le CSS pour rester lisibles.                              */
 
   let actif=null;
   const eteindre=()=>{actif=null;
@@ -203,7 +196,6 @@ function pied(){
       <div><h5>Écrire</h5><a href="contact.html">contact@migv.ci</a><a href="contact.html">Nos huit assemblées</a></div>
       <div><h5>Lire</h5><a href="enseignements.html">Enseignements</a><a href="traites.html">Traités</a><a href="livres.html">Livres</a><a href="dimanche.html">Le dimanche</a></div>
       <div><h5>Regarder</h5><a href="videos.html">Les vidéos</a><a href="actualites.html">Actualités</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
-      <div><h5>Soutenir</h5><a href="soutenir.html">Nous soutenir</a><a href="livres.html">Commander un livre</a></div>
     </div>
     <div class="pfin"><span>Jusqu'aux extrémités de la terre</span><span>MIGV 2026</span></div>
   </div>`;

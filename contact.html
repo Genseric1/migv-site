@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link rel="stylesheet" href="refonte.css?v=8">
 <style>
 /* ===================================================================
@@ -37,9 +37,9 @@
       A CONFIRMER : l'orthographe exacte de l'adresse. « contact@ »
       vient de la recommandation de l'audit, pas du ministere.
 
-   3. Les canaux sont desormais separes en deux : CE QUI EXISTE, avec
-      les vrais liens, et CE QUI N'EXISTE PAS ENCORE, annonce comme
-      tel. Un visiteur ne doit jamais cliquer dans le vide.
+   3. Les six canaux sont ouverts et cliquables. Il n'y a plus de
+      section « Bientot » : le ministere a tranche, WhatsApp, TikTok
+      et Spotify existent.
 
    Les chiffres d'abonnes ne sont pas affiches : ils changent chaque
    semaine et n'apprennent rien a celui qui cherche a nous joindre.
@@ -53,29 +53,9 @@
    palette chaude.                                                  */
 .fan{margin-top:clamp(20px,2.6vw,30px);padding-bottom:16px}
 
-/* les canaux qui n'existent pas encore : meme carte, mais eteinte,
-   sans teinte propre et sans lien. On les montre pour annoncer, pas
-   pour faire croire. Elles ne bougent pas : il n'y a rien a y
-   atteindre.                                                      */
-/* .fixe : une carte qui porte une information, pas un lien. Elle
-   garde sa teinte et son inclinaison, mais elle ne se remplit pas au
-   survol : rien ne doit laisser croire qu'on peut cliquer. */
-.fc.fixe{cursor:default}
-.fc.fixe:hover{transform:rotate(var(--r)) translateY(var(--y));
-  background:var(--craie2);color:inherit;box-shadow:none}
-.fc.fixe:hover h3{color:var(--encre)}
-.fc.fixe:hover p{color:var(--plomb)}
-.fc.fixe:hover .ic,.fc.fixe:hover .go{color:var(--c)}
-.fc.fixe:hover .n{-webkit-text-stroke-color:var(--c)}
-.fc.fixe .go span{display:none}
-
-.fc.bientot{border-color:rgba(12,20,40,.18);background:var(--brume);
-  cursor:default;transform:none}
-.fc.bientot:hover{transform:none;background:var(--brume);color:inherit;box-shadow:none}
-.fc.bientot:hover h3{color:var(--encre)}
-.fc.bientot:hover p{color:var(--plomb)}
-.fc.bientot .ic,.fc.bientot:hover .ic{color:var(--plomb)}
-.fc.bientot .go,.fc.bientot:hover .go{color:var(--plomb);font-weight:500}
+/* .fc.fixe et .fc.bientot ont ete retires avec les cartes qu'elles
+   habillaient : la carte postale et les deux canaux « a venir ».
+   Les six canaux sont maintenant ouverts et cliquables. */
 
 /* --- la carte des assemblees -----------------------------------------
    carteCI() vient de commun.js et dessine un SVG style par style.css,
@@ -107,20 +87,17 @@
 .mb.actif{background:var(--vert);color:var(--craie);border-color:var(--vert)}
 .mb.actif small,.mb.actif em{color:rgba(255,255,255,.75)}
 
-/* --- la liste des assemblees ----------------------------------------- */
-.villes{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));
-  gap:0;border-top:1px solid rgba(12,20,40,.12);
-  margin-bottom:clamp(50px,6vw,90px)}
-.vl{padding:19px 22px 19px 0;border-bottom:1px solid rgba(12,20,40,.12)}
-.vl .rg{font:500 .73rem/1.4 Inter,sans-serif;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--terre);margin-bottom:11px}
-.vl h4{margin:0 0 6px;font-size:1.04rem;line-height:1.3;color:var(--encre)}
-.vl p{margin:0;font-size:.92rem;color:var(--plomb)}
+/* LES COULEURS DE MARQUE, ET SEULEMENT POUR LES RESEAUX QUI EN ONT
+   UNE. Ce sont les teintes officielles : un visiteur reconnait le
+   reseau a sa couleur avant d'avoir lu son nom. Elles ne servent
+   qu'ici, sur ces trois cartes ; le reste de la page garde la
+   palette du ministere. */
+:root{--whatsapp:#25D366;--tiktok:#FE2C55;--spotify:#1DB954}
 </style>
 <!-- EN DERNIER, ET C'EST VOLONTAIRE : une regle @media n'ajoute
      aucune specificite, donc le bloc mobile doit venir APRES les
      regles qu'il corrige, sans quoi il est ignore. -->
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 
 </head>
 <body>
@@ -135,9 +112,6 @@
     </figure>
     <p class="fil"><a href="index.html">Accueil</a> &rsaquo; Contact</p>
     <h1>Venez comme vous êtes</h1>
-    <p class="accroche">Pour rejoindre une assemblée, ou poser une question.</p>
-    <p class="intro">Tout ce que le ministère publie est en accès libre :
-    il n'y a rien à commander.</p>
   </div>
 </section>
 
@@ -151,8 +125,6 @@
       <span class="n">01</span>
       <span class="ic">Facebook</span>
       <h3>La page du ministère</h3>
-      <p>Les directs, les annonces et les extraits courts. C'est là que la vie du
-      ministère se suit au jour le jour.</p>
       <span class="go">Ouvrir la page <span>&rarr;</span></span>
     </a>
 
@@ -161,7 +133,6 @@
       <span class="n">02</span>
       <span class="ic">YouTube</span>
       <h3>MIGV CI</h3>
-      <p>Les enseignements filmés, en accès libre. La chaîne historique du ministère.</p>
       <span class="go">Voir les vidéos <span>&rarr;</span></span>
     </a>
 
@@ -174,39 +145,29 @@
       <span class="go">Nous écrire <span>&rarr;</span></span>
     </a>
 
-    <div class="fc fixe" style="--c:var(--a5);--r:2.5deg;--y:4px">
+    <a class="fc" style="--c:var(--whatsapp);--r:2.5deg;--y:4px"
+       href="#" target="_blank" rel="noopener">
       <span class="n">04</span>
-      <span class="ic">Courrier</span>
-      <h3>Par la poste</h3>
-      <p>21 BP 374<br>Abidjan 21<br>Côte d'Ivoire</p>
-      <span class="go">Le siège du ministère</span>
-    </div>
-
-  </div>
-</div>
-
-<div class="wrap bloc">
-  <h2 class="t2">Bientôt</h2>
-  <p class="quoi">Ces canaux sont décidés mais pas encore ouverts.</p>
-  <div class="fan">
-
-    <div class="fc bientot">
-      <span class="n">05</span>
       <span class="ic">WhatsApp</span>
       <h3>La chaîne du ministère</h3>
-      <p>Le résumé du dimanche et les annonces, en diffusion simple. Vous y êtes
-      invisible des autres abonnés.</p>
-      <span class="go">À ouvrir</span>
-    </div>
+      <span class="go">Rejoindre la chaîne <span>&rarr;</span></span>
+    </a>
 
-    <div class="fc bientot">
-      <span class="n">06</span>
+    <a class="fc" style="--c:var(--tiktok);--r:-2deg;--y:10px"
+       href="#" target="_blank" rel="noopener">
+      <span class="n">05</span>
       <span class="ic">TikTok</span>
       <h3>Les extraits courts</h3>
-      <p>Le compte sera ouvert. En attendant, les extraits paraissent sur la page
-      Facebook.</p>
-      <span class="go">À ouvrir</span>
-    </div>
+      <span class="go">Voir les extraits <span>&rarr;</span></span>
+    </a>
+
+    <a class="fc" style="--c:var(--spotify);--r:1.5deg;--y:0px"
+       href="#" target="_blank" rel="noopener">
+      <span class="n">06</span>
+      <span class="ic">Spotify</span>
+      <h3>Les enseignements en audio</h3>
+      <span class="go">Écouter <span>&rarr;</span></span>
+    </a>
 
   </div>
 </div>
@@ -216,27 +177,18 @@
   <p class="quoi">Le siège est à Abidjan. Les sept autres assemblées vont
   du centre à l'ouest du pays.</p>
   <div class="carte-hote" id="pays"></div>
-  <div class="villes" id="villes"></div>
 </div>
 
 <footer class="pied-neuf"></footer>
 
 <script src="ressources.js?v=16"></script>
-<script src="commun.js?v=22"></script>
-<script src="refonte.js?v=6"></script>
+<script src="commun.js?v=23"></script>
+<script src="refonte.js?v=7"></script>
 <script>
 /* La carte et la liste lisent la meme source, ASSEMBLEES dans
    commun.js : impossible qu'un point de la carte n'ait pas sa ligne
    dans la liste, ou l'inverse. */
 carteCI(document.querySelector('#pays'));
-
-document.querySelector('#villes').innerHTML = ASSEMBLEES.map(function(a){
-  return '<div class="vl">'
-    + '<div class="rg">' + (a.siege ? 'Siège du ministère' : echapper(a.r)) + '</div>'
-    + '<h4>' + echapper(a.n) + '</h4>'
-    + '<p>' + echapper(a.a) + '</p>'
-    + '</div>';
-}).join('');
 </script>
 </body>
 </html>

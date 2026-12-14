@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link rel="stylesheet" href="refonte.css?v=8">
 <style>
 /* ===================================================================
@@ -89,7 +89,7 @@
 <!-- EN DERNIER, ET C'EST VOLONTAIRE : une regle @media n'ajoute
      aucune specificite, donc le bloc mobile doit venir APRES les
      regles qu'il corrige, sans quoi il est ignore. -->
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 
 </head>
 <body>
@@ -117,8 +117,8 @@
 <footer class="pied-neuf"></footer>
 
 <script src="ressources.js?v=16"></script>
-<script src="commun.js?v=22"></script>
-<script src="refonte.js?v=6"></script>
+<script src="commun.js?v=23"></script>
+<script src="refonte.js?v=7"></script>
 <script>
 /* ===================================================================
    LES ACTUALITES.
@@ -174,11 +174,6 @@ function genres(){
 function attente(){
   return '<div class="vide-net">'
     + '<h3>Aucune actualité publiée pour l\'instant</h3>'
-    + '<p>Cette page attend les comptes rendus du ministère : les séminaires, les '
-    + 'conférences, les retraites, les baptêmes et les visites dans les assemblées. '
-    + 'Elle restera vide tant qu\'ils ne nous auront pas été transmis.</p>'
-    + '<p>Nous préférons une page vide à des exemples inventés, qu\'un visiteur '
-    + 'prendrait pour des faits.</p>'
     + '</div>'
     + '<div class="ailleurs">'
     + '<a class="al" href="dimanche.html"><b>Le dimanche</b>'

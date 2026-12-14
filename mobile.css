@@ -291,17 +291,15 @@
 
 
 /* ===================================================================
-   6. LA CARTE DES ASSEMBLEES AU DOIGT
+   6. LA CARTE DES ASSEMBLEES
 
-   Les pastilles sous la carte se rangeaient en flex : la derniere
-   d'une ligne partait seule, les largeurs ne tombaient jamais juste,
-   et l'ensemble faisait un escalier. Deux colonnes egales.
+   Les pastilles sous la carte ont disparu : le telephone montre
+   desormais le meme dessin que l'ordinateur, avec les noms de part
+   et d'autre du pays. Cette feuille etant chargee APRES style.css,
+   la regle qui les rangeait en deux colonnes rallumait ce que
+   style.css venait d'eteindre. Elle est donc retiree, et non
+   simplement corrigee.
    =================================================================== */
-@media(max-width:620px){
-  .mobiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .mb{padding:12px 13px;font-size:.88rem}
-  .mb small{font-size:.63rem;margin-top:2px}
-}
 
 
 /* ===================================================================

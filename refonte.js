@@ -38,7 +38,6 @@ const PIED_COLONNES = [
    ['histoire.html','Notre histoire'],
    ['biographie.html','Le fondateur'],
    ['contact.html','Nos assemblées'],
-   ['soutenir.html','Nous soutenir'],
    ['contact.html','Nous écrire']]]
 ];
 
@@ -68,7 +67,6 @@ function piedRefonte(){
   return '<div class="wrap">'
     + '<div class="appel">'
     +   '<p>Tout ce que le ministère publie est en accès libre, et le restera.</p>'
-    +   '<a class="bt bt-clair" href="soutenir.html">Soutenir le MIGV <span>&rarr;</span></a>'
     + '</div>'
     + '<div class="corps">'
     +   '<div class="colonnes">' + cols + '</div>'

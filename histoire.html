@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link rel="stylesheet" href="refonte.css?v=8">
 <style>
 /* ===================================================================
@@ -188,20 +188,32 @@
 .rp b{display:block;font-weight:600;font-size:1rem;color:var(--c);margin-bottom:6px}
 .rp span{font-size:.93rem;color:var(--plomb)}
 
-/* --- les archives a venir --------------------------------------------
-   Les douze emplacements portent les legendes du dossier lui-meme.
-   Ils ne sont pas des trous : ils annoncent ce qui viendra, et dans
-   quel ordre. Ils partagent la teinte de leur section, la terre : ce
-   sont douze morceaux d'une meme chose, pas douze sujets.          */
-.archives{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
-  gap:clamp(10px,1.3vw,16px);margin-top:clamp(22px,2.6vw,32px)}
-.ar{aspect-ratio:1/1.16;border-radius:10px;
-  background:var(--craie2);
-  background:color-mix(in srgb, var(--c2) 10%, white);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:15px 14px}
-.ar b{font:500 .68rem/1 Inter,sans-serif;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--c2);margin-bottom:5px}
-.ar span{font-size:.88rem;line-height:1.35;color:var(--encre2)}
+/* --- L'ARRIVEE PROGRESSIVE DU RECIT ----------------------------------
+   « Apparition progressive au defilement », la deuxieme famille de
+   la liste. Chaque episode monte de 18 px en se revelant quand il
+   entre dans l'ecran, au lieu que les quarante paragraphes soient
+   tous poses d'avance. La colonne de la date part la premiere, le
+   texte suit a 90 millisecondes : l'oeil lit la date, puis le
+   recit, dans l'ordre ou il faut les lire.
+
+   DEUX GARDE-FOUS, ET ILS COMPTENT PLUS QUE L'EFFET :
+
+   1. C'est le script qui pose la classe « anime » sur <html>. Sans
+      JavaScript, AUCUNE des regles ci-dessous ne s'applique et le
+      recit s'affiche entier. Un texte ne doit jamais dependre d'une
+      animation pour etre lisible : si on cachait d'abord en CSS pour
+      reveler ensuite en JavaScript, la moindre panne laisserait une
+      page blanche.
+
+   2. Qui a demande a son systeme de reduire les animations ne voit
+      rien bouger : le recit est simplement la.                   */
+html.anime .ep > *{opacity:0;transform:translateY(18px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.anime .ep > * + *{transition-delay:.09s}
+html.anime .ep.vu > *{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.anime .ep > *{opacity:1;transform:none;transition:none}
+}
 
 /* --- ce qui manque ----------------------------------------------------
    Une note en marge, pas une declaration : c'est une reserve de
@@ -221,7 +233,7 @@
 <!-- EN DERNIER, ET C'EST VOLONTAIRE : une regle @media n'ajoute
      aucune specificite, donc le bloc mobile doit venir APRES les
      regles qu'il corrige, sans quoi il est ignore. -->
-<link rel="stylesheet" href="mobile.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=9">
 
 </head>
 <body>
@@ -336,37 +348,64 @@
     </div>
   </div>
 
-  <!-- 32° terre -->
-  <div class="ep" style="--c:var(--c2)">
-    <div class="quand">Les archives<small>À venir</small></div>
-    <div>
-      <h2>Douze moments, en photographies</h2>
-      <p>Le dossier du ministère contient les photographies de cette histoire, de
-      l'enfance jusqu'au ministère d'aujourd'hui. Elles prendront ces douze
-      emplacements, dans cet ordre. Les légendes ci-dessous sont celles du dossier.</p>
-      <div class="archives">
-        <div class="ar"><b>Enfance</b><span>Dans les bras de maman</span></div>
-        <div class="ar"><b>Enfance</b><span>Le Lévite, troisième fils</span></div>
-        <div class="ar"><b>Enfance</b><span>À la veille du CEPE</span></div>
-        <div class="ar"><b>EMPT</b><span>En classe de 6<sup>e</sup></span></div>
-        <div class="ar"><b>EMPT</b><span>En tenue de sortie, 5<sup>e</sup></span></div>
-        <div class="ar"><b>EMPT</b><span>En tenue de combat, 2<sup>de</sup></span></div>
-        <div class="ar"><b>EMPT</b><span>En tenue de cérémonie, 1<sup>re</sup></span></div>
-        <div class="ar"><b>Le foyer</b><span>Le mariage</span></div>
-        <div class="ar"><b>Ministère</b><span>À Durban</span></div>
-        <div class="ar"><b>Ministère</b><span>Aux États-Unis</span></div>
-        <div class="ar"><b>Ministère</b><span>À Abidjan</span></div>
-        <div class="ar"><b>Personnel</b><span>Photos personnelles</span></div>
-      </div>
-    </div>
-  </div>
-
 
 </div>
 
 <footer class="pied-neuf"></footer>
 
-<script src="commun.js?v=22"></script>
-<script src="refonte.js?v=6"></script>
+<script src="commun.js?v=23"></script>
+<script src="refonte.js?v=7"></script>
+<script>
+/* L'ARRIVEE PROGRESSIVE DU RECIT.
+
+   PREMIERE TENTATIVE, ABANDONNEE : IntersectionObserver, qui
+   previent quand un element entre dans l'ecran. Elegant, mais il
+   n'observe qu'aux changements de trame. En defilant vite, trois
+   episodes sur cinq n'ont JAMAIS ete annonces : mesure faite, ils
+   restaient a opacite 0, c'est-a-dire invisibles pour de bon. Un
+   texte qui peut rester cache n'est pas une animation, c'est une
+   panne.
+
+   CE QUI EST EN PLACE : a chaque defilement on regarde simplement si
+   le haut de l'episode est passe sous le bord bas de l'ecran. La
+   question ne peut pas etre sautee, puisqu'elle est reposee a chaque
+   fois. Elle n'est jamais posee plus d'une fois par trame grace a
+   requestAnimationFrame, et on s'arrete des que les cinq episodes
+   sont servis : plus aucun calcul ensuite.
+
+   Et surtout : la classe « anime », qui seule declenche le masquage,
+   n'est posee QUE par ce script. Sans JavaScript, le recit s'affiche
+   entier. */
+(function(){
+  var eps = Array.prototype.slice.call(document.querySelectorAll('.recit .ep'));
+  if(!eps.length) return;
+  document.documentElement.classList.add('anime');
+
+  var restants = eps.slice(), demande = false;
+
+  function servir(){
+    demande = false;
+    var bas = window.innerHeight * 0.92;   /* un peu avant le bord */
+    restants = restants.filter(function(ep){
+      if(ep.getBoundingClientRect().top > bas) return true;
+      ep.classList.add('vu');
+      return false;
+    });
+    if(!restants.length){
+      window.removeEventListener('scroll', planifier);
+      window.removeEventListener('resize', planifier);
+    }
+  }
+  function planifier(){
+    if(demande) return;
+    demande = true;
+    requestAnimationFrame(servir);
+  }
+
+  window.addEventListener('scroll', planifier, {passive:true});
+  window.addEventListener('resize', planifier);
+  servir();   /* ceux qui sont deja a l'ecran au chargement */
+})();
+</script>
 </body>
 </html>
