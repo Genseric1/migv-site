@@ -1,0 +1,88 @@
+/* ===================================================================
+   LE LECTEUR : la mise en page d'un enseignement.
+   -------------------------------------------------------------------
+   Ces regles etaient ecrites dans textes.html. Elles vivent ici
+   maintenant, parce que trois endroits en ont besoin : le lecteur en
+   surimpression de textes.html, celui de traites.html, et les
+   vingt-quatre pages d'enseignement que batir.py fabrique.
+
+   La palette est reprise ici pour que les pages fabriquees se
+   suffisent a elles-memes. Sur textes.html, qui definit deja les
+   memes valeurs dans sa propre balise style, elles sont simplement
+   redites a l'identique.
+
+   NOTE HONNETE : traites.html porte encore sa propre copie de ces
+   regles. Elle n'a pas ete reprise ici pour l'instant.
+   =================================================================== */
+:root{
+  --encre:#0C1428; --encre2:#1B1B1B;
+  --parche:#F6EEE2; --craie:#FFFFFF; --craie2:#FFF9F3;
+  --brume:#EBF3F2; --sable:#EADCC0; --gris-chaud:#EDECEB;
+  --vert:#264D54; --vert-vif:#3A7781; --terre:#72573A;
+  --or:#93CDDD; --plomb:#5B5B5B;
+}
+
+.art{--tp:1.22rem;max-width:68ch;margin:0 auto;
+  padding:clamp(30px,4vw,54px) clamp(20px,4vw,48px) clamp(70px,8vw,110px)}
+.art .th{font:500 .78rem/1 Inter,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--terre);margin-bottom:12px}
+.art h2{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--encre)}
+.art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
+  padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
+.art p{font-size:var(--tp);line-height:1.75;margin:0 0 1.15em;color:var(--encre2)}
+/* ---- les trois voix d'un texte -----------------------------------
+   Un traite du pasteur alterne trois choses, et le lecteur doit les
+   distinguer d'un coup d'oeil :
+
+     L'AFFIRMATION  numerotee, c'est la charpente du traite ;
+     LE VERSET      la parole citee, en retrait sur fond pale ;
+     LA NOTE        le commentaire du pasteur. L'original l'ecrit en
+                    capitales ; on garde ses mots, mais on pose ces
+                    capitales en petit et espacees, car des capitales
+                    au corps du texte se lisent mal sur trois lignes.
+
+   Les trois tailles descendent de --tp, la taille que les boutons A+
+   et A- font varier : agrandir le texte agrandit tout l'ensemble. */
+
+/* L'affirmation. Son numero est une pastille : on suit la progression
+   du traite sans avoir a compter. Le texte arrive en capitales, on ne
+   le grossit donc pas, on l'aere. */
+.art h3.st{display:flex;gap:13px;align-items:flex-start;margin:46px 0 16px;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:calc(var(--tp) * .78);
+  line-height:1.55;letter-spacing:.035em;color:var(--encre)}
+.art h3.st:first-child{margin-top:0}
+.art h3.st .no{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  min-width:27px;height:27px;padding:0 8px;border-radius:999px;
+  background:var(--vert);color:var(--craie);letter-spacing:0;
+  font-size:calc(var(--tp) * .68);line-height:1}
+/* Un intertitre sans numero : pas de pastille, mais il garde le retrait
+   des autres pour que la colonne de texte reste droite. */
+.art h3.st.st-seul{display:block;padding-left:40px}
+/* CONCLUSION et INTRODUCTION : un filet marque la fin ou le debut. */
+.art h3.st.st-fin{margin-top:52px;padding:24px 0 0;
+  border-top:1px solid var(--gris-chaud);
+  font-size:calc(var(--tp) * .66);letter-spacing:.15em;color:var(--terre)}
+
+/* Le verset. */
+.art p.cit{margin:0 0 15px;padding:15px 20px;color:var(--encre);
+  border-left:3px solid var(--vert);border-radius:0 9px 9px 0;
+  background:var(--brume);font-size:calc(var(--tp) * .95);line-height:1.68}
+
+/* La note du pasteur. */
+.art p.note{margin:5px 0 22px;padding:15px 18px;color:var(--plomb);
+  border:1px dashed var(--gris-chaud);border-radius:9px;
+  font-family:Inter,sans-serif;font-weight:500;letter-spacing:.035em;
+  font-size:calc(var(--tp) * .72);line-height:1.8}
+
+/* La reference d'un verset, (Exode 14:14), reste lisible sur le fond
+   pale de la citation. */
+.art p.cit .vr{color:var(--vert-vif)}
+.vr{color:var(--vert);border-bottom:1px dashed var(--vert-vif);cursor:help}
+.vc{position:fixed;z-index:110;max-width:380px;background:var(--encre);color:#fff;
+  border-radius:10px;padding:15px 17px;display:none;
+  box-shadow:0 14px 34px rgba(12,20,40,.3)}
+.vc.on{display:block}
+.vc b{display:block;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--or);margin-bottom:7px}
+.vc i{display:block;font-style:italic;font-size:.95rem;line-height:1.55}
+.vc small{display:block;margin-top:9px;font-size:.74rem;color:rgba(255,255,255,.5)}

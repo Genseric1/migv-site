@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-337jzfVsit8698ZZ/vBmak/M7IPrO6VbUxSvHZD8WZM=' 'sha256-Ep/mzYmSq1zr+L25d28ej2cRIfKxSK1t4JPMVxX8F5g='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>Abraham, Moïse, Jésus · MIGV</title>
+<meta name="description" content="Dieu fit à Abraham et à sa descendance deux promesses testamentaires. L’une parle d’un héritage terrestre (Canaan) pour Abraham et sa descendance biologique…">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-abraham-moise-jesus.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Abraham, Moïse, Jésus · MIGV">
+<meta property="og:description" content="Dieu fit à Abraham et à sa descendance deux promesses testamentaires. L’une parle d’un héritage terrestre (Canaan) pour Abraham et sa descendance biologique…">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-abraham-moise-jesus.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abraham, Moïse, Jésus",
+  "description": "Dieu fit à Abraham et à sa descendance deux promesses testamentaires. L’une parle d’un héritage terrestre (Canaan) pour Abraham et sa descendance biologique…",
+  "inLanguage": "fr",
+  "wordCount": 1533,
+  "articleSection": "Alliances",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-abraham-moise-jesus.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>Alliances
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 8 min de lecture</div>
+  <h1>Abraham, Moïse, Jésus</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 1533 mots. Sujet&nbsp;: Alliances.</div>
+  <h3 class="st"><span class="no">I</span><span>D' ABRAHAM A MOÏSE</span></h3>
+  <p>Dieu fit à Abraham et à sa descendance deux promesses testamentaires. L’une parle d’un héritage terrestre (Canaan) pour Abraham et sa descendance biologique (Israël). Ce testament entra en vigueur sous Moïse ; c’est la loi. L’autre parle d’un héritage céleste (le royaume de Dieu) pour toutes les nations (l’Eglise). Ce testament entra en vigueur à la mort de Jésus-Christ ; c’est l’Evangile.</p>
+  <p class="cit">« Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée. » (<span class="vr" data-r="Hb. 9:16">Hb. 9:16</span>)</p>
+  <h3 class="st st-seul">L’HERITAGE PROMIS A ABRAHAM ET AUX ISRAELITES</h3>
+  <p class="cit">« Yahvé dit à Abraham : Va-t-en de ton pays, de ta patrie et de la maison de ton père, vers le pays que je te montrerai. » (<span class="vr" data-r="Gn. 12:1">Gn. 12:1</span>)</p>
+  <p class="cit">&quot;Abraham partit, comme Yahvé le lui avait dit. Ils sortirent pour se rendre dans le pays de Canaan. Yahvé apparut à Abraham et dit : Je donnerai ce pays à ta descendance.&quot; (<span class="vr" data-r="Gn. 12:4-7">Gn. 12:4-7</span>)</p>
+  <p>N.B : Après la mort d’Abraham, Dieu adressa la même promesse à Isaac.</p>
+  <p class="cit">« Yahvé apparut à Isaac et dit : je suis avec toi et je te bénirai, car c’est à toi et à ta descendance que je donnerai toutes ces terres. Je tiendrai ainsi le serment que j’ai prêté à ton père Abraham. » (<span class="vr" data-r="Gn. 26:2-3">Gn. 26:2-3</span>)</p>
+  <p>N.B : A Jacob, Dieu fit aussi la même promesse.</p>
+  <p class="cit">« Dieu apparut à Jacob et dit : Je suis Yahvé, le Dieu d’Abraham, ton père, et le Dieu d’Isaac. La terre sur laquelle tu es couchée (Canaan), je te la donnerai à toi et à ta descendance. » (<span class="vr" data-r="Gn. 28:13">Gn. 28:13</span>)</p>
+  <p>N.B : Dieu fit enfin la même promesse aux Israélites, après leur sortie du pays d’Egypte. Il leur dit :</p>
+  <p class="cit">« J’établirai ta frontière depuis la mer des joncs (mer rouge) jusqu’à la mer des Philistins (la méditerranée) et depuis le désert (Sinaï) jusqu’au fleuve (Euphrate). » (<span class="vr" data-r="Ex. 23:31">Ex. 23:31</span>)</p>
+  <p>N.B : Dieu leur accorda effectivement Canaan sous la conduite de Josué.</p>
+  <p class="cit">« Il leur donna les terres des nations, et du travail des peuples, ils possédèrent le fruit, afin d’observer ses prescriptions et de garder ses lois. » (<span class="vr" data-r="Ps. 105:44">Ps. 105:44</span>)</p>
+  <p>N.B : La promesse de l’héritage terres-tre était donc une alliance entre Dieu, Abraham, Isaac, Jacob et tout Israël. Dieu avait en effet dit à Abraham :</p>
+  <p class="cit">« J’établirai mon alliance avec toi et ta descendance après toi, dans tou-tes leurs générations : ce sera une alliance perpétuelle, en vertu de laquelle je serai ton Dieu et celui de tes descendants après toi. Je te donnerai, et à tes descendants après toi, le pays dans lequel tu viens d’immigrer, tout le pays de Canaan, en possession perpétuelle, et je serai leur Dieu. » (<span class="vr" data-r="Gn. 17:7-8">Gn. 17:7-8</span>)</p>
+  <p>N.B : C’est cette même et unique alliance concernant Abraham, Isaac et Jacob qui devint loi pour tout Israël ; selon qu’il est écrit :</p>
+  <p class="cit">« Dieu se souvient à toujours de son alliance, de sa parole pour mille générations, de l’alliance que il a conclue avec Abraham, et de son serment à Isaac. Il a établi ce serment comme une loi pour Jacob, pour Israël en alliance éternelle, disant : Je te donnerai le pays de Canaan comme héritage qui vous est échu. » (<span class="vr" data-r="Ps. 105:8-11">Ps. 105:8-11</span>)</p>
+  <p>N.B : Mais comme tout testament, cette alliance n’entra en vigueur qu’à la mort du testateur.</p>
+  <p class="cit">« Un testament en effet n’entre en vigueur qu’après le décès, puisqu’il n’a pas de validité tant que le testateur est en vie. C’est pourquoi la première alliance elle-même n’a pas été inaugurée sans effusion de sang. En effet, Moïse, après avoir énoncé pour tout le peuple chaque commandement selon la loi, prit le sang des veaux et des boucs, et aspergea le livre lui-même et tout le peuple, en disant : Ceci est le sang de l’al-liance que Dieu a ordonnée pour vous. » (<span class="vr" data-r="Hb. 9:17-20">Hb. 9:17-20</span>)</p>
+  <p>N.B : Il est évident que ce ne sont ni les veaux, ni les boucs qui ont promis Canaan en héritage à Abraham et sa descendance. Cette mise en scène n’aurait juridiquement aucune valeur s’il n’était convenu que ce rituel symbolisait la réalité qui est celle du Christ.</p>
+  <p class="cit">« La loi, en effet, possède une ombre des biens à venir et non pas l’exacte représentation des réalités. » (<span class="vr" data-r="Hébreux 10: 1">Hébreux 10: 1</span>)</p>
+  <p class="cit">« Tout cela n’est que l’ombre des choses à venir, mais la réalité est celle du Christ. » (<span class="vr" data-r="Col. 2:17">Col. 2:17</span>)</p>
+  <p>N.B : La réalité dont l’ancien testament (la loi) n’était que l’ombre, c’est l’héritage promis à Abraham et à toutes les nations (la cité céleste).</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>Abraham, Isaac, Jacob et les Israélites étaient tous impliqués dans une même et unique alliance dans laquelle Dieu leur promettait le pays de Canaan en héritage. Ce testament ancien, exclusivement destiné aux Israélites, ne concerne pas les nations.</p>
+  <h3 class="st"><span class="no">II</span><span>D' ABRAHAM A JESUS</span></h3>
+  <p>Dieu fit à Abraham et à sa descendance deux promesses testamentaires. L’une parle d’un héritage terrestre (Canaan) pour Abraham et sa descendance biologique (Israël) ; c’est la loi. L’autre parle d’un héritage céleste (le royaume de Dieu) pour toutes les nations (l’Eglise) ; c’est l’Evangile.</p>
+  <h3 class="st st-seul">L’HERITAGE PROMIS A ABRAHAM ET A TOUTES LES NATIONS</h3>
+  <p class="cit">« Yahvé dit à Abraham : Toutes les familles de la terre se diront bénies en toi. » (<span class="vr" data-r="Gn. 12:3">Gn. 12:3</span>)</p>
+  <p>N.B : Il fit la même promesse à Isaac.</p>
+  <p class="cit">« Yahvé apparut à Isaac et dit : Toutes les nations de la terre se diront bénies en ta descendance. » (<span class="vr" data-r="Gn. 26:4">Gn. 26:4</span>)</p>
+  <p>N.B : Il fit la même promesse à Jacob.</p>
+  <p>Yahvé lui apparut et dit : « Toutes les familles de la terre seront bénies en ta descendance. » (<span class="vr" data-r="Gn. 28:14">Gn. 28:14</span>)</p>
+  <p>N.B : Cette promesse d’une bénédiction pour toutes les nations (y compris les païens) est la justification par la foi.</p>
+  <p class="cit">« L’Ecriture, prévoyant que Dieu justifierait les païens par la foi, a d’avance annoncé cet Evangile à Abraham : Toutes les nations seront bénies en toi. » (<span class="vr" data-r="Gal. 3:8">Gal. 3:8</span>)</p>
+  <p>N.B : Quiconque croit en Jésus-Christ est déclaré juste par Dieu et est, à ce titre, un héritier du royaume de Dieu ; selon qu’il est écrit :</p>
+  <p class="cit">« Les justes resplendiront comme le soleil dans le royaume de leur Père. (<span class="vr" data-r="Mt. 13:43">Mt. 13:43</span>)</p>
+  <p class="cit">&quot;Son royaume céleste.&quot; (<span class="vr" data-r="2 Tim. 4:18">2 Tim. 4:18</span>)</p>
+  <p class="cit">« Car nous n’avons pas ici de cité permanente, mais nous cherchons celle qui est à venir. » (<span class="vr" data-r="Hb. 13:14">Hb. 13:14</span>)</p>
+  <p>N.B : Abraham, Isaac et Jacob attendaient dans la foi la cité à venir.</p>
+  <p class="cit">« Car il (Abraham) attendait la cité qui a de solides fondations, celle dont Dieu est l’architecte et le constructeur. » (<span class="vr" data-r="Hb. 11:10">Hb. 11:10</span>)</p>
+  <p>N.B : Mais ils moururent sans avoir obtenu les choses promises.</p>
+  <p class="cit">« C’est dans la foi qu’ils sont tous morts sans avoir obtenu les choses promises, mais ils les ont vues et saluées de loin, en confessant qu’ils étaient étrangers et résidents temporaires sur la terre. Ceux qui parlent ainsi montrent clairement qu’ils cherchent une patrie. Et s’ils avaient eu la nostalgie de celle qu’ils avaient quittée, ils auraient eu l’occasion d’y retourner. Mais en réalité, ils aspirent à une patrie meilleure, c’est-à-dire céleste. C’est pourquoi Dieu n’a pas honte d’être appelé leur Dieu, car il leur a préparé une cité. » (<span class="vr" data-r="Hb. 11:13-16">Hb. 11:13-16</span>)</p>
+  <p>N.B : Comme tout testament, il fallait que le testateur (Dieu) meure pour que cet héritage céleste soit accessible.</p>
+  <p class="cit">« Voilà pourquoi Jésus-Christ (Dieu fait chair) est le médiateur d’une nouvelle alliance, afin qu’une mort ayant eut lieu pour le rachat des transgressions commises sous la première alliance, ceux qui sont appelés reçoivent la promesse de l’héritage éternel. Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée. » (<span class="vr" data-r="Hb. 9:15-16">Hb. 9:15-16</span>)</p>
+  <p>N.B : Tous les croyants qui moururent avant la mort et la résurrection de Jésus, ne montèrent donc pas au ciel ; ils descendirent dans un endroit du séjour des morts appelé : le sein d’Abraham.</p>
+  <p class="cit">« Il y avait un homme riche qui chaque jour menait joyeuse et brillante vie. Un pauvre du nom de Lazare était couché à son portail. Le pauvre mourut et fut porté par les anges dans le sein d’Abraham. » (Lc. 16:19)</p>
+  <p>N.B : Par contre, tous ceux qui menaient joyeuse et brillante vie, descendaient dans un endroit du séjour des morts appelé : le lieu des tourments.</p>
+  <p class="cit">« Le riche aussi mourut et fut enseveli. Dans le séjour des morts, il leva les yeux ; et, en proie aux tourments, il vit de loin Abraham et Lazare dans son sein. Il s’écria Père Abraham, aie pitié de moi… car je souffre dans cette flamme. » (16:22)</p>
+  <p>N.B : C’est Jésus-Christ qui inaugura pour nous, le chemin du ciel.</p>
+  <p class="cit">« Ainsi donc frères, nous avons l’assurance d’un libre accès au sanctuaire par le sang de Jésus, accès que Jésus à inauguré pour nous comme un chemin nouveau et vivant. » (<span class="vr" data-r="Hb. 10:19-20">Hb. 10:19-20</span>)</p>
+  <p class="cit">« Là où Jésus est entré pour nous comme un précurseur. (<span class="vr" data-r="Hb. 6:20">Hb. 6:20</span>)</p>
+  <p>N.B : Ce sanctuaire où Jésus est entré comme un précurseur, c’est le ciel.</p>
+  <p class="cit">« Car Christ n’est pas entré dans un sanctuaire fait par la main des hommes, imitation du véritable, mais dans le ciel même, afin de se présenter pour nous devant la face de Dieu. » (<span class="vr" data-r="Hb. 9:24">Hb. 9:24</span>)</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>La descendance d’Abraham qui devait hériter la cité céleste, est celle qui à la foi en Christ (l’Eglise) et non celle qui a la loi de Moïse (Israël).</p>
+  <p class="cit">« Reconnaissez-le donc : ceux qui ont la foi sont fils d’Abraham. » (<span class="vr" data-r="Gal. 3:7">Gal. 3:7</span>)</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-yahve-le-dieu-d-afrique-noire-suite-et-fin.html"><span class="t">Yahvé, le Dieu d'Afrique noire (suite et fin)</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-un-seul-mediateur.html"><span class="t">Un seul médiateur</span><span class="s">4 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Hb. 9:16": "Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée.", "Gn. 12:1": "Yahvé dit à Abraham : Va-t-en de ton pays, de ta patrie et de la maison de ton père, vers le pays que je te montrerai.", "Gn. 12:4-7": "Abraham partit, comme Yahvé le lui avait dit. Ils sortirent pour se rendre dans le pays de Canaan. Yahvé apparut à Abraham et dit : Je donnerai ce pays à ta descendance.", "Gn. 26:2-3": "Yahvé apparut à Isaac et dit : je suis avec toi et je te bénirai, car c’est à toi et à ta descendance que je donnerai toutes ces terres. Je tiendrai ainsi le serment que j’ai prêté à ton père Abraham.", "Gn. 28:13": "Dieu apparut à Jacob et dit : Je suis Yahvé, le Dieu d’Abraham, ton père, et le Dieu d’Isaac. La terre sur laquelle tu es couchée (Canaan), je te la donnerai à toi et à ta descendance.", "Ex. 23:31": "J’établirai ta frontière depuis la mer des joncs (mer rouge) jusqu’à la mer des Philistins (la méditerranée) et depuis le désert (Sinaï) jusqu’au fleuve (Euphrate).", "Ps. 105:44": "Il leur donna les terres des nations, et du travail des peuples, ils possédèrent le fruit, afin d’observer ses prescriptions et de garder ses lois.", "Gn. 17:7-8": "J’établirai mon alliance avec toi et ta descendance après toi, dans tou-tes leurs générations : ce sera une alliance perpétuelle, en vertu de laquelle je serai ton Dieu et celui de tes descendants après toi. Je te donnerai, et à tes descendants après toi, le pays dans lequel tu viens d’immigrer, tout le pays de Canaan, en possession perpétuelle, et je serai leur Dieu.", "Ps. 105:8-11": "Dieu se souvient à toujours de son alliance, de sa parole pour mille générations, de l’alliance que il a conclue avec Abraham, et de son serment à Isaac. Il a établi ce serment comme une loi pour Jacob, pour Israël en alliance éternelle, disant : Je te donnerai le pays de Canaan comme héritage qui vous est échu.", "Hb. 9:17-20": "Un testament en effet n’entre en vigueur qu’après le décès, puisqu’il n’a pas de validité tant que le testateur est en vie. C’est pourquoi la première alliance elle-même n’a pas été inaugurée sans effusion de sang. En effet, Moïse, après avoir énoncé pour tout le peuple chaque commandement selon la loi, prit le sang des veaux et des boucs, et aspergea le livre lui-même et tout le peuple, en disant : Ceci est le sang de l’al-liance que Dieu a ordonnée pour vous.", "Hébreux 10: 1": "La loi, en effet, possède une ombre des biens à venir et non pas l’exacte représentation des réalités.", "Col. 2:17": "Tout cela n’est que l’ombre des choses à venir, mais la réalité est celle du Christ.", "Gn. 12:3": "Yahvé dit à Abraham : Toutes les familles de la terre se diront bénies en toi.", "Gn. 26:4": "Yahvé apparut à Isaac et dit : Toutes les nations de la terre se diront bénies en ta descendance.", "Gn. 28:14": "Toutes les familles de la terre seront bénies en ta descendance.", "Gal. 3:8": "L’Ecriture, prévoyant que Dieu justifierait les païens par la foi, a d’avance annoncé cet Evangile à Abraham : Toutes les nations seront bénies en toi.", "Mt. 13:43": "Les justes resplendiront comme le soleil dans le royaume de leur Père.", "Hb. 13:14": "Car nous n’avons pas ici de cité permanente, mais nous cherchons celle qui est à venir.", "Hb. 11:10": "Car il (Abraham) attendait la cité qui a de solides fondations, celle dont Dieu est l’architecte et le constructeur.", "Hb. 11:13-16": "C’est dans la foi qu’ils sont tous morts sans avoir obtenu les choses promises, mais ils les ont vues et saluées de loin, en confessant qu’ils étaient étrangers et résidents temporaires sur la terre. Ceux qui parlent ainsi montrent clairement qu’ils cherchent une patrie. Et s’ils avaient eu la nostalgie de celle qu’ils avaient quittée, ils auraient eu l’occasion d’y retourner. Mais en réalité, ils aspirent à une patrie meilleure, c’est-à-dire céleste. C’est pourquoi Dieu n’a pas honte d’être appelé leur Dieu, car il leur a préparé une cité.", "Hb. 9:15-16": "Voilà pourquoi il est le médiateur d’une nouvelle alliance, afin qu’une mort ayant eut lieu pour le rachat des transgressions commises sous la première alliance, ceux qui sont appelés reçoivent la promesse de l’héritage éternel. Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée.", "Hb. 10:19-20": "Ainsi donc frères, nous avons l’assurance d’un libre accès au sanctuaire par le sang de Jésus, accès que Jésus à inauguré pour nous comme un chemin nouveau et vivant.", "Hb. 9:24": "Car Christ n’est pas entré dans un sanctuaire fait par la main des hommes, imitation du véritable, mais dans le ciel même, afin de se présenter pour nous devant la face de Dieu.", "Gal. 3:7": "Reconnaissez-le donc : ceux qui ont la foi sont fils d’Abraham."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

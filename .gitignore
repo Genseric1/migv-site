@@ -47,3 +47,8 @@ desktop.ini
 # Les originaux des images, gardes pour pouvoir regenerer les tailles
 # reduites. Inutiles en ligne, et lourds.
 images/sources/
+
+# Les prototypes et les brouillons. Ils restent sur le disque, ils ne
+# sont plus publies : douze pages hors circuit trainaient en ligne, avec
+# d anciens pieds, d anciennes polices et une bibliotheque de 670 Ko.
+prototypes/

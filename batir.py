@@ -66,10 +66,133 @@ injecte peut deformer une page, il ne peut pas voler de donnees.
 """
 
 import json, io, re, os, hashlib, sys
+import batir_enseignements
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DEBUT  = '<!-- DEBUT TETE AUTOMATIQUE'
 FIN    = '<!-- FIN TETE AUTOMATIQUE -->'
+
+
+
+def assemblees():
+    """Les huit assemblees, lues dans commun.js.
+
+    Elles y sont deja, avec leur latitude et leur longitude exactes.
+    On ne les recopie pas : on les lit, pour qu'elles ne puissent pas
+    dire deux choses differentes selon l'endroit."""
+    s = io.open(os.path.join(RACINE, 'commun.js'), encoding='utf-8').read()
+    i = s.find('const ASSEMBLEES=')
+    bloc = s[i:s.index('\n];', i)]
+    out = []
+    for ligne in bloc.split('\n'):
+        if '{n:' not in ligne: continue
+        def champ(c, defaut=''):
+            m = re.search(c + r":\s*'([^']*)'", ligne)
+            return m.group(1) if m else defaut
+        def nombre(c):
+            m = re.search(c + r':\s*(-?[\d.]+)', ligne)
+            return float(m.group(1)) if m else None
+        out.append({'nom': champ('n'), 'region': champ('r'),
+                    'adresse': champ('a'), 'tel': champ('tel'),
+                    'lat': nombre('lat'), 'lon': nombre('lon'),
+                    'siege': 'siege:true' in ligne.replace(' ', '')})
+    return out
+
+
+def structurees(nom, site):
+    """Le bloc que les moteurs lisent pour comprendre ce qu'est le MIGV.
+
+    Sur l'accueil : l'organisation elle-meme.
+    Sur Contact : les huit assemblees, chacune comme un lieu de culte,
+    avec ses coordonnees geographiques. C'est ce bloc qui donne au
+    ministere une chance d'apparaitre quand quelqu'un cherche
+    « eglise evangelique Bouake ».
+
+    ATTENTION : sept adresses sur huit disent encore « Adresse a
+    preciser » dans commun.js, et aucun telephone n'est renseigne. Une
+    adresse absente n'est pas ecrite ici : mieux vaut ne rien declarer
+    qu'annoncer un lieu que personne ne peut trouver."""
+    r = site['racine']
+    org = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": site['nom_affiche'],
+        "alternateName": site['sigle'],
+        "url": r,
+        "logo": r + "images/logo.png",
+        "image": r + site['image_partage'],
+        "email": "contact@migv.ci",
+        "foundingDate": "1984",
+        "founder": {"@type": "Person", "name": "Théodore Nettaud GUEU"},
+        "address": {"@type": "PostalAddress", "addressCountry": "CI",
+                    "addressLocality": "Abidjan"},
+        "sameAs": [
+            "https://www.youtube.com/@migvci1572",
+            "https://www.facebook.com/people/Minist%C3%A8re-International-"
+            "Gr%C3%A2ce-et-V%C3%A9rit%C3%A9-MIGV/100071823235173/",
+        ],
+    }
+    if nom == 'index.html':
+        return json.dumps(org, ensure_ascii=False, indent=2)
+
+    if nom == 'contact.html':
+        lieux = []
+        for a in assemblees():
+            lieu = {"@type": "Church", "name":
+                    site['nom_affiche'] + " · " + a['nom'],
+                    "parentOrganization": {"@type": "Organization",
+                                           "name": site['nom_affiche'],
+                                           "url": r},
+                    "url": r + "contact.html"}
+            if a['lat'] is not None:
+                lieu["geo"] = {"@type": "GeoCoordinates",
+                               "latitude": a['lat'], "longitude": a['lon']}
+            adr = {"@type": "PostalAddress", "addressCountry": "CI",
+                   "addressLocality": a['nom'],
+                   "addressRegion": a['region']}
+            # Une adresse encore a preciser n'est pas declaree.
+            if a['adresse'] and 'preciser' not in a['adresse'].lower() \
+               and 'préciser' not in a['adresse'].lower():
+                adr["streetAddress"] = a['adresse']
+            lieu["address"] = adr
+            if a['tel']: lieu["telephone"] = a['tel']
+            lieux.append(lieu)
+        return json.dumps(lieux, ensure_ascii=False, indent=2)
+
+    return None
+
+
+
+def prerendre_textes(site):
+    """Ecrit la liste des vingt-quatre enseignements dans textes.html."""
+    E, _ = batir_enseignements.donnees()
+    lignes = []
+    for d in sorted(E, key=lambda x: x['titre']):
+        lignes.append(
+            '<a class="ligne" href="%s" data-id="%s">'
+            '<span><span class="etq">Texte &middot; %d min de lecture</span>'
+            '<h3>%s</h3></span>'
+            '<span class="tag">%s</span></a>'
+            % (batir_enseignements.PREFIXE
+               + batir_enseignements.glisse(d['titre']) + '.html',
+               batir_enseignements.ech(d['id']),
+               batir_enseignements.minutes(d['mots']),
+               batir_enseignements.ech(d['titre']),
+               batir_enseignements.ech(d['theme'])))
+
+    chemin = os.path.join(RACINE, 'textes.html')
+    s = io.open(chemin, encoding='utf-8', newline='').read()
+    deb = '<div class="liste" id="liste">'
+    i = s.find(deb)
+    if i < 0: return 0
+    j = s.find('</div>', i)
+    neuf = (deb + '\n<!-- Liste ecrite par batir.py. Le JavaScript la remplace\n'
+            '     par la meme, enrichie de la recherche et des filtres.\n'
+            '     Elle est ici pour qui ne lit pas le JavaScript. -->\n'
+            + '\n'.join(lignes) + '\n')
+    s = s[:i] + neuf + s[j:]
+    io.open(chemin, 'w', encoding='utf-8', newline='\n').write(s)
+    return len(lignes)
 
 
 def echapper(t):
@@ -119,6 +242,8 @@ def bloc(nom, p, site, hashes):
                '<meta name="robots" content="noindex, nofollow">\n'
                '<!-- Le site est encore en relecture. Cette balise part toute seule\n'
                '     le jour ou pages.json dira indexable: true. -->\n')
+    ld = structurees(nom, site)
+    ld = ('\n<script type="application/ld+json">\n' + ld + '\n</script>') if ld else ''
     return (
 f"""{DEBUT} : ecrit par batir.py, a partir de pages.json.
      NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
@@ -148,13 +273,16 @@ f"""{DEBUT} : ecrit par batir.py, a partir de pages.json.
 <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0A1440">
+<meta name="theme-color" content="#0A1440">{ld}
 {FIN}""")
 
 
 def main():
     cfg  = json.load(io.open(os.path.join(RACINE, 'pages.json'), encoding='utf-8'))
     site, pages = cfg['site'], cfg['pages']
+
+    n = prerendre_textes(site)
+    print('%d enseignements ecrits dans la liste de textes.html.' % n)
     alertes, faits = [], 0
 
     for nom, p in pages.items():
@@ -190,6 +318,19 @@ def main():
         if n < 120: alertes.append('%s : description de %d caracteres, un peu courte (viser 120 a 160)' % (nom, n))
         if n > 160: alertes.append('%s : description de %d caracteres, Google la coupera (viser 120 a 160)' % (nom, n))
 
+    # Les vingt-quatre pages d'enseignement. Elles recoivent la meme
+    # tete que les autres : meme politique de securite, meme image de
+    # partage, meme icone. Leur titre et leur description ne sont pas
+    # dans pages.json : ils sont tires du texte lui-meme, parce que
+    # vingt-quatre descriptions a ecrire a la main seraient vingt-quatre
+    # occasions d'oublier.
+    def tete_pour(nom, titre, desc, html):
+        return bloc(nom, {'titre': titre, 'description': desc},
+                    site, empreintes_scripts(html))
+
+    textes = batir_enseignements.fabriquer(site, tete_pour)
+    print('%d pages d\'enseignement fabriquees.' % len(textes))
+
     # Le plan du site : la liste des adresses que l'on veut voir
     # indexees. Il est ecrit a chaque fois, pour qu'il ne puisse pas
     # dire autre chose que pages.json. Tant que le site est en
@@ -198,9 +339,11 @@ def main():
     r = site['racine']
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for nom in pages:
+    for nom in list(pages) + textes:
         adr = r + ('' if nom == 'index.html' else nom)
-        prio = '1.0' if nom == 'index.html' else '0.7'
+        prio = ('1.0' if nom == 'index.html'
+                else '0.6' if nom.startswith(batir_enseignements.PREFIXE)
+                else '0.7')
         lignes += ['  <url>', '    <loc>%s</loc>' % adr,
                    '    <priority>%s</priority>' % prio, '  </url>']
     lignes.append('</urlset>')

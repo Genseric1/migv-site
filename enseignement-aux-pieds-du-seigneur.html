@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-05jhHd9gSJL2ELmbp1GqdUm53sXmwq91gJMfvzw0rY4=' 'sha256-0puYzArl178UyhJNI27PSBhk++84M8TlOzSONv1E2bQ='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>Aux pieds du Seigneur · MIGV</title>
+<meta name="description" content="Celui qui me rejette et qui ne reçoit pas mes paroles, a son juge : la parole que j’ai prononcée, c’est elle qui le jugera au dernier jour. » (Jean 12:47-48)">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-aux-pieds-du-seigneur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Aux pieds du Seigneur · MIGV">
+<meta property="og:description" content="Celui qui me rejette et qui ne reçoit pas mes paroles, a son juge : la parole que j’ai prononcée, c’est elle qui le jugera au dernier jour. » (Jean 12:47-48)">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-aux-pieds-du-seigneur.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Aux pieds du Seigneur",
+  "description": "Celui qui me rejette et qui ne reçoit pas mes paroles, a son juge : la parole que j’ai prononcée, c’est elle qui le jugera au dernier jour. » (Jean 12:47-48)",
+  "inLanguage": "fr",
+  "wordCount": 686,
+  "articleSection": "Vie chrétienne",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-aux-pieds-du-seigneur.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>Vie chrétienne
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 3 min de lecture</div>
+  <h1>Aux pieds du Seigneur</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 686 mots. Sujet&nbsp;: Vie chrétienne.</div>
+  <h3 class="st"><span class="no">1</span><span>MARTHE RECU JESUS</span></h3>
+  <p class="cit">« Pendant qu’il était en route, il entra dans un village, et une femme du nom de Marthe, le reçu dans sa maison. » (<span class="vr" data-r="Luc 10:38">Luc 10:38</span>)</p>
+  <h3 class="st"><span class="no">2</span><span>MARIE S’ASSIT A SES PIEDS POUR L’ECOUTER</span></h3>
+  <p class="cit">« Marthe avait une sœur, appelée Marie, qui s’assit aux pieds du Seigneur, et qui écoutait sa parole. » (<span class="vr" data-r="Luc 10:39">Luc 10:39</span>)</p>
+  <h3 class="st"><span class="no">3</span><span>MARTHE ETAIT ABSORBEE PAR LES SOUCIS DU SERVICE</span></h3>
+  <p class="cit">« Marthe était absorbée par les nombreux soucis du service ; elle survint et dit : Seigneur, tu ne te mets pas en peine de ce que ma sœur me laisse seule pour servir ? Dis-lui donc de m’aider. » (<span class="vr" data-r="Luc 10:40">Luc 10:40</span>)</p>
+  <h3 class="st"><span class="no">4</span><span>JESUS APPROUVA MARIE ET DESAPPROUVA MARTHE</span></h3>
+  <p class="cit">« Le Seigneur lui répondit: Marthe, Marthe, tu t’inquiètes et tu t’agites pour beaucoup de choses. Or une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera pas ôtée. » (<span class="vr" data-r="Luc 10:41">Luc 10:41</span>)</p>
+  <h3 class="st"><span class="no">5</span><span>UNE SEULE CHOSE EST NECESSAIRE : LA PAROLE</span></h3>
+  <p class="cit">« En vérité, en vérité, je (Jésus) vous le dis, celui qui écoute ma parole et qui croit en celui qui m’a envoyé, a la vie éternelle et ne vient pas en jugement, mais il est passé de la mort à la vie. » (<span class="vr" data-r="Jean 5:24">Jean 5:24</span>)</p>
+  <h3 class="st"><span class="no">6</span><span>C’EST LA PAROLE QUI JUGERA AU DERNIER JOUR</span></h3>
+  <p class="cit">« Si quelqu’un entend mes paroles et ne les garde pas, ce n’est pas moi qui le juge, car je suis venu non pour juger le monde, mais pour sauver le monde.</p>
+  <p>Celui qui me rejette et qui ne reçoit pas mes paroles, a son juge : la parole que j’ai prononcée, c’est elle qui le jugera au dernier jour. » (<span class="vr" data-r="Jean 12:47-48">Jean 12:47-48</span>)</p>
+  <h3 class="st"><span class="no">7</span><span>JESUS SEMA LA PAROLE</span></h3>
+  <p class="cit">« Le semeur sortit pour semer… » (<span class="vr" data-r="Mt. 13:4">Mt. 13:4</span>)</p>
+  <p class="cit">« La semence, c’est la parole de Dieu. » (<span class="vr" data-r="Luc 8:11">Luc 8:11</span>)</p>
+  <h3 class="st"><span class="no">8</span><span>UNE PARTIE DE LA SEMENCE TOMBA LE LONG DU CHEMIN</span></h3>
+  <p class="cit">« Lorsqu’un homme écoute la parole du royaume et ne la comprend pas, le Malin vient enlever ce qui a été semé dans son cœur ; c’est celui qui a reçu la semence le long du chemin. » (<span class="vr" data-r="Mt. 13:19">Mt. 13:19</span>)</p>
+  <h3 class="st"><span class="no">9</span><span>UNE AUTRE PARTIE TOMBA DANS LES LIEUX PIERREUX</span></h3>
+  <p class="cit">« Celui qui a reçu la semence dans les endroits pierreux, c’est celui qui entend la parole et la reçoit aussitôt avec joie, mais il n’a pas de racine en lui-même, il est l’homme d’un moment et, dès que survient une tribulation ou une persécution à cause de la parole, il y trouve une occasion de chute. » (<span class="vr" data-r="Mt. 13:20-21">Mt. 13:20-21</span>)</p>
+  <p class="cit">« Ils croient pour un temps et au moment de l’épreuve ils se retirent. » (<span class="vr" data-r="Luc 8:13">Luc 8:13</span>)</p>
+  <h3 class="st"><span class="no">10</span><span>UNE AUTRE PARTIE TOMBA PARMI LES EPINES</span></h3>
+  <p class="cit">« Celui qui a reçu la semence parmi les épines, c’est celui qui entend la parole, mais en qui les soucis du monde et les séductions des richesses étouffent la parole et la rendent infructueuse. »</p>
+  <p>(<span class="vr" data-r="Mt. 13:22">Mt. 13:22</span>)</p>
+  <p class="cit">« Ce sont ceux qui, après avoir entendu la parole, s’en vont, sont étouffés par les soucis, les richesses et les plaisirs de la vie, et ne donnent pas de fruits mûrs. » (<span class="vr" data-r="Luc 8:14">Luc 8:14</span>)</p>
+  <h3 class="st"><span class="no">11</span><span>UNE AUTRE PARTIE TOMBA DANS LA BONNE TERRE</span></h3>
+  <p class="cit">« Celui qui a reçu la semence dans la bonne terre, c’est celui qui entend le parole et la comprend ; il porte du fruit et un grain en donne cent, un autre soixante et un autre trente. » (<span class="vr" data-r="Mt. 13:23">Mt. 13:23</span>)</p>
+  <p class="cit">« Ce sont ceux qui entendent la parole avec un cœur bon et honnête, la retiennent et portent du fruit par la persévérance. » (<span class="vr" data-r="Luc 8:15">Luc 8:15</span>)</p>
+  <h3 class="st"><span class="no">12</span><span>CELUI QUI Y DEMEURE PORTE BEAUCOUP DE FRUIT</span></h3>
+  <p class="cit">« Moi (Jésus), je suis le vrai cep, vous, les sarments. Celui qui demeure en moi, comme moi en lui, porte beaucoup de fruit, car sans moi, vous ne pouvez rien faire. » (<span class="vr" data-r="Jn. 15:5">Jn. 15:5</span>)</p>
+  <h3 class="st"><span class="no">13</span><span>CELUI QUI Y DEMEURE EST UN VRAI DISCIPLE</span></h3>
+  <p class="cit">« Comme il parlait ainsi, plusieurs crurent en lui. Jésus dit aux Juifs qui avaient cru en lui : Si vous demeurez dans ma parole, vous êtes vraiment mes disciples... » (<span class="vr" data-r="Jn. 8:30">Jn. 8:30</span>)</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>Marie agit en vraie disciple de Jésus, l’écoutant et s’attachant à sa parole. Marthe était absorbée par les soucis de la vie. Et vous ?</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-pour-qui-travailles-tu.html"><span class="t">Pour qui travailles-tu ?</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-dans-le-monde-mais-pas-du-monde.html"><span class="t">Dans le monde mais pas du monde</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-esprit-ame-corps.html"><span class="t">Esprit, âme, corps</span><span class="s">4 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Luc 10:38": "Pendant qu’il était en route, il entra dans un village, et une femme du nom de Marthe, le reçu dans sa maison.", "Luc 10:39": "Marthe avait une sœur, appelée Marie, qui s’assit aux pieds du Seigneur, et qui écoutait sa parole.", "Luc 10:40": "Marthe était absorbée par les nombreux soucis du service ; elle survint et dit : Seigneur, tu ne te mets pas en peine de ce que ma sœur me laisse seule pour servir ? Dis-lui donc de m’aider.", "Luc 10:41": "Le Seigneur lui répondit: Marthe, Marthe, tu t’inquiètes et tu t’agites pour beaucoup de choses. Or une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera pas ôtée.", "Jean 5:24": "En vérité, en vérité, je (Jésus) vous le dis, celui qui écoute ma parole et qui croit en celui qui m’a envoyé, a la vie éternelle et ne vient pas en jugement, mais il est passé de la mort à la vie.", "Luc 8:11": "La semence, c’est la parole de Dieu.", "Mt. 13:19": "Lorsqu’un homme écoute la parole du royaume et ne la comprend pas, le Malin vient enlever ce qui a été semé dans son cœur ; c’est celui qui a reçu la semence le long du chemin.", "Mt. 13:20-21": "Celui qui a reçu la semence dans les endroits pierreux, c’est celui qui entend la parole et la reçoit aussitôt avec joie, mais il n’a pas de racine en lui-même, il est l’homme d’un moment et, dès que survient une tribulation ou une persécution à cause de la parole, il y trouve une occasion de chute.", "Luc 8:13": "Ils croient pour un temps et au moment de l’épreuve ils se retirent.", "Mt. 13:22": "Celui qui a reçu la semence parmi les épines, c’est celui qui entend la parole, mais en qui les soucis du monde et les séductions des richesses étouffent la parole et la rendent infructueuse.", "Luc 8:14": "Ce sont ceux qui, après avoir entendu la parole, s’en vont, sont étouffés par les soucis, les richesses et les plaisirs de la vie, et ne donnent pas de fruits mûrs.", "Mt. 13:23": "Celui qui a reçu la semence dans la bonne terre, c’est celui qui entend le parole et la comprend ; il porte du fruit et un grain en donne cent, un autre soixante et un autre trente.", "Luc 8:15": "Ce sont ceux qui entendent la parole avec un cœur bon et honnête, la retiennent et portent du fruit par la persévérance.", "Jn. 15:5": "Moi (Jésus), je suis le vrai cep, vous, les sarments. Celui qui demeure en moi, comme moi en lui, porte beaucoup de fruit, car sans moi, vous ne pouvez rien faire.", "Jn. 8:30": "Comme il parlait ainsi, plusieurs crurent en lui. Jésus dit aux Juifs qui avaient cru en lui : Si vous demeurez dans ma parole, vous êtes vraiment mes disciples..."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

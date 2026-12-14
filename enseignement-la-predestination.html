@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-A042mWR4f60o12Z7lZLHaUSysMB/wsU64pfyPd0uSng=' 'sha256-GWEvCdaH6il3jO3WSCK2vwnffDT7E+uhjeuASsYYp/Y='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>La prédestination · MIGV</title>
+<meta name="description" content="N.B : Tous n’ont pas été prédestinés à devenir semblables à Jésus-Christ. N.B : Comme un potier, Dieu a formé des vases pour la gloire et d’autres pour la…">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-la-predestination.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La prédestination · MIGV">
+<meta property="og:description" content="N.B : Tous n’ont pas été prédestinés à devenir semblables à Jésus-Christ. N.B : Comme un potier, Dieu a formé des vases pour la gloire et d’autres pour la…">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-la-predestination.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La prédestination",
+  "description": "N.B : Tous n’ont pas été prédestinés à devenir semblables à Jésus-Christ. N.B : Comme un potier, Dieu a formé des vases pour la gloire et d’autres pour la…",
+  "inLanguage": "fr",
+  "wordCount": 833,
+  "articleSection": "La grâce",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-la-predestination.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>La grâce
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 4 min de lecture</div>
+  <h1>La prédestination</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 833 mots. Sujet&nbsp;: La grâce.</div>
+  <h3 class="st st-seul">L’ELECTION ET LA PREDESTINATION</h3>
+  <h3 class="st"><span class="no">1</span><span>DIEU A PREDESTINE CERTAINS A DEVENIR SEMBLABLES A JESUS</span></h3>
+  <p class="cit">« Car ceux qu'il a connus d'avance, il les a aussi prédestinés à être semblables à l'image de son Fils, afin qu'il soit le premier-né d'un grand nombre de frères. »(<span class="vr" data-r="Rom. 8:29">Rom. 8:29</span>)</p>
+  <p>N.B : Tous n’ont pas été prédestinés à devenir semblables à Jésus-Christ.</p>
+  <h3 class="st"><span class="no">2</span><span>DIEU FAIT MISERICORD E OU ENDURCIT QUI IL VEUT</span></h3>
+  <p class="cit">« Que dirons-nous donc ? Y a-t-il en Dieu de l'injustice ? Certes non ! Car il dit : Je ferai miséricorde à qui je ferai miséricorde, et j'aurai compassion de qui j'aurai compassion. Ainsi donc, cela ne dépend ni de celui qui veut, ni de celui qui court, mais de Dieu qui fait miséricorde. Ainsi, il fait miséricorde à qui il veut et il endurcit qui il veut. » (<span class="vr" data-r="Rom. 9:14">Rom. 9:14</span>)</p>
+  <h3 class="st"><span class="no">3</span><span>LE POTIER EST MAITRE DE L’ARGILE</span></h3>
+  <p class="cit">« Le potier n'est-il pas maître de l'argile, pour faire avec la même pâte un vase destiné à l'honneur et un vase destiné au mépris ? Et si Dieu, voulant montrer sa colère et faire connaître sa puissance, a supporté avec une grande patience des vases de colère formés pour la perdition ? Et s'il a voulu faire connaître la richesse de sa gloire à des vases de miséricorde qu'il a d'avance préparés pour la gloire ? C'est-à-dire à nous qu'il a appelés non seulement d'entre les juifs, mais encore d'entre les païens. » (<span class="vr" data-r="Rom. 9:21-24">Rom. 9:21-24</span>)</p>
+  <p>N.B : Comme un potier, Dieu a formé des vases pour la gloire et d’autres pour la perdition.</p>
+  <h3 class="st"><span class="no">4</span><span>LE CHOIX DE DIEU NE DEPEND PAS DES ŒUVRES</span></h3>
+  <p>Dieu a aimé Jacob et haï Esaü avant même qu’ils aient fait quoique ce soit.</p>
+  <p class="cit">« Car les enfants n’étaient pas encore nés et ils n’avaient fait ni bien ni mal, pourtant – afin que le dessein de Dieu demeure selon l'élection qui dépend non des œuvres, mais de celui qui appelle – il fut dit à Rébecca : L’aîné sera asservi au plus jeune ; selon qu’il est écrit : J’ai aimé Jacob et j’ai haï Esaü. » (<span class="vr" data-r="Rom. 9:10-13">Rom. 9:10-13</span>)</p>
+  <h3 class="st"><span class="no">5</span><span>LE CHOIX DE DIEU S’OPERA SELON LA DECISION DE SA VOLONTE</span></h3>
+  <p class="cit">« En Christ, Dieu nous a élus avant la fondation du monde, pour que nous soyons saints et sans défaut devant lui. Dans son amour, il nous a prédestinés à être adoptés (comme fils), selon le bienveillant dessein de sa volonté. » (<span class="vr" data-r="Eph. 1:4-5">Eph. 1:4-5</span>)</p>
+  <p class="cit">&quot;En Christ nous avons aussi été mis à part, prédestinés selon le plan de celui qui opère tout selon la décision de sa volonté, afin que nous servions à célébrer sa gloire, nous qui d'avance avons espéré en Christ.&quot; (<span class="vr" data-r="Eph. 1:11-12">Eph. 1:11-12</span>)</p>
+  <p>N.B : La volonté de Dieu fut de prédestiner à l’adoption et à sa gloire ceux qui ont d’avance espéré en Christ.</p>
+  <h3 class="st"><span class="no">6</span><span>LE CHOIX DE DIEU S’OPERA SELON SA PRE CONNAISSANCE</span></h3>
+  <p class="cit">« En Christ, Dieu nous a élus avant la fondation du monde. » (<span class="vr" data-r="Eph. 1:4">Eph. 1:4</span>)</p>
+  <p class="cit">« Elus selon la pré connaissance de Dieu le Père. » (<span class="vr" data-r="1 Pi. 1:2">1 Pi. 1:2</span>)</p>
+  <p>Dieu a élu ceux qu’il a connus d’avance.</p>
+  <h3 class="st"><span class="no">7</span><span>DIEU APPELLE, JUSTIFIE ET GLORIFIE CEUX QU’IL A CONNUS D’AVANCE ET PREDESTINES</span></h3>
+  <p class="cit">« Ceux qu'il a connus d'avance, il les a aussi prédestinés… Et ceux qu'il a prédestinés, il les a aussi appelés ; et ceux qu'il a appelés, il les a justifiés ; et ceux qu'il a justifiés, il les a aussi glorifiés. » (<span class="vr" data-r="Rom. 8:29-30">Rom. 8:29-30</span>)</p>
+  <h3 class="st"><span class="no">8</span><span>DIEU MONTRE SA JUSTICE EN NE JUSTIFIANT QUE CELUI QUI CROIT EN CHRIST</span></h3>
+  <p class="cit">« II a voulu montrer sa justice dans le temps présent, de manière à être reconnu juste, en justifiant celui qui a la foi en Christ. » (<span class="vr" data-r="Rom. 3:26">Rom. 3:26</span>)</p>
+  <p class="cit">« C’est lui que Dieu a destiné comme moyen d’expiation pour ceux qui auraient la foi en son sang, afin de montrer sa justice. » (<span class="vr" data-r="Rom. 3:25">Rom. 3:25</span>)</p>
+  <p>N.B : Il n’y a pas d’injustice en Dieu ; il le montre en ne sauvant que celui qui croit en Christ. Israël qui pensait être assuré du salut, parce qu’élu et connu d’avance, l’a appris à ses dépens.</p>
+  <p class="cit">« En ce qui concerne l’élection, ils sont aimés à cause de leurs pères. Car les dons gratuits et l’appel de Dieu sont irrévocables. Mais en ce qui concerne l’Evangile, ils sont ennemis à cause de nous. » (<span class="vr" data-r="Rom. 11:28">Rom. 11:28</span>)</p>
+  <p class="cit">« Car l’Evangile nous a été annoncé aussi bien qu’à eux. Mais la parole qu’ils avaient écoutée ne leur servit de rien, car ils ne la reçurent pas avec foi. » (<span class="vr" data-r="Hb. 4:2">Hb. 4:2</span>)</p>
+  <p>N.B : Quoiqu’élu et aimé d’avance, on est ennemi de Dieu tant qu’on ne croit pas en l’Evangile du Christ.</p>
+  <p class="cit">« Il a été désigné d'avance, avant la fondation du monde, et manifesté à la fin des temps, à cause de nous. » (<span class="vr" data-r="1 Pi. 1:20">1 Pi. 1:20</span>)</p>
+  <p>Il fut : « Livré pour nos offenses, et ressuscité pour notre justification. » (<span class="vr" data-r="Rom. 4:25">Rom. 4:25</span>)</p>
+  <p class="cit">« Livré selon le dessein arrêté et selon la pré connaissance de Dieu. » (<span class="vr" data-r="Act. 2:23">Act. 2:23</span>)</p>
+  <h3 class="st st-seul st-fin">CONCLUSION :</h3>
+  <p>Dieu a élu et prédestiné ceux qui ont d’avance cru en Jésus.</p>
+  <p class="cit">« Donc c’est par la foi, pour qu’il s’agisse d’une grâce. » (<span class="vr" data-r="Rom. 4:16">Rom. 4:16</span>)</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-les-predateurs-de-l-afrique-noire.html"><span class="t">Les prédateurs de l'Afrique noire</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-les-dix-cornes-qui-asservirent-l-afrique-noire.html"><span class="t">Les dix cornes qui asservirent l'Afrique noire</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-la-justification-par-la-foi.html"><span class="t">La justification par la foi</span><span class="s">3 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Rom. 8:29": "Car ceux qu'il a connus d'avance, il les a aussi prédestinés à être semblables à l'image de son Fils, afin qu'il soit le premier-né d'un grand nombre de frères.", "Rom. 9:14": "Que dirons-nous donc ? Y a-t-il en Dieu de l'injustice ? Certes non ! Car il dit : Je ferai miséricorde à qui je ferai miséricorde, et j'aurai compassion de qui j'aurai compassion. Ainsi donc, cela ne dépend ni de celui qui veut, ni de celui qui court, mais de Dieu qui fait miséricorde. Ainsi, il fait miséricorde à qui il veut et il endurcit qui il veut.", "Rom. 9:21-24": "Le potier n'est-il pas maître de l'argile, pour faire avec la même pâte un vase destiné à l'honneur et un vase destiné au mépris ? Et si Dieu, voulant montrer sa colère et faire connaître sa puissance, a supporté avec une grande patience des vases de colère formés pour la perdition ? Et s'il a voulu faire connaître la richesse de sa gloire à des vases de miséricorde qu'il a d'avance préparés pour la gloire ? C'est-à-dire à nous qu'il a appelés non seulement d'entre les juifs, mais encore d'entre les païens.", "Rom. 9:10-13": "Car les enfants n’étaient pas encore nés et ils n’avaient fait ni bien ni mal, pourtant – afin que le dessein de Dieu demeure selon l'élection qui dépend non des œuvres, mais de celui qui appelle – il fut dit à Rébecca : L’aîné sera asservi au plus jeune ; selon qu’il est écrit : J’ai aimé Jacob et j’ai haï Esaü.", "Eph. 1:4-5": "En Christ, Dieu nous a élus avant la fondation du monde, pour que nous soyons saints et sans défaut devant lui. Dans son amour, il nous a prédestinés à être adoptés (comme fils), selon le bienveillant dessein de sa volonté.", "Eph. 1:11-12": "En Christ nous avons aussi été mis à part, prédestinés selon le plan de celui qui opère tout selon la décision de sa volonté, afin que nous servions à célébrer sa gloire, nous qui d'avance avons espéré en Christ.", "Eph. 1:4": "En Christ, Dieu nous a élus avant la fondation du monde.", "1 Pi. 1:2": "Elus selon la pré connaissance de Dieu le Père.", "Rom. 8:29-30": "Ceux qu'il a connus d'avance, il les a aussi prédestinés… Et ceux qu'il a prédestinés, il les a aussi appelés ; et ceux qu'il a appelés, il les a justifiés ; et ceux qu'il a justifiés, il les a aussi glorifiés.", "Rom. 3:26": "II a voulu montrer sa justice dans le temps présent, de manière à être reconnu juste, en justifiant celui qui a la foi en Christ.", "Rom. 3:25": "C’est lui que Dieu a destiné comme moyen d’expiation pour ceux qui auraient la foi en son sang, afin de montrer sa justice.", "Rom. 11:28": "En ce qui concerne l’élection, ils sont aimés à cause de leurs pères. Car les dons gratuits et l’appel de Dieu sont irrévocables. Mais en ce qui concerne l’Evangile, ils sont ennemis à cause de nous.", "Hb. 4:2": "Car l’Evangile nous a été annoncé aussi bien qu’à eux. Mais la parole qu’ils avaient écoutée ne leur servit de rien, car ils ne la reçurent pas avec foi.", "1 Pi. 1:20": "Il a été désigné d'avance, avant la fondation du monde, et manifesté à la fin des temps, à cause de nous.", "Rom. 4:25": "Livré pour nos offenses, et ressuscité pour notre justification.", "Act. 2:23": "Livré selon le dessein arrêté et selon la pré connaissance de Dieu.", "Rom. 4:16": "Donc c’est par la foi, pour qu’il s’agisse d’une grâce."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0DNYL41Ypj/MUttFeLUtSZwPgsCbaEFe6x8JZ1FSXLo=' 'sha256-vBh6itasPursndx1R9MPv01fXhOqXvLcn58rlSi+OkI='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>Un seul médiateur · MIGV</title>
+<meta name="description" content="Testament : Alliance qui n’entre en vigueur qu’à la mort du testateur, et conclue en présence d’un médiateur (entremetteur).">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-un-seul-mediateur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un seul médiateur · MIGV">
+<meta property="og:description" content="Testament : Alliance qui n’entre en vigueur qu’à la mort du testateur, et conclue en présence d’un médiateur (entremetteur).">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-un-seul-mediateur.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Un seul médiateur",
+  "description": "Testament : Alliance qui n’entre en vigueur qu’à la mort du testateur, et conclue en présence d’un médiateur (entremetteur).",
+  "inLanguage": "fr",
+  "wordCount": 867,
+  "articleSection": "Alliances",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-un-seul-mediateur.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>Alliances
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 4 min de lecture</div>
+  <h1>Un seul médiateur</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 867 mots. Sujet&nbsp;: Alliances.</div>
+  <h3 class="st st-seul">UN SEUL MEDIATEUR</h3>
+  <p>Testament : Alliance qui n’entre en vigueur qu’à la mort du testateur, et conclue en présence d’un médiateur (entremetteur).</p>
+  <h3 class="st"><span class="no">1</span><span>MOISE FUT LE MEDIATEUR DE L’ANCIENNE ALLIANCE</span></h3>
+  <p class="cit">« Un testament en effet n’entre en vigueur qu’après le décès, puisqu’il n’a pas de validité tant que le testateur est en vie. C’est pourquoi la première alliance elle-même n’a pas été inaugurée sans effusion de sang. En effet, Moïse, après avoir énoncé pour tout le peuple chaque commandement selon la loi, prit le sang des veaux et des boucs, et aspergea le livre lui-même et tout le peuple, en disant : Ceci est le sang de l’alliance que Dieu a ordonnée pour vous. » (<span class="vr" data-r="Hb.9:17-20">Hb.9:17-20</span>)</p>
+  <h3 class="st"><span class="no">2</span><span>JESUS EST LE MEDIATEUR DE LA NOUVELLE ALLIANCE</span></h3>
+  <p class="cit">« Mais maintenant, Christ a obtenu un ministère d’autant supérieur qu’il est médiateur d’une nouvelle alliance. » (<span class="vr" data-r="Hb. 8:6">Hb. 8:6</span>)</p>
+  <p class="cit">« Voilà pourquoi il est le médiateur d’une nouvelle alliance, afin qu’une mort ayant eut lieu pour le rachat des transgressions commises sous la première alliance, ceux qui sont appelés reçoivent la promesse de l’héritage éternel. Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée. » (<span class="vr" data-r="Hb. 9:15-16">Hb. 9:15-16</span>)</p>
+  <h3 class="st"><span class="no">3</span><span>IL Y A UN SEUL MEDIATEUR ENTRE DIEU ET LES HOMMES</span></h3>
+  <p class="cit">« Car il y a un seul Dieu, et aussi un seul médiateur entre Dieu et les hommes, le Christ Jésus homme, qui s’est donné lui-même en rançon pour tous. » (<span class="vr" data-r="1 Tim. 2:5-6">1 Tim. 2:5-6</span>)</p>
+  <h3 class="st"><span class="no">4</span><span>NOUS NE NOUS SOMMES PAS APPROCHES DE MOISE</span></h3>
+  <p class="cit">« Vous ne vous êtes pas approchés, en effet, d’une montagne qu’on pouvait toucher et qui était embrasée par le feu, ni de l’obscurité, ni des ténèbres, ni de la tempête, ni du retentissement de la trompette, ni d’une clameur de paroles telle que ceux qui l’entendirent demandèrent qu’on leur adresse pas un mot de plus. Car ils ne supportaient pas cette injonction: Même si une bête touche la montagne, elle sera lapidée. Et le spectacle était si terrifiant que Moïse dit : je suis épouvanté et tout tremblant. » (<span class="vr" data-r="Hb. 12:18-22">Hb. 12:18-22</span>)</p>
+  <p>N.B : C’est dans ces conditions que fut conclue l’ancienne alliance, au Mont Sinaï. &quot;Vous ne vous êtes pas approchés de Moïse&quot; ; en clair, il n’est plus admis comme médiateur : sa médiation dont les clauses sont consignées dans l’Ancien Testament (la loi) ne concerne plus personne, pas même le Juif et encore moins le païen qui en était exclu.</p>
+  <p class="cit">« Souvenez-vous donc de ceci : autrefois, vous, païens dans la chair, traités d’incirconcis par ceux qui se disent circoncis et qui le sont dans la chair et par la main des hommes. Vous étiez en ce temps-là sans Christ, privés du droit de cité en Israël, étrangers aux alliances de la promesse, sans espérance et sans Dieu dans le monde. » (<span class="vr" data-r="Eph. 2:11-12">Eph. 2:11-12</span>)</p>
+  <h3 class="st"><span class="no">5</span><span>NOUS NOUS SOMMES AU CONTRAIRE APPROCHES DE JESUS</span></h3>
+  <p class="cit">« Mais au contraire, vous vous êtes approchés de la montagne de Sion et de la cité du Dieu vivant, la Jérusalem céleste, des myriades d’anges, de la réunion et de l’assemblée des premiers-nés inscrits dans les cieux; de Dieu, juge de tous; des esprits des justes parvenus à la perfection; de Jésus, médiateur d’une nouvelle alliance. » (<span class="vr" data-r="Hb. 12:22-24">Hb. 12:22-24</span>)</p>
+  <p>N.B : &quot;Mais vous vous êtes approchés de Jésus médiateur d’une alliance nouvelle&quot;. En clair, c’est sa médiation dont les clauses sont consignées dans le Testament Nouveau (l’Evangile), qui concerne désormais le Juif, mais aussi le païen. En effet :</p>
+  <p class="cit">« Ce mystère n’avait pas été porté à la connaissance des fils des hommes dans les autres générations, comme il a été révélé maintenant par l’Esprit à ses saints apôtres et prophètes : Les païens ont un même</p>
+  <p>héritage, forment un même corps et participent à la même promesse (avec les Juifs) en Jésus-Christ par l’Evangile. » (<span class="vr" data-r="Eph. 3:5-6">Eph. 3:5-6</span>)</p>
+  <h3 class="st"><span class="no">6</span><span>LA NOUVELLE ALLIANCE REMPLACE DESORMAIS L’ANCIENNE</span></h3>
+  <p class="cit">« En effet, si la première alliance avait été sans défaut, il n’aurait pas été question de la remplacer par une seconde. Car c’est avec l’expression d’un blâme que le Seigneur dit : Voici que les jours viennent où je ferai avec la maison d’Israël et la maison de Juda, une alliance nouvelle. » (<span class="vr" data-r="Hébreux 8:7-8">Hébreux 8:7-8</span>)</p>
+  <h3 class="st"><span class="no">7</span><span>L’ANCIENNE ALLIANCE ETAIT APPELEE A DISPARAITRE</span></h3>
+  <p class="cit">« En disant une alliance nouvelle, Dieu a déclaré ancienne la première or, ce qui est ancien, ce qui a vieilli, est sur le point de disparaître. » (<span class="vr" data-r="Hb. 8:13">Hb. 8:13</span>)</p>
+  <h3 class="st"><span class="no">8</span><span>L’ANCIENNE ALLIANCE PRIT FIN EN JESUS-CHRIST</span></h3>
+  <p class="cit">« Car Christ est la fin de la loi. » (<span class="vr" data-r="Rom. 10:4">Rom. 10:4</span>)</p>
+  <p class="cit">« Il a dans sa chair annulé la loi avec ses commandements et ses prescriptions et leurs dispositions. » (<span class="vr" data-r="Eph. 2:11-16">Eph. 2:11-16</span>)</p>
+  <p class="cit">« Il a effacé l’acte rédigé contre nous et dont les dispositions nous étaient contraires ; il l’a supprimé en le clouant à la croix. » (<span class="vr" data-r="Gal. 2:14">Gal. 2:14</span>)</p>
+  <p class="cit">« En effet, il y a d’une part, suppression d’une ordonnance antérieure à cause de sa faiblesse et de son inutilité, car la loi n’a rien amené à la perfection, et d’autre part, introduction d’une meilleure espérance par laquelle nous nous approchons de Dieu. » (<span class="vr" data-r="Hb. 7:18-19">Hb. 7:18-19</span>)</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>Il y a seul médiateur entre Dieu et les hommes (Jésus-Christ) et, par conséquent, un seul Testament (l’Evangile) par lequel nous héritons de Dieu ce qui est dans les cieux et sur la terre.</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-abraham-moise-jesus.html"><span class="t">Abraham, Moïse, Jésus</span><span class="s">8 min de lecture</span></a></li>
+    <li><a href="enseignement-yahve-le-dieu-d-afrique-noire-suite-et-fin.html"><span class="t">Yahvé, le Dieu d'Afrique noire (suite et fin)</span><span class="s">4 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Hb.9:17-20": "Un testament en effet n’entre en vigueur qu’après le décès, puisqu’il n’a pas de validité tant que le testateur est en vie. C’est pourquoi la première alliance elle-même n’a pas été inaugurée sans effusion de sang. En effet, Moïse, après avoir énoncé pour tout le peuple chaque commandement selon la loi, prit le sang des veaux et des boucs, et aspergea le livre lui-même et tout le peuple, en disant : Ceci est le sang de l’alliance que Dieu a ordonnée pour vous.", "Hb. 8:6": "Mais maintenant, Christ a obtenu un ministère d’autant supérieur qu’il est médiateur d’une nouvelle alliance.", "Hb. 9:15-16": "Voilà pourquoi il est le médiateur d’une nouvelle alliance, afin qu’une mort ayant eut lieu pour le rachat des transgressions commises sous la première alliance, ceux qui sont appelés reçoivent la promesse de l’héritage éternel. Car là où il y a testament, il est nécessaire que la mort du testateur soit constatée.", "1 Tim. 2:5-6": "Car il y a un seul Dieu, et aussi un seul médiateur entre Dieu et les hommes, le Christ Jésus homme, qui s’est donné lui-même en rançon pour tous.", "Hb. 12:18-22": "Vous ne vous êtes pas approchés, en effet, d’une montagne qu’on pouvait toucher et qui était embrasée par le feu, ni de l’obscurité, ni des ténèbres, ni de la tempête, ni du retentissement de la trompette, ni d’une clameur de paroles telle que ceux qui l’entendirent demandèrent qu’on leur adresse pas un mot de plus. Car ils ne supportaient pas cette injonction: Même si une bête touche la montagne, elle sera lapidée. Et le spectacle était si terrifiant que Moïse dit : je suis épouvanté et tout tremblant.", "Eph. 2:11-12": "Souvenez-vous donc de ceci : autrefois, vous, païens dans la chair, traités d’incirconcis par ceux qui se disent circoncis et qui le sont dans la chair et par la main des hommes. Vous étiez en ce temps-là sans Christ, privés du droit de cité en Israël, étrangers aux alliances de la promesse, sans espérance et sans Dieu dans le monde.", "Hb. 12:22-24": "Mais au contraire, vous vous êtes approchés de la montagne de Sion et de la cité du Dieu vivant, la Jérusalem céleste, des myriades d’anges, de la réunion et de l’assemblée des premiers-nés inscrits dans les cieux; de Dieu, juge de tous; des esprits des justes parvenus à la perfection; de Jésus, médiateur d’une nouvelle alliance.", "Hébreux 8:7-8": "En effet, si la première alliance avait été sans défaut, il n’aurait pas été question de la remplacer par une seconde. Car c’est avec l’expression d’un blâme que le Seigneur dit : Voici que les jours viennent où je ferai avec la maison d’Israël et la maison de Juda, une alliance nouvelle.", "Hb. 8:13": "En disant une alliance nouvelle, Dieu a déclaré ancienne la première or, ce qui est ancien, ce qui a vieilli, est sur le point de disparaître.", "Rom. 10:4": "Car Christ est la fin de la loi.", "Eph. 2:11-16": "Il a dans sa chair annulé la loi avec ses commandements et ses prescriptions et leurs dispositions.", "Gal. 2:14": "Il a effacé l’acte rédigé contre nous et dont les dispositions nous étaient contraires ; il l’a supprimé en le clouant à la croix.", "Hb. 7:18-19": "En effet, il y a d’une part, suppression d’une ordonnance antérieure à cause de sa faiblesse et de son inutilité, car la loi n’a rien amené à la perfection, et d’autre part, introduction d’une meilleure espérance par laquelle nous nous approchons de Dieu."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

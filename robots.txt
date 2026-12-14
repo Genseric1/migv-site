@@ -11,3 +11,8 @@
 
 User-agent: *
 Disallow: /
+
+# Le plan du site. Il est deja a jour : batir.py le reecrit a chaque
+# fois. Les moteurs ne le liront que le jour ou la ligne Disallow
+# ci-dessus sera remplacee par Allow.
+Sitemap: https://genseric1.github.io/migv-site/sitemap.xml

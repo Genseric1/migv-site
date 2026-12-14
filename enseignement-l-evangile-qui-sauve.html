@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-MfJDuNIG4u8kEiqH+L/B5wukOJ/f6GsWg4JGt9++xho=' 'sha256-Q+NSBCg2uRcoDRXW1X4oWgqkvoSoJ0J1MUFrDpLPq3s='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>L'évangile qui sauve · MIGV</title>
+<meta name="description" content="La mort et la résurrection de Jésus sont une bonne nouvelle pour nous, en ce sens qu’il fut : Or, qui dit justification, dit aussi purification,…">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-l-evangile-qui-sauve.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L'évangile qui sauve · MIGV">
+<meta property="og:description" content="La mort et la résurrection de Jésus sont une bonne nouvelle pour nous, en ce sens qu’il fut : Or, qui dit justification, dit aussi purification,…">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-l-evangile-qui-sauve.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "L'évangile qui sauve",
+  "description": "La mort et la résurrection de Jésus sont une bonne nouvelle pour nous, en ce sens qu’il fut : Or, qui dit justification, dit aussi purification,…",
+  "inLanguage": "fr",
+  "wordCount": 741,
+  "articleSection": "Le salut",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-l-evangile-qui-sauve.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>Le salut
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 4 min de lecture</div>
+  <h1>L'évangile qui sauve</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 741 mots. Sujet&nbsp;: Le salut.</div>
+  <p>Evangile : Bonne Nouvelle</p>
+  <h3 class="st"><span class="no">1</span><span>L’EVANGILE EST UNE PUISSANCE POUR LE SALUT</span></h3>
+  <p class="cit">« Je n’ai point honte de l’Evangile : c’est une puissance de Dieu pour le salut de quiconque croit. (<span class="vr" data-r="Rom. 1:16">Rom. 1:16</span>)</p>
+  <h3 class="st"><span class="no">2</span><span>IL DOIT ETRE PRECHE A TOUTES LES NATIONS</span></h3>
+  <p class="cit">« Allez dans le monde entier et prêchez l’Evangile à toute la création. Celui qui croira et qui sera baptisé sera sauvé, mais celui qui ne croira pas sera condamné. » (<span class="vr" data-r="Mc. 16:16">Mc. 16:16</span>)</p>
+  <h3 class="st"><span class="no">3</span><span>QUICONQUE CROIT DOIT AUSSI Y DEMEURER</span></h3>
+  <p class="cit">« Comme Jésus parlait ainsi, plusieurs crurent en lui. Alors Jésus dit aux Juifs qui avaient cru : Si vous demeurez dans ma parole, vous êtes vraiment mes disciples ; vous connaîtrez la vérité et la vérité vous rendra libres… En vérité, en vérité, je vous le dis, quiconque commet le péché est esclave du péché. Si donc le Fils vous affranchit, vous serez réellement libre. » (<span class="vr" data-r="Jn. 8:30-36">Jn. 8:30-36</span>)</p>
+  <h3 class="st"><span class="no">4</span><span>QUICONQUE Y DEMEURE A LE PERE ET LE FILS</span></h3>
+  <p class="cit">« Quiconque va plus loin et ne demeure pas dans la doctrine du Christ n’a pas Dieu ; celui qui demeure dans la doctrine a le Père et le Fils. » (<span class="vr" data-r="2 Jn. 1:9">2 Jn. 1:9</span>)</p>
+  <h3 class="st"><span class="no">5</span><span>NE PAS Y DEMEURER, C’EST CROIRE EN VAIN</span></h3>
+  <p class="cit">« Je vous rappelle, frères, l’Evangile que je vous ai annoncé, que vous avez reçu, dans lequel vous demeurez fermes, et par lequel aussi vous êtes sauvés, si vous le retenez dans les termes où je vous l’ai annoncé, autrement, vous auriez cru en vain.» (<span class="vr" data-r="1 Cor. 15:1-2">1 Cor. 15:1-2</span>)</p>
+  <h3 class="st"><span class="no">6</span><span>L’EVANGILE QUI SAUVE, LE VRAI</span></h3>
+  <p class="cit">« Christ est mort pour nos péchés, selon les Ecritures ; il a été enseveli, il est ressuscité le troisième jour, selon les Ecritures. Ainsi donc, que ce soit moi (Paul), que ce soit eux (les autres apôtres), voila ce que nous prêchons, et c’est ce que vous avez cru. » (<span class="vr" data-r="1 Cor. 15:4">1 Cor. 15:4</span>,11)</p>
+  <p>La mort et la résurrection de Jésus sont une bonne nouvelle pour nous, en ce sens qu’il fut :</p>
+  <p class="cit">«Livré pour nos offenses et ressuscité pour notre justification.» (<span class="vr" data-r="Rom. 4:25">Rom. 4:25</span>)</p>
+  <p>Or, qui dit justification, dit aussi purification, sanctification, renouvellement et régénération au moyen de l’Evangile.</p>
+  <p class="cit">« Il nous a engendrés selon sa volonté par la parole de vérité. » (<span class="vr" data-r="Jq. 1:18">Jq. 1:18</span>)</p>
+  <p class="cit">« Cette parole est celle qui vous a été annoncée par l’Evangile.» (<span class="vr" data-r="1 Pi. 1:25">1 Pi. 1:25</span>)</p>
+  <p>Et si Dieu nous régénère de la sorte, c’est pour que nous ne puissions plus pratiquer le péché. Car :</p>
+  <p class="cit">« Quiconque est né de Dieu ne commet pas le péché, il ne le peut puisqu’il est né de Dieu. » (<span class="vr" data-r="1 Jn. 3:9">1 Jn. 3:9</span>)</p>
+  <p>Bien plus, Dieu nous régénère aussi en vue d’un héritage incorruptible qu’il nous réserve dans les cieux.</p>
+  <p class="cit">« Béni soit le Dieu et Père de notre Seigneur Jésus qui, selon sa grande miséricorde, nous a régénérés, par la résurrection de Jésus-Christ d’entre les morts, pour une espérance vivante, pour un héritage qui ne peut ni se corrompre, ni se souiller, ni se flétrir et qui nous est réservé dans les cieux. » (<span class="vr" data-r="1 Pi. 1:3-4">1 Pi. 1:3-4</span>)</p>
+  <p>Et puisque ce qui est corruptible ne peut hériter ce qui est incorruptible, l’Evangile déclare que Jésus reviendra au temps fixé par Dieu, de sa propre autorité, pour transformer nos corps corruptibles en des corps glorieux incorruptibles, en vue de notre héritage céleste. Il est en effet écrit que :</p>
+  <p class="cit">« Pour nous, notre cité est dans les cieux ; de là nous attendons comme sauveur le Seigneur Jésus-Christ, qui transformera notre corps humilié, en le rendant semblable à son corps glorieux par le pouvoir efficace qu’il a de s’assujettir toutes choses. » (<span class="vr" data-r="Phlp. 3:20-21">Phlp. 3:20-21</span>)</p>
+  <p>Mais cette perspective glorieuse, ne saurait être atteinte sans épreuves et sans tribulations. Car :</p>
+  <p class="cit">« C’est par beaucoup de tribulations qu’il nous faut entrer dans le royaume de Dieu. » (<span class="vr" data-r="Act. 14:22">Act. 14:22</span>)</p>
+  <p>Aussi Dieu nous demande-t-il de persévérer dans la foi.</p>
+  <p class="cit">« Vous avez en effet besoin de persévérance, afin qu’après avoir accompli la volonté de Dieu, vous obteniez ce qui vous a été promis. Car encore un peu de temps, bien peu ! Et celui qui doit venir viendra, il ne tardera pas. » (<span class="vr" data-r="Hb. 10:36-37">Hb. 10:36-37</span>)</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>L’Evangile est une puissance de Dieu pour le salut de quiconque croit. Il doit être prêché à toutes les nations. Tout homme doit y croire et y demeurer. Quiconque croit et n’y demeure pas, aura cru en vain.</p>
+  <p>Cet Evangile, c’est la mort de Jésus-Christ pour le pardon de nos péchés et sa résurrection pour notre justification, en vue d’un héritage éternel dans la cité céleste (le royaume de Dieu).</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-peut-on-perdre-le-salut.html"><span class="t">Peut-on perdre le salut ?</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-le-salut-en-christ-ii.html"><span class="t">Le salut en Christ (II)</span><span class="s">3 min de lecture</span></a></li>
+    <li><a href="enseignement-le-salut-en-christ-i.html"><span class="t">Le salut en Christ (I)</span><span class="s">3 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Mc. 16:16": "Allez dans le monde entier et prêchez l’Evangile à toute la création. Celui qui croira et qui sera baptisé sera sauvé, mais celui qui ne croira pas sera condamné.", "Jn. 8:30-36": "Comme Jésus parlait ainsi, plusieurs crurent en lui. Alors Jésus dit aux Juifs qui avaient cru : Si vous demeurez dans ma parole, vous êtes vraiment mes disciples ; vous connaîtrez la vérité et la vérité vous rendra libres… En vérité, en vérité, je vous le dis, quiconque commet le péché est esclave du péché. Si donc le Fils vous affranchit, vous serez réellement libre.", "2 Jn. 1:9": "Quiconque va plus loin et ne demeure pas dans la doctrine du Christ n’a pas Dieu ; celui qui demeure dans la doctrine a le Père et le Fils.", "1 Cor. 15:1-2": "Je vous rappelle, frères, l’Evangile que je vous ai annoncé, que vous avez reçu, dans lequel vous demeurez fermes, et par lequel aussi vous êtes sauvés, si vous le retenez dans les termes où je vous l’ai annoncé, autrement, vous auriez cru en vain.", "Rom. 4:25": "Livré pour nos offenses, et ressuscité pour notre justification.", "Jq. 1:18": "Il nous a engendrés selon sa volonté par la parole de vérité.", "1 Pi. 1:25": "Cette parole est celle qui vous a été annoncée par l’Evangile.", "1 Jn. 3:9": "Quiconque est né de Dieu ne commet pas le péché, il ne le peut puisqu’il est né de Dieu.", "1 Pi. 1:3-4": "Béni soit le Dieu et Père de notre Seigneur Jésus qui, selon sa grande miséricorde, nous a régénérés, par la résurrection de Jésus-Christ d’entre les morts, pour une espérance vivante, pour un héritage qui ne peut ni se corrompre, ni se souiller, ni se flétrir et qui nous est réservé dans les cieux.", "Phlp. 3:20-21": "Pour nous, notre cité est dans les cieux ; de là nous attendons comme sauveur le Seigneur Jésus-Christ, qui transformera notre corps humilié, en le rendant semblable à son corps glorieux par le pouvoir efficace qu’il a de s’assujettir toutes choses.", "Act. 14:22": "C’est par beaucoup de tribulations qu’il nous faut entrer dans le royaume de Dieu.", "Hb. 10:36-37": "Vous avez en effet besoin de persévérance, afin qu’après avoir accompli la volonté de Dieu, vous obteniez ce qui vous a été promis. Car encore un peu de temps, bien peu ! Et celui qui doit venir viendra, il ne tardera pas."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

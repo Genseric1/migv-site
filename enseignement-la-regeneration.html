@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-rk9I/fxysuN24YO7VxyGZADSYizyWSj1f/dORPVyngo=' 'sha256-0zL3LmDWxFREi4vpMebCRVx5eUplZiUEdwLzMC+hi1U='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>La régénération · MIGV</title>
+<meta name="description" content="Dieu nous a régénérés au moyen de sa parole Quiconque est en Christ, est une nouvelle créature tout comme le papillon est une chenille recréée.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-la-regeneration.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La régénération · MIGV">
+<meta property="og:description" content="Dieu nous a régénérés au moyen de sa parole Quiconque est en Christ, est une nouvelle créature tout comme le papillon est une chenille recréée.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-la-regeneration.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La régénération",
+  "description": "Dieu nous a régénérés au moyen de sa parole Quiconque est en Christ, est une nouvelle créature tout comme le papillon est une chenille recréée.",
+  "inLanguage": "fr",
+  "wordCount": 521,
+  "articleSection": "La grâce",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-la-regeneration.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>La grâce
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 3 min de lecture</div>
+  <h1>La régénération</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 521 mots. Sujet&nbsp;: La grâce.</div>
+  <p>Régénération : nouvelle naissance</p>
+  <h3 class="st"><span class="no">1</span><span>IL VOUS FAUT NAITRE DE NOUVEAU POUR ACCEDER AU ROYAUME DE DIEU</span></h3>
+  <p class="cit">« Si un homme ne naît de nouveau, il ne peut voir le royaume de Dieu… Si un homme ne naît d’eau et d’Esprit, il ne peut entrer dans le royaume de Dieu. »</p>
+  <p>(<span class="vr" data-r="Jn. 3:3">Jn. 3:3</span> et 6)</p>
+  <h3 class="st"><span class="no">2</span><span>NAITRE DE NOUVEAU C’EST NAITRE DE L’ESPRIT</span></h3>
+  <p class="cit">« Ce qui est né de la chair est chair, et ce qui est né de l’Esprit est Esprit. » (<span class="vr" data-r="Jn. 3:6">Jn. 3:6</span>)</p>
+  <p class="cit">&quot;C’est l’Esprit qui vivifie, la chair ne sert de rien.&quot; (<span class="vr" data-r="Jn. 6:63">Jn. 6:63</span>)</p>
+  <h3 class="st"><span class="no">3</span><span>DIEU NOUS REGENERE PAR L’EVANGILE</span></h3>
+  <p class="cit">« Il nous a engendrés selon sa volonté par la parole de vérité. »</p>
+  <p>(<span class="vr" data-r="Jcq. 1:18">Jcq. 1:18</span>)</p>
+  <p class="cit">« Nous avons été régénérés non par une semence corruptible, mais par une semence incorruptible, par la parole vivante et permanente de Dieu. Cette parole est celle qui vous a été annoncée par l’Evangile. » (<span class="vr" data-r="1 Pi. 1:23">1 Pi. 1:23</span>)</p>
+  <h3 class="st"><span class="no">4</span><span>LA REGENERATION FAIT DE NOUS DES ENFANTS DE DIEU</span></h3>
+  <p>Dieu nous a régénérés au moyen de sa parole</p>
+  <p class="cit">« A tous ceux qui l’ont reçue, elle a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom et qui sont nés, non du sang, ni de la volonté de la chair, ni de la volonté de l’homme, mais de Dieu. » (<span class="vr" data-r="Jn. 1:12">Jn. 1:12</span>)</p>
+  <p class="cit">« Voyez, quel amour le Père nous a donné, puisque nous sommes appelés enfants de Dieu ! Et nous le sommes. » (<span class="vr" data-r="1 Jn. 3:1">1 Jn. 3:1</span>)</p>
+  <h3 class="st"><span class="no">5</span><span>LA REGENERATION FAIT DE NOUS DE NOUVELLES CREATURES</span></h3>
+  <p class="cit">« Si quelqu’un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici : toutes choses sont devenues nouvelles. » (<span class="vr" data-r="2 Cor. 5:17">2 Cor. 5:17</span>)</p>
+  <p>Quiconque est en Christ, est une nouvelle créature tout comme le papillon est une chenille recréée.</p>
+  <h3 class="st"><span class="no">6</span><span>LA REGENERATION EST UNE METAMORPHOSE</span></h3>
+  <p>Ne vous conformez pas au monde présent, mais soyez transformés par le renouvellement de l’intelligence, afin que vous discerniez quelle est la volonté de Dieu : ce qui est bon, agréable et parfait. » (<span class="vr" data-r="Rom. 12:2">Rom. 12:2</span>)</p>
+  <p>Dieu, en renouvelant notre intelligence au moyen de sa parole, transforme notre vieille nature pécheresse en une nature nouvelle, sainte et juste sur laquelle le péché n’a plus autorité. C’est une métamorphose comparable à la transformation du charbon de bois en diamant.</p>
+  <h3 class="st"><span class="no">7</span><span>LA REGENERATION NOUS AFFRANCHIT DU PECHE</span></h3>
+  <p class="cit">« Quiconque est né de Dieu ne pratique pas le péché, parce que la semence de Dieu demeure en lui, et il ne peut pécher, puisqu’il est né de Dieu. » (<span class="vr" data-r="1 Jn. 3:9">1 Jn. 3:9</span>)</p>
+  <p>En Christ, Dieu transforme notre vieille nature qui, tel un porc, aimait se vautrer dans le bourbier du péché, en une nature nouvelle qui, telle une brebis, ne peut pas se vautrer dans ce bourbier.</p>
+  <h3 class="st st-seul st-fin">CONCLUSION</h3>
+  <p>Dieu ne demande pas aux chenilles de se comporter comme des papillons ; il transforme plutôt en papillons toutes les chenilles qui s’enferment dans un cocon (chrysalide).</p>
+  <p>De même, Dieu ne demande pas aux hommes de se comporter comme des croyants dignes de ce nom ; il fait mieux que cela, il transforme en un être nouveau quiconque croit en Christ et demeure dans sa parole ; telle est la régénération.</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-la-predestination.html"><span class="t">La prédestination</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-les-predateurs-de-l-afrique-noire.html"><span class="t">Les prédateurs de l'Afrique noire</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-les-dix-cornes-qui-asservirent-l-afrique-noire.html"><span class="t">Les dix cornes qui asservirent l'Afrique noire</span><span class="s">4 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Jn. 3:6": "Ce qui est né de la chair est chair, et ce qui est né de l’Esprit est Esprit.", "Jn. 6:63": "C’est l’Esprit qui vivifie, la chair ne sert de rien.", "Jcq. 1:18": "Il nous a engendrés selon sa volonté par la parole de vérité.", "1 Pi. 1:23": "Nous avons été régénérés non par une semence corruptible, mais par une semence incorruptible, par la parole vivante et permanente de Dieu. Cette parole est celle qui vous a été annoncée par l’Evangile.", "Jn. 1:12": "A tous ceux qui l’ont reçue, elle a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom et qui sont nés, non du sang, ni de la volonté de la chair, ni de la volonté de l’homme, mais de Dieu.", "1 Jn. 3:1": "Voyez, quel amour le Père nous a donné, puisque nous sommes appelés enfants de Dieu ! Et nous le sommes.", "2 Cor. 5:17": "Si quelqu’un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici : toutes choses sont devenues nouvelles.", "Rom. 12:2": "Ne vous conformez pas au monde présent.", "1 Jn. 3:9": "Quiconque est né de Dieu ne commet pas le péché, il ne le peut puisqu’il est né de Dieu."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

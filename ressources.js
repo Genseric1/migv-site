@@ -185,6 +185,24 @@ function minutesVideo(v){ return parseInt(v.d,10)||0; }
 function echapper(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 }
+/* --- l'adresse d'un enseignement -----------------------------------
+   Chaque enseignement a maintenant sa page : enseignement-<titre>.html.
+   On repart du titre et non de l'identifiant de donnees.js, parce que
+   celui-ci est illisible : une vieille extraction a retire les accents
+   en laissant des trous (abraham-mo-se-j-sus).
+
+   LA MEME FONCTION EXISTE EN PYTHON, dans batir_enseignements.py, sous
+   le nom glisse(). Les deux doivent rendre exactement la meme chose,
+   sans quoi les liens de cette page pointeraient vers des pages qui
+   n'existent pas. verifier-rendu.html le controle sur les 24 titres. */
+function glisseTexte(titre){
+  var t = String(titre).normalize('NFD').replace(/[̀-ͯ]/g, '');
+  t = t.toLowerCase().replace(/['’]/g, ' ');
+  t = t.replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+  return t.slice(0, 70).replace(/-+$/, '');
+}
+function pageTexte(titre){ return 'enseignement-' + glisseTexte(titre) + '.html'; }
+
 /* le temps de lecture : 200 mots a la minute, jamais moins d'une minute */
 function minutesTexte(mots){ return Math.max(1,Math.round(mots/200)); }
 

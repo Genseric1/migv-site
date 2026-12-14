@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- DEBUT TETE AUTOMATIQUE : ecrit par batir.py, a partir de pages.json.
+     NE PAS MODIFIER A LA MAIN. Le prochain batir.py effacerait tout.
+     Pour changer ce titre ou cette description : ouvrir pages.json. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-h59nJ1CunfKZH1A1mzm8Muo9ZGEDaIrXEleZqLeuQZc=' 'sha256-xVZBPd33sqd3l8/2ApG6weD/DJvi9FhQJtgCdBtfh9w='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- Le site est encore en relecture. Cette balise part toute seule
+     le jour ou pages.json dira indexable: true. -->
+<title>Le règne annoncé (I) · MIGV</title>
+<meta name="description" content="Le royaume de Dieu est proche ; tel est l’objet premier de la prédication de Jean-Baptiste. Tel est aussi le thème central de l’enseignement de Jésus.">
+<link rel="canonical" href="https://genseric1.github.io/migv-site/enseignement-le-regne-annonce-i.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministère International Grâce et Vérité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le règne annoncé (I) · MIGV">
+<meta property="og:description" content="Le royaume de Dieu est proche ; tel est l’objet premier de la prédication de Jean-Baptiste. Tel est aussi le thème central de l’enseignement de Jésus.">
+<meta property="og:url" content="https://genseric1.github.io/migv-site/enseignement-le-regne-annonce-i.html">
+<meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ministère International Grâce et Vérité">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La police est annoncee des la tete. Sans cette ligne, le navigateur
+     ne la decouvre qu'apres avoir lu style.css, ce qui retarde d'autant
+     l'affichage du texte dans sa vraie police. -->
+<link rel="preload" href="polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A1440">
+<!-- FIN TETE AUTOMATIQUE -->
+<link rel="stylesheet" href="style.css?v=28">
+<!-- mobile.css porte, entre autres, l'entete reduite a 68 px sous
+     820 px. Sans elle, ces pages gardaient une entete de 110 px sur
+     telephone, qui recouvrait le fil d'Ariane. -->
+<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="lecture.css?v=1">
+<style>
+/* Cette page est FABRIQUEE par batir_enseignements.py.
+   Toute modification faite ici sera effacee au prochain batir.py.
+   Pour changer la mise en page des vingt-quatre, modifier le gabarit
+   dans batir_enseignements.py. */
+body{background:var(--craie2)}
+/* L'entete du site est en position fixed : sans cette reserve, le fil
+   d'Ariane passerait dessous. 110 px au bureau, 68 au telephone, qui
+   sont les deux hauteurs reelles de l'entete, mesurees. */
+.haut{background:var(--encre);height:110px}
+@media(max-width:820px){.haut{height:68px}}
+/* « ariane » et non « fil » : la classe fil appartient deja au site,
+   elle porte le panneau de menu mobile, en position fixed et
+   display:none. Le fil d'Ariane heritait de ses regles et
+   disparaissait entierement sur telephone. */
+.ariane{position:static;display:block;inset:auto;background:none;
+  border:0;flex-direction:row;
+  max-width:68ch;margin:0 auto;padding:26px clamp(20px,4vw,48px) 0;
+  font-size:.83rem;color:var(--plomb)}
+/* Les quatre premieres proprietes annulent la regle nav{...} de
+   style.css, qui transforme TOUTE balise nav en panneau de menu
+   mobile sous 1000 px : position fixed, display none. Notre fil
+   d'Ariane est une balise nav, pour les lecteurs d'ecran, et il
+   disparaissait donc entierement sur telephone. */
+.ariane a{color:var(--vert);border-bottom:1px solid transparent;
+  transition:border-color .2s}
+.ariane a:hover{border-color:var(--vert)}
+.ariane span{margin:0 7px;opacity:.5}
+.art h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--encre);
+  letter-spacing:-.02em;line-height:1.2}
+/* Le pied du texte : ou aller ensuite. Sans cela, la page est une
+   impasse, pour le lecteur comme pour un moteur de recherche. */
+.suite{max-width:68ch;margin:0 auto;padding:0 clamp(20px,4vw,48px)
+  clamp(60px,7vw,96px)}
+.suite h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terre);margin:0 0 16px;font-weight:500}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.suite a{display:block;padding:15px 18px;border:1px solid var(--gris-chaud);
+  border-radius:11px;background:var(--craie);transition:border-color .25s}
+.suite a:hover{border-color:var(--vert)}
+.suite .t{display:block;font-weight:600;color:var(--encre);
+  margin-bottom:3px}
+.suite .s{display:block;font-size:.82rem;color:var(--plomb)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Le règne annoncé (I)",
+  "description": "Le royaume de Dieu est proche ; tel est l’objet premier de la prédication de Jean-Baptiste. Tel est aussi le thème central de l’enseignement de Jésus.",
+  "inLanguage": "fr",
+  "wordCount": 501,
+  "articleSection": "Le Royaume",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://genseric1.github.io/migv-site/enseignement-le-regne-annonce-i.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Théodore Nettaud GUEU"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://genseric1.github.io/migv-site/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ministère International Grâce et Vérité",
+    "url": "https://genseric1.github.io/migv-site/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="haut"><header class="tete pose" id="entete"></header></div>
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <a href="index.html">Accueil</a><span>›</span><a href="enseignements.html">Enseignements</a><span>›</span><a href="textes.html">Les textes</a><span>›</span>Le Royaume
+</nav>
+
+<main class="art">
+  <div class="th">Enseignement &middot; 3 min de lecture</div>
+  <h1>Le règne annoncé (I)</h1>
+  <div class="sous">Docteur Théodore Nettaud GUEU. 501 mots. Sujet&nbsp;: Le Royaume.</div>
+  <h3 class="st"><span class="no">I</span><span>LE ROYAUME DE DIEU OU DES CIEUX EST PROCHE</span></h3>
+  <p class="cit">« En ce temps-là parut Jean-Baptiste, il prêchait dans le désert de Judée. Il disait : Repentez-vous, car le royaume des cieux est proche. » (<span class="vr" data-r="Mt. 3:1">Mt. 3:1</span>)</p>
+  <p>Le royaume de Dieu est proche ; tel est l’objet premier de la prédication de Jean-Baptiste. Tel est aussi le thème central de l’enseignement de Jésus. En effet :</p>
+  <p class="cit">« Jésus parcourait toute la Galilée, il enseignait dans les synagogues, prêchait l’Evangile du royaume... » (<span class="vr" data-r="Mt. 4:23">Mt. 4:23</span>)</p>
+  <p class="cit">« Il prêchait l’Evangile de Dieu et disait : Le temps est accompli et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle. » (<span class="vr" data-r="Mc. 1:14">Mc. 1:14</span>)</p>
+  <p>Dans ses nombreux enseignements et paraboles, Jésus a tantôt parlé du royaume de Dieu et tantôt du royaume des cieux, Une étude comparative de ses paroles rapportées par Matthieu d’un côté, et par Marc ou Luc de l’autre, montre qu’il parlait d’une même et unique réalité. En effet, Matthieu emploie le terme royaume des cieux, là où Marc et Luc utilisent le terme royaume de Dieu.</p>
+  <h3 class="st st-seul">ROYAUME DE DIEU OU ROYAUME DES CIEUX ? MATTHIEU MARC ET LUC</h3>
+  <p class="cit">« Le royaume des cieux est proche. »</p>
+  <p>(<span class="vr" data-r="Mt. 4:17">Mt. 4:17</span>)</p>
+  <p class="cit">« Le royaume de Dieu est proche. »</p>
+  <p>(<span class="vr" data-r="Mc. 1:15">Mc. 1:15</span>)</p>
+  <p class="cit">« Le royaume des cieux est semblable à un grain de moutarde. » (<span class="vr" data-r="Mt. 13:31">Mt. 13:31</span>)</p>
+  <p class="cit">« Le royaume de Dieu est semblable à un grain de moutarde. » (<span class="vr" data-r="Mc. 4:31">Mc. 4:31</span>)</p>
+  <p class="cit">« Le royaume des cieux est semblable à du levain. » (<span class="vr" data-r="Mt. 13:33">Mt. 13:33</span>)</p>
+  <p class="cit">« Le royaume de Dieu est semblable à du levain. » (Lc. 13:21)</p>
+  <p class="cit">« Il est difficile à un riche d’entrer dans le royaume des cieux. » (19:23)</p>
+  <p class="cit">« Il est difficile à ceux qui ont des biens d’entrer dans le royaume de Dieu. » (<span class="vr" data-r="Mc. 10:23">Mc. 10:23</span>)</p>
+  <p class="cit">« Le royaume des cieux est soumis à la violence, et ce sont les violents qui le ravissent. » (<span class="vr" data-r="Mt. 11:12">Mt. 11:12</span>)</p>
+  <p class="cit">« Le royaume de Dieu est annoncé comme un Evangile et chacun use de violence pour y entrer. » (Lc. 16:16)</p>
+  <p class="cit">« Le plus petit dans le royaume des cieux est plus grand que lui (Jean-Baptiste). » (<span class="vr" data-r="Mt. 11:11">Mt. 11:11</span>)</p>
+  <p class="cit">« Le plus petit dans le royaume de Dieu est plus grand que lui (Jean-Baptiste). » (Lc. 7:28)</p>
+  <p class="cit">« Laissez les petits enfants et ne les empêchez pas de venir à moi, car le royaume des cieux est pour leurs pareils. » (<span class="vr" data-r="Mt. 19:14">Mt. 19:14</span>)</p>
+  <p class="cit">« Laissez venir à moi les petits enfants et ne les empêchez pas; car le royaume de Dieu est pour leurs pareils. »</p>
+  <p>(<span class="vr" data-r="Mc. 10:14">Mc. 10:14</span>)</p>
+  <p class="cit">« Plusieurs viendront de l’orient et de l’occident, et se mettront à table avec Abraham, Isaac et Jacob, dans le royaume des cieux. » (<span class="vr" data-r="Mt. 8:11">Mt. 8:11</span>)</p>
+  <p class="cit">« Vous verrez Abraham, Isaac, Jacob et tous les prophètes dans le royaume de Dieu. Il en viendra de l’orient et de l’occident, du nord et du midi, et ils se mettront à table dans le royaume de Dieu. » (Lc. 13:28)</p>
+  <p>Le royaume de Dieu et des cieux désignent donc une même et unique réalité, annoncée par les prophètes et introduite en ce monde par Christ.</p>
+</main>
+
+<section class="suite">
+  <h2>Dans le même thème</h2>
+  <ul>
+    <li><a href="enseignement-le-regne-annonce-ii.html"><span class="t">Le règne annoncé (II)</span><span class="s">5 min de lecture</span></a></li>
+    <li><a href="enseignement-le-royaume-de-dieu-i.html"><span class="t">Le royaume de Dieu (I)</span><span class="s">4 min de lecture</span></a></li>
+    <li><a href="enseignement-le-royaume-de-dieu-ii.html"><span class="t">Le royaume de Dieu (II)</span><span class="s">4 min de lecture</span></a></li>
+  </ul>
+</section>
+
+<aside class="vc" id="vc" role="tooltip"></aside>
+
+<footer class="pied-neuf"></footer>
+
+<script src="ressources.js?v=18"></script>
+<script src="commun.js?v=27"></script>
+<script>
+/* Les versets cites DANS CE TEXTE, et eux seuls. donnees.js pese
+   164 Ko : le charger en entier pour une page qui cite une vingtaine
+   de versets serait un gachis. batir_enseignements.py n'ecrit ici que
+   ce dont la page se sert. */
+var VERSETS = {"Mt. 3:1": "En ce temps-là parut Jean-Baptiste, il prêchait dans le désert de Judée. Il disait : Repentez-vous, car le royaume des cieux est proche.", "Mt. 4:23": "Jésus parcourait toute la Galilée, il enseignait dans les synagogues, prêchait l’Evangile du royaume...", "Mc. 1:14": "Il prêchait l’Evangile de Dieu et disait : Le temps est accompli et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle.", "Mt. 4:17": "Le royaume des cieux est proche.", "Mt. 13:31": "Le royaume des cieux est semblable à un grain de moutarde.", "Mc. 4:31": "Le royaume de Dieu est semblable à un grain de moutarde.", "Mt. 13:33": "Le royaume des cieux est semblable à du levain.", "Mc. 10:23": "Il est difficile à ceux qui ont des biens d’entrer dans le royaume de Dieu.", "Mt. 11:12": "Le royaume des cieux est soumis à la violence, et ce sont les violents qui le ravissent.", "Mt. 11:11": "Le plus petit dans le royaume des cieux est plus grand que lui (Jean-Baptiste).", "Mt. 19:14": "Laissez les petits enfants et ne les empêchez pas de venir à moi, car le royaume des cieux est pour leurs pareils.", "Mc. 10:14": "Laissez venir à moi les petits enfants et ne les empêchez pas; car le royaume de Dieu est pour leurs pareils.", "Mt. 8:11": "Plusieurs viendront de l’orient et de l’occident, et se mettront à table avec Abraham, Isaac et Jacob, dans le royaume des cieux."};
+
+/* L'infobulle d'un verset. Meme comportement que sur textes.html :
+   elle s'ouvre au survol et au clic, car sur telephone il n'y a pas
+   de survol. */
+(function(){
+  var c = document.getElementById('vc');
+  function texte(cle){
+    if (VERSETS[cle]) return VERSETS[cle];
+    var nu = cle.replace(/[.\s]/g, '').toLowerCase();
+    for (var k in VERSETS)
+      if (k.replace(/[.\s]/g, '').toLowerCase() === nu) return VERSETS[k];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vr'), function(el){
+    function montre(){
+      var r = el.dataset.r.replace(/\s+/g, ' ').trim(), t = texte(r);
+      c.innerHTML = '<b></b><i></i><small>Louis Segond 1910, domaine public</small>';
+      c.querySelector('b').textContent = el.dataset.r;
+      c.querySelector('i').textContent = t ? ('\u00ab ' + t + ' \u00bb')
+                                           : 'Verset absent du corpus récupéré.';
+      c.classList.add('on');
+      var b = el.getBoundingClientRect();
+      c.style.left = Math.max(14, Math.min(b.left, innerWidth - 396)) + 'px';
+      c.style.top  = (b.bottom + 12) + 'px';
+    }
+    el.addEventListener('mouseenter', montre);
+    el.addEventListener('click', function(ev){ ev.stopPropagation(); montre(); });
+    el.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.vr')) c.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>

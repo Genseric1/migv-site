@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-AlXJn6rR1eKkk97bzeFaw4fUIiEj6tZ0kih5kJTxEE8='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-kAIAKJvKb9CuFY6/sxEcZsydu3VVMiCiiOfup2ONJoM='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -35,6 +35,7 @@
 <meta name="theme-color" content="#0A1440">
 <!-- FIN TETE AUTOMATIQUE -->
 <link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="lecture.css?v=1">
 <style>
 /* ===================================================================
    LA PAGE ENSEIGNEMENTS, DANS LE SYSTEME DE L'ACCUEIL.
@@ -141,6 +142,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .liste{border-top:1px solid var(--gris-chaud);margin-bottom:clamp(44px,5vw,70px)}
 .ligne{display:flex;align-items:center;justify-content:space-between;gap:18px;
   width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  color:inherit;text-decoration:none;
   padding:14px 4px;border-bottom:1px solid var(--gris-chaud);
   transition:background .25s;font-family:inherit}
 .ligne:hover{background:var(--brume)}
@@ -175,70 +177,9 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
   color:var(--plomb);border-radius:7px;width:36px;height:36px;cursor:pointer;
   font:500 .86rem/1 Inter,sans-serif}
 .zoom button:hover{border-color:var(--vert);color:var(--vert)}
-.art{--tp:1.22rem;max-width:68ch;margin:0 auto;
-  padding:clamp(30px,4vw,54px) clamp(20px,4vw,48px) clamp(70px,8vw,110px)}
-.art .th{font:500 .78rem/1 Inter,sans-serif;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--terre);margin-bottom:12px}
-.art h2{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--encre)}
-.art .sous{margin:10px 0 30px;font-size:.9rem;color:var(--plomb);
-  padding-bottom:22px;border-bottom:1px solid var(--gris-chaud)}
-.art p{font-size:var(--tp);line-height:1.75;margin:0 0 1.15em;color:var(--encre2)}
-/* ---- les trois voix d'un texte -----------------------------------
-   Un traite du pasteur alterne trois choses, et le lecteur doit les
-   distinguer d'un coup d'oeil :
-
-     L'AFFIRMATION  numerotee, c'est la charpente du traite ;
-     LE VERSET      la parole citee, en retrait sur fond pale ;
-     LA NOTE        le commentaire du pasteur. L'original l'ecrit en
-                    capitales ; on garde ses mots, mais on pose ces
-                    capitales en petit et espacees, car des capitales
-                    au corps du texte se lisent mal sur trois lignes.
-
-   Les trois tailles descendent de --tp, la taille que les boutons A+
-   et A- font varier : agrandir le texte agrandit tout l'ensemble. */
-
-/* L'affirmation. Son numero est une pastille : on suit la progression
-   du traite sans avoir a compter. Le texte arrive en capitales, on ne
-   le grossit donc pas, on l'aere. */
-.art h3.st{display:flex;gap:13px;align-items:flex-start;margin:46px 0 16px;
-  font-family:'Inter',sans-serif;font-weight:700;font-size:calc(var(--tp) * .78);
-  line-height:1.55;letter-spacing:.035em;color:var(--encre)}
-.art h3.st:first-child{margin-top:0}
-.art h3.st .no{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  min-width:27px;height:27px;padding:0 8px;border-radius:999px;
-  background:var(--vert);color:var(--craie);letter-spacing:0;
-  font-size:calc(var(--tp) * .68);line-height:1}
-/* Un intertitre sans numero : pas de pastille, mais il garde le retrait
-   des autres pour que la colonne de texte reste droite. */
-.art h3.st.st-seul{display:block;padding-left:40px}
-/* CONCLUSION et INTRODUCTION : un filet marque la fin ou le debut. */
-.art h3.st.st-fin{margin-top:52px;padding:24px 0 0;
-  border-top:1px solid var(--gris-chaud);
-  font-size:calc(var(--tp) * .66);letter-spacing:.15em;color:var(--terre)}
-
-/* Le verset. */
-.art p.cit{margin:0 0 15px;padding:15px 20px;color:var(--encre);
-  border-left:3px solid var(--vert);border-radius:0 9px 9px 0;
-  background:var(--brume);font-size:calc(var(--tp) * .95);line-height:1.68}
-
-/* La note du pasteur. */
-.art p.note{margin:5px 0 22px;padding:15px 18px;color:var(--plomb);
-  border:1px dashed var(--gris-chaud);border-radius:9px;
-  font-family:Inter,sans-serif;font-weight:500;letter-spacing:.035em;
-  font-size:calc(var(--tp) * .72);line-height:1.8}
-
-/* La reference d'un verset, (Exode 14:14), reste lisible sur le fond
-   pale de la citation. */
-.art p.cit .vr{color:var(--vert-vif)}
-.vr{color:var(--vert);border-bottom:1px dashed var(--vert-vif);cursor:help}
-.vc{position:fixed;z-index:110;max-width:380px;background:var(--encre);color:#fff;
-  border-radius:10px;padding:15px 17px;display:none;
-  box-shadow:0 14px 34px rgba(12,20,40,.3)}
-.vc.on{display:block}
-.vc b{display:block;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--or);margin-bottom:7px}
-.vc i{display:block;font-style:italic;font-size:.95rem;line-height:1.55}
-.vc small{display:block;margin-top:9px;font-size:.74rem;color:rgba(255,255,255,.5)}
+/* Les regles du lecteur sont parties dans lecture.css, que cette
+   page charge juste au-dessus : les pages d'enseignement
+   fabriquees par batir.py ont besoin des memes. */
 .part{position:fixed;z-index:115;display:none;gap:8px}
 .part.on{display:flex}
 .part button{background:var(--encre);color:#fff;border:0;border-radius:999px;
@@ -359,7 +300,35 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
       <div class="fil" id="fil"></div>
       <span class="nb" id="nb"></span>
     </div>
-    <div class="liste" id="liste"></div>
+    <div class="liste" id="liste">
+<!-- Liste ecrite par batir.py. Le JavaScript la remplace
+     par la meme, enrichie de la recherche et des filtres.
+     Elle est ici pour qui ne lit pas le JavaScript. -->
+<a class="ligne" href="enseignement-abraham-moise-jesus.html" data-id="abraham-mo-se-j-sus"><span><span class="etq">Texte &middot; 8 min de lecture</span><h3>Abraham, Moïse, Jésus</h3></span><span class="tag">Alliances</span></a>
+<a class="ligne" href="enseignement-au-rythme-du-divin.html" data-id="au-rythme-du-divin"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Au rythme du divin</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-aux-pieds-du-seigneur.html" data-id="aux-pieds-du-seigneur"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>Aux pieds du Seigneur</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-dans-le-monde-mais-pas-du-monde.html" data-id="dans-le-monde-mais-pas-du-monde"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Dans le monde mais pas du monde</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-esprit-ame-corps.html" data-id="esprit-me-corps"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Esprit, âme, corps</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-jesus-dans-le-coran-i.html" data-id="j-sus-dans-le-coran-i"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Jésus dans le Coran (I)</h3></span><span class="tag">Apologétique</span></a>
+<a class="ligne" href="enseignement-jesus-dans-le-coran-ii.html" data-id="j-sus-dans-le-coran-ii"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>Jésus dans le Coran (II)</h3></span><span class="tag">Apologétique</span></a>
+<a class="ligne" href="enseignement-l-evangile-qui-sauve.html" data-id="l-vangile-qui-sauve"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>L'évangile qui sauve</h3></span><span class="tag">Le salut</span></a>
+<a class="ligne" href="enseignement-la-justification-par-la-foi.html" data-id="la-justification-par-la-foi"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>La justification par la foi</h3></span><span class="tag">La grâce</span></a>
+<a class="ligne" href="enseignement-la-predestination.html" data-id="la-pr-destination"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>La prédestination</h3></span><span class="tag">La grâce</span></a>
+<a class="ligne" href="enseignement-la-regeneration.html" data-id="la-r-g-n-ration"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>La régénération</h3></span><span class="tag">La grâce</span></a>
+<a class="ligne" href="enseignement-le-jeune-et-la-priere-par-le-silence.html" data-id="la-pri-re-par-le-silence"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Le jeûne et la prière par le silence</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-le-royaume-de-dieu-i.html" data-id="le-royaume-de-dieu-i"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Le royaume de Dieu (I)</h3></span><span class="tag">Le Royaume</span></a>
+<a class="ligne" href="enseignement-le-royaume-de-dieu-ii.html" data-id="le-royaume-de-dieu-ii"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Le royaume de Dieu (II)</h3></span><span class="tag">Le Royaume</span></a>
+<a class="ligne" href="enseignement-le-regne-annonce-i.html" data-id="le-r-gne-annonc-i"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>Le règne annoncé (I)</h3></span><span class="tag">Le Royaume</span></a>
+<a class="ligne" href="enseignement-le-regne-annonce-ii.html" data-id="le-r-gne-annonc-ii"><span><span class="etq">Texte &middot; 5 min de lecture</span><h3>Le règne annoncé (II)</h3></span><span class="tag">Le Royaume</span></a>
+<a class="ligne" href="enseignement-le-salut-en-christ-i.html" data-id="le-salut-en-christ-i"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>Le salut en Christ (I)</h3></span><span class="tag">Le salut</span></a>
+<a class="ligne" href="enseignement-le-salut-en-christ-ii.html" data-id="le-salut-en-christ-ii"><span><span class="etq">Texte &middot; 3 min de lecture</span><h3>Le salut en Christ (II)</h3></span><span class="tag">Le salut</span></a>
+<a class="ligne" href="enseignement-les-dix-cornes-qui-asservirent-l-afrique-noire.html" data-id="la-foi-ii"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Les dix cornes qui asservirent l'Afrique noire</h3></span><span class="tag">La grâce</span></a>
+<a class="ligne" href="enseignement-les-predateurs-de-l-afrique-noire.html" data-id="la-foi-i"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Les prédateurs de l'Afrique noire</h3></span><span class="tag">La grâce</span></a>
+<a class="ligne" href="enseignement-peut-on-perdre-le-salut.html" data-id="peut-on-perdre-le-salut"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Peut-on perdre le salut ?</h3></span><span class="tag">Le salut</span></a>
+<a class="ligne" href="enseignement-pour-qui-travailles-tu.html" data-id="pour-qui-travailles-tu"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Pour qui travailles-tu ?</h3></span><span class="tag">Vie chrétienne</span></a>
+<a class="ligne" href="enseignement-un-seul-mediateur.html" data-id="un-seul-m-diateur"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Un seul médiateur</h3></span><span class="tag">Alliances</span></a>
+<a class="ligne" href="enseignement-yahve-le-dieu-d-afrique-noire-suite-et-fin.html" data-id="yahv-le-dieu"><span><span class="etq">Texte &middot; 4 min de lecture</span><h3>Yahvé, le Dieu d'Afrique noire (suite et fin)</h3></span><span class="tag">Alliances</span></a>
+</div>
   </section>
 
 </div>
@@ -379,7 +348,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <div class="part" id="part"><button id="pimg">Créer un visuel</button><button id="pcop">Copier</button></div>
 
 <script src="donnees.js?v=21"></script>
-<script src="ressources.js?v=17"></script>
+<script src="ressources.js?v=18"></script>
 <script src="commun.js?v=27"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -414,11 +383,21 @@ function rendre(){
     const tr=(typeof TRAITES!=='undefined') ? TRAITES.find(t=>t.txt===d.id) : null;
     const etq=tr ? 'Traité n° '+tr.n+' &middot; '+mn(d)+' min de lecture'
                  : 'Texte &middot; '+mn(d)+' min de lecture';
-    return `<button class="ligne" data-id="${d.id}">
+    /* UN VRAI LIEN, et non un bouton. Un bouton n'est pas suivi par
+       un moteur de recherche : les vingt-quatre pages d'enseignement
+       seraient restees invisibles. Le lien permet aussi d'ouvrir le
+       texte dans un nouvel onglet, ou d'en copier l'adresse.
+       Le clic ordinaire continue d'ouvrir le lecteur par-dessus. */
+    return `<a class="ligne" href="${pageTexte(d.titre)}" data-id="${d.id}">
     <span><span class="etq">${etq}</span>
     <h3>${surl(d.titre,q)}</h3></span>
-    <span class="tag">${d.theme}</span></button>`}).join('');
-  $$('.ligne').forEach(b=>b.onclick=()=>ouvrir(b.dataset.id));
+    <span class="tag">${d.theme}</span></a>`}).join('');
+  $$('.ligne').forEach(b=>b.addEventListener('click',ev=>{
+    /* Ctrl, Cmd, Maj ou clic du milieu : on laisse le navigateur
+       ouvrir la page dans un onglet, c'est ce que le lecteur demande. */
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button!==0) return;
+    ev.preventDefault(); ouvrir(b.dataset.id);
+  }));
 }
 $('#q').addEventListener('input',rendre);
 
