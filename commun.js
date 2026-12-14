@@ -74,7 +74,7 @@ const CONTOUR=[
 /* Carte des assemblées. Les villes sont dispersées à leurs vraies coordonnées ;
    la flèche n'apparaît qu'au clic. */
 function carteCI(hote){
-  const VB_W=1240, VB_H=700;
+  const VB_W=1240;
   const LON=[-8.72,-2.41], LAT=[4.26,10.82];
   const dLon=LON[1]-LON[0], dLat=LAT[1]-LAT[0];
   const kmLon=dLon*110.6*Math.cos(7.5*Math.PI/180), kmLat=dLat*110.6;
@@ -107,7 +107,29 @@ function carteCI(hote){
   function dessiner(){
     const MH = petit.matches ? 430 : 596;
     const MW = MH*(kmLon/kmLat);
-    const MX = (VB_W-MW)/2, MY = petit.matches ? (VB_H-MH)/2 : 42;
+
+    /* LE DESSIN EST PLUS HAUT SUR TELEPHONE, ET C'EST LA CLEF.
+       Les huit etiquettes sont posees a des hauteurs fixes, espacees
+       de 115 unites. Cela suffit a des lignes de 23 et 13 unites,
+       pas a celles de 48 et 32 qu'il faut sur telephone pour rester
+       lisibles : mesure faite, deux etiquettes voisines s'y
+       chevauchaient de pres de 4 px.
+
+       On ne peut pas reprendre cette hauteur au pays, deja reduit.
+       Mais sur un telephone la hauteur ne coute rien : on l'allonge.
+       Le dessin passe de 700 a 960 unites de haut et les etiquettes
+       s'ecartent dans la meme proportion. 900 suffisait deja a
+       supprimer tout chevauchement, mais laissait le couple le plus
+       serre, Danane et Zouan-Hounien, a 3,7 px l'un de l'autre :
+       ces deux villes sont posees 105 unites l'une sous l'autre et
+       non 115 comme les autres. 960 les porte a environ 6 px.
+
+       Le pays est alors recentre sur le milieu des etiquettes, comme
+       il l'est sur ordinateur. */
+    const VB_H = petit.matches ? 960 : 700;
+    const KY = VB_H/700;
+    const MX = (VB_W-MW)/2;
+    const MY = petit.matches ? 402.5*KY - MH/2 : 42;
     const px=lon=>MX+((lon-LON[0])/dLon)*MW;
     const py=lat=>MY+((LAT[1]-lat)/dLat)*MH;
     /* L'ecart entre la cote et l'etiquette : 40 unites sur
@@ -115,17 +137,31 @@ function carteCI(hote){
        cote, ce sont dix unites de plus pour ecrire la region. */
     const ECART = petit.matches ? 30 : 40;
     const GAUCHE=MX-ECART, DROITE=MX+MW+ECART;
-    /* L'ecart entre le nom et sa region. Sur telephone les deux
-       lignes sont ecrites plus gros pour rester lisibles : il faut
-       donc les eloigner, sans quoi le bas du nom vient toucher le
-       haut de la region. */
-    const DY = petit.matches ? 36 : 27, DY2 = petit.matches ? 62 : 49;
+    /* L'ECART ENTRE LE NOM ET SA REGION, ET POURQUOI IL EST SI
+       DIFFERENT D'UNE LARGEUR A L'AUTRE.
+
+       Ce ne sont pas les memes corps de part et d'autre de 820 px :
+       23 et 13 unites sur ordinateur, 48 et 32 sur telephone, parce
+       que le dessin y est quatre fois plus reduit. Garder le meme
+       ecart de 27 unites revenait donc a serrer deux lignes presque
+       deux fois plus hautes dans le meme intervalle.
+
+       Mesure faite au navigateur, entre le bas reel des lettres du
+       nom et le haut reel de celles de la region :
+         ordinateur, 27 unites  ->  + 7,0 px, soit un tiers de la
+                                    hauteur du nom ;
+         telephone,  36 unites  ->  - 2,0 px, c'est-a-dire que les
+                                    deux lignes se CHEVAUCHAIENT.
+
+       64 unites retablissent sur telephone la meme proportion que
+       sur ordinateur : un tiers de la hauteur du nom. */
+    const DY = petit.matches ? 64 : 27, DY2 = petit.matches ? 104 : 49;
 
     const trace='M'+CONTOUR.map(p=>px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)).join(' L')+' Z';
     let pts='',labs='',fls='';
 
     ASSEMBLEES.forEach((v,i)=>{
-      const x=px(v.lon), y=py(v.lat);
+      const x=px(v.lon), y=py(v.lat), ly=v.ly*KY;
       pts+=`<g class="g-ville" data-i="${i}">
           <circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18"/>
           <circle class="pt${v.siege?' siege':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v.siege?12:9}"/>
@@ -133,15 +169,15 @@ function carteCI(hote){
       const dr=v.cote==='d', lx=dr?DROITE:GAUCHE, anc=dr?'start':'end';
       const contact=[v.pasteur,v.tel].filter(Boolean).join(' · ');
       labs+=`<g class="lab" data-i="${i}">
-          <rect class="zone" x="${dr?lx-10:lx-270}" y="${v.ly-32}" width="280" height="84"/>
-          <text class="nom" x="${lx}" y="${v.ly}" text-anchor="${anc}">${v.n}</text>
-          <text class="reg" x="${lx}" y="${v.ly+DY}" text-anchor="${anc}">${v.r}</text>
-          <text class="past" x="${lx}" y="${v.ly+DY2}" text-anchor="${anc}">${contact}</text>
+          <rect class="zone" x="${dr?lx-10:lx-270}" y="${(ly-32*KY).toFixed(1)}" width="280" height="${(84*KY).toFixed(1)}"/>
+          <text class="nom" x="${lx}" y="${ly.toFixed(1)}" text-anchor="${anc}">${v.n}</text>
+          <text class="reg" x="${lx}" y="${(ly+DY).toFixed(1)}" text-anchor="${anc}">${v.r}</text>
+          <text class="past" x="${lx}" y="${(ly+DY2).toFixed(1)}" text-anchor="${anc}">${contact}</text>
         </g>`;
       const dep=dr?lx-ECART*0.45:lx+ECART*0.45, dx=x-(dr?14:-14),
-            cx=(dep+dx)/2, cy=v.ly-52;
+            cx=(dep+dx)/2, cy=ly-52*KY;
       fls+=`<path class="fleche" data-i="${i}" marker-end="url(#fl-${hote.id})"
-          d="M${dep} ${v.ly-9} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${dx.toFixed(1)} ${y.toFixed(1)}"/>`;
+          d="M${dep} ${(ly-9).toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${dx.toFixed(1)} ${y.toFixed(1)}"/>`;
     });
 
     hote.innerHTML=`<svg viewBox="0 0 ${VB_W} ${VB_H}" class="carte-ci" role="img"
