@@ -27,9 +27,9 @@ aucun risque.
 
 ON LE RELANCE AUTANT DE FOIS QU'ON VEUT.
 
-Il efface le dossier base/ et le reecrit entierement. Il est donc
+Il efface les fichiers QU'IL ECRIT, puis les reecrit. Il est donc
 « idempotent » : deux executions de suite donnent exactement le meme
-resultat. Tant que le site n'est pas branche dessus, la source de
+resultat. Il ne touche pas a LISEZ-MOI.md, qui est redige a la main. Tant que le site n'est pas branche dessus, la source de
 verite reste ressources.js, et ce programme n'est qu'un miroir.
 
 APRES LUI, LANCER verifier-base.py : c'est lui qui controle que les
@@ -332,8 +332,18 @@ def vides():
 
 def main():
     d = donnees()
-    if os.path.isdir(BASE):
-        shutil.rmtree(BASE)
+    # ON N EFFACE QUE CE QU ON ECRIT. La premiere version faisait
+    # shutil.rmtree(BASE), ce qui a supprime LISEZ-MOI.md, redige a la
+    # main. Un programme qui regenere des donnees n'a aucune raison de
+    # detruire la documentation posee a cote.
+    if os.path.isdir(os.path.join(BASE, 'enseignements')):
+        shutil.rmtree(os.path.join(BASE, 'enseignements'))
+    for nom in ('videos.json', 'dimanches.json', 'assemblees.json',
+                'actualites.json', 'collections.json',
+                'collections-liens.json'):
+        chemin = os.path.join(BASE, nom)
+        if os.path.isfile(chemin):
+            os.remove(chemin)
 
     ens = enseignements(d)
     vid = videos(d)

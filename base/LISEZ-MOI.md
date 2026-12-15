@@ -19,17 +19,23 @@ seule fois, quand on construit le site, et non à chaque visite.
 
 | Tiroir | Fiches | Dont en ligne |
 |---|---|---|
-| Enseignements | 87 | 3 |
+| Enseignements | 3 | 3 |
 | Vidéos | 8 | 8 |
 | Dimanches | 2 | 2 |
 | Assemblées | 8 | 8 |
 | Actualités | 0 | 0 |
 | Collections | 0 | 0 |
 
-Les 87 enseignements se répartissent en 72 traités et 15 livres. Seuls
-**trois** sont publiés : un traité et deux livres. Les 84 autres sont
-des titres, c'est-à-dire la liste de travail du ministère, que le
-visiteur ne voit pas.
+**La base ne contient que ce que le ministère a réellement remis** : un
+traité avec son texte, et deux livres en PDF.
+
+Elle a d'abord compté 87 fiches, ce qui était une faute de ma part. Les
+84 autres étaient la bibliographie de l'ancien site : des titres sans
+aucun fichier, et précisément le nombre que la consigne demandait
+d'oublier. Elles ont été retirées le 15 décembre 2026, de la base
+**et** de `ressources.js`.
+
+Un titre entrera ici le jour où son fichier arrivera, et pas avant.
 
 ## Comment c'est rangé
 
@@ -39,7 +45,7 @@ base/
   enseignements/             un fichier par enseignement
     traite-028-le-jeune-et-la-priere-par-le-silence.json
     livre-007-les-aspects-visibles-et-invisibles-de-dieu.json
-    ...
+    livre-009-le-temps-avant-les-temps-des-nations.json
   videos.json
   dimanches.json
   assemblees.json
@@ -52,7 +58,7 @@ base/
 Un enseignement arrive un par un : le ministère remet un traité, puis un
 autre. Ajouter un traité doit donc être « déposer un fichier », jamais
 « rouvrir un fichier que tout le site partage ». Une virgule mal placée
-dans une grande liste efface les 86 autres fiches ; un fichier abîmé
+dans une grande liste abîme toutes les autres fiches ; un fichier abîmé
 n'abîme que lui-même. Les vidéos, les dimanches et les assemblées
 n'arrivent pas de cette façon, et tiennent très bien dans une liste.
 
@@ -136,8 +142,9 @@ rien.
 
 **`parution` décide de tout.** Un enseignement sans `parution` n'existe
 pas pour le visiteur : il n'apparaît sur aucune page. C'est le seul
-interrupteur entre « le ministère nous a donné un titre » et « c'est en
-ligne ».
+interrupteur entre « le document est dans la base » et « c'est en
+ligne ». Aujourd'hui les trois fiches ont une `parution`, puisque la
+base ne contient que du publié.
 
 **`medias`** porte des entrées `{role, chemin}`, où `role` vaut `image`,
 `pdf` ou `audio`. Un format de plus un jour, un ePub par exemple, c'est
@@ -208,12 +215,17 @@ décider d'avance, contrairement aux collections.
 ### `convertir-en-base.py`
 
 Lit `ressources.js`, `commun.js` et `textes-valides.js`, et écrit ce
-dossier. Il **efface et réécrit** `base/` entièrement, donc deux
-exécutions de suite donnent exactement le même résultat.
+dossier. Il **efface et réécrit** les fichiers de données, donc deux exécutions
+de suite donnent exactement le même résultat.
 
 Il ne recopie rien à la main : il lit les fichiers avec un vrai moteur
 JavaScript, par `extraire-donnees.js`, c'est-à-dire exactement ce que lit
 le navigateur du visiteur.
+
+Il n'efface que les fichiers qu'il écrit. Sa première version faisait
+table rase du dossier, et a supprimé ce document ; un programme qui
+régénère des données n'a aucune raison de détruire la documentation
+posée à côté.
 
 ### `verifier-base.py`
 

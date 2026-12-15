@@ -67,23 +67,26 @@ const SUJETS=[];
    Decision du 3 octobre 2026 : les livres ne sont PAS vendus. Acces
    libre et gratuit, en ligne et en PDF.
    pdf : le fichier, quand il nous a ete remis.                      */
+/* LE 15 DECEMBRE 2026, LES TITRES SANS CONTENU SONT PARTIS.
+
+   Ces deux listes portaient la bibliographie de l'ancien site : des
+   dizaines de titres dont le ministere ne nous a remis aucun fichier.
+   Consigne de Gens Eric, repetee : « Tu vas oublie tout ce que tu
+   connais de l'ancien site. Tout tout tout. Le nombre de traites, de
+   livres, ou autres. Tu fonctionneras desormais avec ce que je dis en
+   temps reel. »
+
+   Il ne reste donc que ce que le ministere a reellement fourni : deux
+   livres en PDF et un traite avec son texte. Un titre reviendra ici le
+   jour ou son fichier arrivera, et pas avant.
+
+   CONSEQUENCE ASSUMEE : l'apercu « Bientot en ligne » disparait des
+   pages Traites et Livres, puisqu'il lisait ses trois titres ici. Les
+   deux blocs se vident d'eux-memes quand la liste est vide, et
+   prerendu.py fait de meme : aucun code n'a eu besoin d'etre touche.  */
 const LIVRES=[
- {n:1,t:"Doit-on encore payer la dîme ?"},
- {n:2,t:"Donner à Dieu aujourd'hui"},
- {n:3,t:"Symphonie de la grâce : Le dessein de Dieu pour les nations"},
- {n:4,t:"Le salut présent et le salut futur"},
- {n:5,t:"Le Père, le Fils, le Saint-Esprit : Trois ou un ?"},
- {n:6,t:"Le testament de Dieu pour les nations"},
- {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",
-  pdf:'documents/les-aspects-de-dieu.pdf'},
- {n:8,t:"Le chrétien et la tradition"},
- {n:9,p:2,t:"Le temps avant les temps des nations",pdf:'documents/le-temps-avant-les-temps-des-nations.pdf'},
- {n:10,t:"L'Ekklésia de Dieu"},
- {n:11,t:"Le royaume de Dieu est proche"},
- {n:12,t:"La prière par le silence"},
- {n:13,t:"Structure de l'Apocalypse"},
- {n:14,t:"Visions pérennes (Daniel-Apocalypse)"},
- {n:15,t:"Le sabbat, une pratique révolue"}
+ {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",pdf:"documents/les-aspects-de-dieu.pdf"},
+ {n:9,p:2,t:"Le temps avant les temps des nations",pdf:"documents/le-temps-avant-les-temps-des-nations.pdf"}
 ];
 
 /* --- les traites --------------------------------------------------
@@ -106,79 +109,7 @@ const LIVRES=[
    une decision doctrinale, elle revient au ministere. Tant qu'elle
    n'est pas prise, les traites n'apparaissent pas dans les collections.  */
 const TRAITES=[
- {n:1,t:"Dieu comment est-il ?"},
- {n:2,t:"Jésus-Christ un Esprit vivifiant"},
- {n:3,t:"Jésus-Christ le Dieu véritable"},
- {n:4,t:"Le Saint-Esprit qui est-il ?"},
- {n:5,t:"Le Saint-Esprit ce qu'il fait"},
- {n:6,t:"Le Saint-Esprit comment le recevoir ?"},
- {n:7,t:"Le Père et le Fils deux personnes ?"},
- {n:9,t:"Un Dieu unique en 3 personnes ?"},
- {n:10,t:"La gloire de Dieu nous est destinée"},
- {n:11,t:"La grâce source de salut"},
- {n:12,t:"Le salut y parvenir ?"},
- {n:13,t:"La grâce a surabondé"},
- {n:14,t:"Les bénéfices du salut"},
- {n:15,t:"Peut-on perdre le salut ?"},
- {n:16,t:"L'évangile le vrai"},
- {n:17,t:"La justification une bénédiction"},
- {n:18,t:"La régénération une métamorphose"},
- {n:19,t:"La repentance pourquoi ?"},
- {n:20,t:"Réconciliation en Christ"},
- {n:21,t:"L'homme naturel"},
- {n:22,t:"La nouvelle créature"},
- {n:23,t:"Le chrétien charnel"},
- {n:24,t:"Recréés pour vaincre"},
- {n:25,t:"Dans le monde mais pas du monde"},
- {n:26,t:"La perfection en Christ"},
- {n:27,t:"Aux pieds du Seigneur"},
- {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:'la-pri-re-par-le-silence',
-  img:'images/traites/le-jeune-et-la-priere-par-le-silence.webp'},
- {n:29,t:"La maison de Dieu"},
- {n:30,t:"Le sacerdoce nouveau"},
- {n:31,t:"Adam, Moïse et Jésus-Christ"},
- {n:32,t:"Tout est accompli"},
- {n:33,t:"Les prophètes une lampe"},
- {n:34,t:"De la loi à l'Esprit"},
- {n:35,t:"La loi de Moïse exclut les païens"},
- {n:36,t:"De Canaan à la cité céleste"},
- {n:37,t:"De la loi à l'évangile"},
- {n:38,t:"L'onction sous la loi"},
- {n:39,t:"L'onction en Christ"},
- {n:40,t:"La Pâque juive"},
- {n:41,t:"La Pâque chrétienne"},
- {n:42,t:"Les prémices sous la loi"},
- {n:43,t:"Les prémices en Christ"},
- {n:44,t:"La Pentecôte en Christ"},
- {n:45,t:"Le Jubilé en Christ"},
- {n:46,t:"La dot biblique de Moïse à Jésus"},
- {n:47,t:"Le mariage chrétien"},
- {n:48,t:"Où va-t-on après la mort ?"},
- {n:49,t:"Le sein du Christ et celui d'Abraham"},
- {n:50,t:"Le royaume de Dieu attaque Satan"},
- {n:51,t:"Le chrétien dans le combat"},
- {n:53,t:"Le royaume au-dedans de nous"},
- {n:54,t:"Le royaume céleste de Dieu"},
- {n:55,t:"Le royaume terrestre de Dieu"},
- {n:56,t:"La fin des temps : l'enlèvement"},
- {n:57,t:"Témoignage : la folle guérie"},
- {n:58,t:"Un temps pour tout"},
- {n:59,t:"La dîme à Melchisédech"},
- {n:60,t:"Melchisédech, l'ombre du Christ"},
- {n:61,t:"Jésus-Christ la fin de la loi"},
- {n:62,t:"La nature de la dîme"},
- {n:63,t:"La dîme les bénéficiaires"},
- {n:64,t:"La dîme en Christ, une hérésie"},
- {n:65,t:"La bénédiction en Jésus-Christ"},
- {n:66,t:"Ce que le Coran dit de Jésus-Christ"},
- {n:67,t:"L'église un corps"},
- {n:68,t:"L'église une plante"},
- {n:69,t:"L'église un sacerdoce"},
- {n:70,t:"Lève-toi et brille"},
- {n:71,t:"Brebis perdues"},
- {n:72,t:"Où va le monde ? La mondialisation"},
- {n:73,t:"Semer sur les eaux"},
- {n:74,t:"Croire et demeurer"}
+ {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:"la-pri-re-par-le-silence",img:"images/traites/le-jeune-et-la-priere-par-le-silence.webp"}
 ];
 
 
