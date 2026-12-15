@@ -19,8 +19,8 @@ Trois consequences, de la plus grave a la moins grave :
 
 D'OU VIENNENT LES DONNEES, ET POURQUOI PAS DE SECOND ANALYSEUR.
 
-_donnees.js charge ressources.js et commun.js dans un vrai moteur
-JavaScript et rend leur contenu en JSON. Python lit donc EXACTEMENT ce
+extraire-donnees.js charge ressources.js, commun.js et
+textes-valides.js dans un vrai moteur JavaScript et rend leur contenu en JSON. Python lit donc EXACTEMENT ce
 que lit le navigateur. C'est delibere : reecrire le rendu en Python
 ferait deux programmes a maintenir et un risque permanent d'ecart.
 Ici, la source est unique.
@@ -46,10 +46,10 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 def donnees():
     """Rend les donnees du site, lues par Node dans les vrais fichiers."""
     sortie = subprocess.run(
-        ['node', os.path.join(RACINE, '_donnees.js')],
+        ['node', os.path.join(RACINE, 'extraire-donnees.js')],
         cwd=RACINE, capture_output=True, timeout=60)
     if sortie.returncode != 0:
-        raise RuntimeError('_donnees.js a echoue : '
+        raise RuntimeError('extraire-donnees.js a echoue : '
                            + sortie.stderr.decode('utf-8', 'replace')[:400])
     return json.loads(sortie.stdout.decode('utf-8'))
 

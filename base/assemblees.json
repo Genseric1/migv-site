@@ -1,0 +1,106 @@
+[
+  {
+    "id": "abidjan",
+    "nom": "Abidjan",
+    "role": "Siège du ministère",
+    "adresse": "21 BP 374 Abidjan 21",
+    "lat": 5.32,
+    "lon": -4.03,
+    "siege": true,
+    "carte": {
+      "cote": "d",
+      "ly": 530
+    }
+  },
+  {
+    "id": "yamoussoukro",
+    "nom": "Yamoussoukro",
+    "role": "District autonome",
+    "adresse": "Adresse à préciser",
+    "lat": 6.82,
+    "lon": -5.28,
+    "siege": false,
+    "carte": {
+      "cote": "d",
+      "ly": 400
+    }
+  },
+  {
+    "id": "bouake",
+    "nom": "Bouaké",
+    "role": "Vallée du Bandama",
+    "adresse": "Adresse à préciser",
+    "lat": 7.69,
+    "lon": -5.03,
+    "siege": false,
+    "carte": {
+      "cote": "d",
+      "ly": 250
+    }
+  },
+  {
+    "id": "vavoua",
+    "nom": "Vavoua",
+    "role": "Haut-Sassandra",
+    "adresse": "Adresse à préciser",
+    "lat": 7.38,
+    "lon": -6.48,
+    "siege": false,
+    "carte": {
+      "cote": "g",
+      "ly": 180
+    }
+  },
+  {
+    "id": "bazra-nattis",
+    "nom": "Bazra-Nattis",
+    "role": "Haut-Sassandra",
+    "adresse": "Adresse à préciser",
+    "lat": 7.28,
+    "lon": -6.63,
+    "siege": false,
+    "carte": {
+      "cote": "g",
+      "ly": 295
+    }
+  },
+  {
+    "id": "senoufla",
+    "nom": "Senoufla",
+    "role": "Marahoué",
+    "adresse": "Adresse à préciser",
+    "lat": 7,
+    "lon": -6,
+    "siege": false,
+    "carte": {
+      "cote": "g",
+      "ly": 410
+    }
+  },
+  {
+    "id": "danane",
+    "nom": "Danané",
+    "role": "Tonkpi",
+    "adresse": "Adresse à préciser",
+    "lat": 7.26,
+    "lon": -8.16,
+    "siege": false,
+    "carte": {
+      "cote": "g",
+      "ly": 520
+    }
+  },
+  {
+    "id": "zouan-hounien",
+    "nom": "Zouan-Hounien",
+    "role": "Tonkpi",
+    "adresse": "Adresse à préciser",
+    "lat": 6.9,
+    "lon": -8.2,
+    "siege": false,
+    "carte": {
+      "cote": "g",
+      "ly": 625
+    }
+  }
+]

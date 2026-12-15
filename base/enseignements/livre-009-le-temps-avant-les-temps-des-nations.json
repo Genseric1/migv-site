@@ -1,0 +1,14 @@
+{
+  "id": "le-temps-avant-les-temps-des-nations",
+  "genre": "livre",
+  "titre": "Le temps avant les temps des nations",
+  "numero": 9,
+  "parution": 2,
+  "texte": null,
+  "medias": [
+    {
+      "role": "pdf",
+      "chemin": "documents/le-temps-avant-les-temps-des-nations.pdf"
+    }
+  ]
+}

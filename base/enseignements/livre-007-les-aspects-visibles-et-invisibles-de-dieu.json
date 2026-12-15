@@ -1,0 +1,14 @@
+{
+  "id": "les-aspects-visibles-et-invisibles-de-dieu",
+  "genre": "livre",
+  "titre": "Les aspects visibles et invisibles de Dieu",
+  "numero": 7,
+  "parution": 1,
+  "texte": null,
+  "medias": [
+    {
+      "role": "pdf",
+      "chemin": "documents/les-aspects-de-dieu.pdf"
+    }
+  ]
+}

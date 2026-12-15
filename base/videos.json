@@ -1,0 +1,106 @@
+[
+  {
+    "id": "peut-on-perdre-le-salut",
+    "titre": "Peut-on perdre le salut ?",
+    "duree": "48 min",
+    "format": "long",
+    "pour_debuter": true,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "6J-DWHU9QaY"
+      }
+    ]
+  },
+  {
+    "id": "testament-i-de-canaan-a-la-cite-celeste",
+    "titre": "Testament I : De Canaan à la cité céleste",
+    "duree": "56 min",
+    "format": "long",
+    "pour_debuter": true,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "OZs4RjCjqrE"
+      }
+    ]
+  },
+  {
+    "id": "la-justification-par-la-foi",
+    "titre": "La justification par la foi",
+    "duree": "41 min",
+    "format": "long",
+    "pour_debuter": true,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "6epc8lQEgnI"
+      }
+    ]
+  },
+  {
+    "id": "la-regeneration",
+    "titre": "La régénération",
+    "duree": "37 min",
+    "format": "long",
+    "pour_debuter": false,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "XpVnqgOBUcY"
+      }
+    ]
+  },
+  {
+    "id": "aux-pieds-du-seigneur-marthe-marie-et-vous",
+    "titre": "Aux pieds du Seigneur : Marthe, Marie et vous",
+    "duree": "52 min",
+    "format": "long",
+    "pour_debuter": true,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "WAzGdK_EQGA"
+      }
+    ]
+  },
+  {
+    "id": "le-salut-comment-y-parvenir",
+    "titre": "Le salut, comment y parvenir",
+    "duree": "45 min",
+    "format": "long",
+    "pour_debuter": false,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "OqzeZ1uLRbE"
+      }
+    ]
+  },
+  {
+    "id": "le-royaume-de-dieu-attaque-satan",
+    "titre": "Le royaume de Dieu attaque Satan",
+    "duree": "49 min",
+    "format": "long",
+    "pour_debuter": true,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "jcsYfzfH52I"
+      }
+    ]
+  },
+  {
+    "id": "l-amour-parfait",
+    "titre": "L'amour parfait",
+    "duree": "38 min",
+    "format": "long",
+    "pour_debuter": false,
+    "medias": [
+      {
+        "role": "youtube",
+        "reference": "BLZaXjufGB4"
+      }
+    ]
+  }
+]
