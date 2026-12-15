@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-IrYeKPHMgJdCDFNanR6obgoOwHpleW+VH8axQ/CemnA='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-YrxRhhjWVrK+JwNSZCtzLiOnXJqvwA5o1deJKNc8bz0='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -252,14 +252,24 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="ressources.js?v=19"></script>
-<script src="commun.js?v=27"></script>
+<script src="ressources.js?v=20"></script>
+<script src="commun.js?v=28"></script>
 <script>
 /* --- quel sujet ? ------------------------------------------------- */
 var demande=new URLSearchParams(location.search).get('t');
-var sujet=SUJETS.find(s=>s.n===demande) || SUJETS[0];
+/* SUJETS peut etre VIDE : les six collections ont ete retirees le
+   15 decembre 2026, faute d'avoir ete validees par le ministere. Sans
+   ce garde-fou, SUJETS[0] vaudrait undefined et la ligne suivante
+   ferait planter toute la page. On se rabat alors sur un sujet de
+   secours, qui ne sert qu'a garder la page debout : EN_CHANTIER, juste
+   en dessous, affiche de toute facon l'avis d'attente. */
+var sujet=SUJETS.find(s=>s.n===demande) || SUJETS[0]
+        || {n:'Collections', ligne:'', img:null};
 
-document.title=sujet.n+' · Collections · MIGV';
+/* Sans collection, le sujet de secours s'appelle « Collections » :
+   le titre d'onglet dirait alors « Collections - Collections - MIGV ».
+   On ne repete pas le mot. */
+document.title=(SUJETS.length ? sujet.n+' · Collections' : 'Collections')+' · MIGV';
 document.getElementById('titre').textContent=sujet.n;
 document.getElementById('accroche').textContent=sujet.ligne;
 
@@ -292,8 +302,11 @@ function avisDeChantier(){
   +     '<path stroke-width="4" opacity=".5" d="M190 104h16M198 96v16"/>'
   +   '</g></svg>'
   + '<h2>Cette page est en construction</h2>'
-  + '<p>Ce qui reviendra au sujet « ' + echapper(sujet.n) + ' » reste à décider'
-  +   ' par le ministère. En attendant, ce qui est déjà en ligne se lit ici.</p>'
+  + (SUJETS.length
+      ? '<p>Ce qui reviendra au sujet « ' + echapper(sujet.n) + ' » reste à décider'
+        + ' par le ministère. En attendant, ce qui est déjà en ligne se lit ici.</p>'
+      : '<p>Le ministère n\'a pas encore dit comment il souhaite regrouper ses '
+        + 'enseignements. En attendant, ce qui est déjà en ligne se lit ici.</p>')
   + '<div class="actions">'
   +   '<a class="bt bt-vert" href="traites.html">Les traités en ligne <span>&rarr;</span></a>'
   +   '<a class="bt bt-vide" href="collections.html">Revenir aux collections</a>'

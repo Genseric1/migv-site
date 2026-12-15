@@ -6,19 +6,19 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Q0xq3RnPeqa8nIDcHibBlxkiTBMFJptSEW+xYYNaV4E='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-1djUBq9B8o0tFb9lTI6OaZeMceNKuFLxhSg5uehlqiM='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
      le jour ou pages.json dira indexable: true. -->
 <title>Toutes les vidéos · MIGV</title>
-<meta name="description" content="Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut filtrer par thème et trier par durée pour trouver la bonne.">
+<meta name="description" content="Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut trier par durée ou par date pour trouver la bonne.">
 <link rel="canonical" href="https://genseric1.github.io/migv-site/videos-toutes.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ministère International Grâce et Vérité">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Toutes les vidéos · MIGV">
-<meta property="og:description" content="Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut filtrer par thème et trier par durée pour trouver la bonne.">
+<meta property="og:description" content="Toutes les vidéos du Ministère International Grâce et Vérité, que l'on peut trier par durée ou par date pour trouver la bonne.">
 <meta property="og:url" content="https://genseric1.github.io/migv-site/videos-toutes.html">
 <meta property="og:image" content="https://genseric1.github.io/migv-site/images/partage.png">
 <meta property="og:image:width" content="1200">
@@ -95,15 +95,9 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   background:var(--craie);border:1px solid var(--gris-chaud);border-radius:7px;
   padding:10px 13px;cursor:pointer}
 .barre select:focus-visible{outline:2px solid var(--vert);outline-offset:2px}
-/* la pastille du theme, quand on arrive depuis le mur des themes */
-.pastille{display:inline-flex;align-items:center;gap:9px;background:var(--brume);
-  color:var(--vert);border-radius:999px;padding:7px 9px 7px 15px;
-  font:500 .86rem/1 Inter,sans-serif;margin-left:12px}
-.pastille button{border:0;background:rgba(38,77,84,.14);color:var(--vert);
-  width:19px;height:19px;border-radius:50%;cursor:pointer;line-height:1;
-  font-size:.82rem;display:grid;place-items:center;padding:0}
-.pastille button:hover{background:var(--vert);color:var(--craie)}
-.pastille[hidden]{display:none}
+/* Une pastille montrait le theme filtre, avec une croix pour le
+   retirer. Son style vivait ici. Le filtre par theme est parti le
+   15 decembre 2026 avec les six noms de collections. */
 
 /* ---- la grille --------------------------------------------------- */
 .liste{padding:0 0 clamp(54px,6vw,84px)}
@@ -254,10 +248,6 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
     <div class="barre">
       <div>
         <span class="cpt" id="cpt"></span>
-        <span class="pastille" id="pastille" hidden>
-          <span id="pastille-t"></span>
-          <button type="button" id="pastille-x" aria-label="Retirer le filtre">&times;</button>
-        </span>
       </div>
       <div>
         <label for="tri">Classer par</label>
@@ -283,8 +273,8 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="ressources.js?v=19"></script>
-<script src="commun.js?v=27"></script>
+<script src="ressources.js?v=20"></script>
+<script src="commun.js?v=28"></script>
 <script>
 
 
@@ -304,14 +294,15 @@ function carte(v){
    +'<h3>'+ech(v.t)+'</h3></a>';
 }
 
-/* le theme arrive dans l'adresse, pose par le mur des themes */
+/* Un filtre par theme arrivait ici dans l'adresse (?t=<theme>), pose
+   par le mur des themes de videos.html. Les six noms de collections
+   sur lesquels il reposait n ont pas ete valides par le ministere :
+   retires le 15 decembre 2026, avec le mur et avec ce filtre. La page
+   montre donc toutes les videos, et le tri reste disponible. */
 var PAQUET=12, montre=PAQUET;
-var filtre=new URLSearchParams(location.search).get('t');
-if(filtre && !VIDS.some(function(v){return v.s===filtre})) filtre=null;
 
 function triees(){
   var l=VIDS.slice();
-  if(filtre) l=l.filter(function(v){return v.s===filtre});
   var m=document.getElementById('tri').value;
   if(m==='ancien') l.reverse();
   else if(m==='az') l.sort(function(a,b){return a.t.localeCompare(b.t,'fr')});
@@ -324,12 +315,9 @@ function triees(){
 function rendre(){
   var l=triees();
   document.getElementById('cpt').textContent=l.length+(l.length>1?' vidéos':' vidéo');
-  var p=document.getElementById('pastille');
-  p.hidden=!filtre;
-  if(filtre) document.getElementById('pastille-t').textContent=filtre;
   document.getElementById('grille').innerHTML=
     l.length ? l.slice(0,montre).map(carte).join('')
-             : '<p class="rien">Aucune vidéo pour ce thème pour le moment.</p>';
+             : '<p class="rien">Aucune vidéo pour le moment.</p>';
   var b=document.getElementById('encore');
   b.hidden = montre>=l.length;
   b.textContent='Afficher plus de vidéos ('+(l.length-montre)+')';
@@ -338,10 +326,6 @@ function rendre(){
 
 document.getElementById('tri').onchange=function(){montre=PAQUET;rendre()};
 document.getElementById('encore').onclick=function(){montre+=PAQUET;rendre()};
-document.getElementById('pastille-x').onclick=function(){
-  filtre=null; montre=PAQUET; rendre();
-  history.replaceState(null,'','videos-toutes.html');
-};
 
 /* ---- le lecteur -------------------------------------------------- */
 function ouvrir(i){

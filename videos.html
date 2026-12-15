@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-tMo95ecVqPa46WI1TvPKKVICX/ToLdzUiw3MGF20YFc='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-wt1zS5/0NnVMjp7W0UV8+LyniKqfrj/W0AxBjibHxiY='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -176,22 +176,12 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   overflow:hidden}
 .vd:hover h3{color:var(--vert)}
 
-/* ---- 4. LA GRILLE DES THEMES ------------------------------------ */
+/* ---- 4. LE RENVOI VERS LA LISTE COMPLETE ------------------------
+   Une grille « Par theme » occupait ce bloc. Elle etait batie sur les
+   six noms de collections, que le ministere n a pas valides : elle est
+   partie le 15 decembre 2026, avec eux. Ne reste que la bande qui
+   renvoie a la liste complete, et son fond. */
 .themes{background:var(--parche);padding:clamp(54px,6vw,84px) 0}
-.grille-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));
-  gap:clamp(12px,1.5vw,20px);margin-top:clamp(22px,2.6vw,32px)}
-.th{position:relative;display:block;border-radius:12px;overflow:hidden;
-  aspect-ratio:3/4;background:var(--encre);color:var(--craie)}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transition:transform .6s var(--ease)}
-.th:hover img{transform:scale(1.06)}
-.th .voile{position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(12,20,40,.12) 0%,rgba(12,20,40,.42) 48%,rgba(12,20,40,.88) 100%)}
-.th .dedans{position:absolute;left:0;right:0;bottom:0;padding:16px 15px 17px}
-.th h3{margin:0;font-size:1.02rem;font-weight:600;line-height:1.25;
-  letter-spacing:-.015em;color:#fff}
-.th .cpt{display:block;margin-top:5px;font:500 .78rem/1 Inter,sans-serif;
-  letter-spacing:.04em;color:rgba(255,255,255,.76)}
 
 /* le lien vers la page de la liste complete */
 .vers-tout{margin:clamp(26px,3vw,36px) 0 0;text-align:center}
@@ -313,7 +303,7 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
     <div class="rv">
       <h1 class="sur">Vidéos</h1>
       <h2 class="ttl t1" id="phare-t">Peut-on perdre le salut ?</h2>
-      <p class="meta-phare" id="phare-m">Le salut &middot; 48 min</p>
+      <p class="meta-phare" id="phare-m">48 min</p>
       <a class="bt bt-plein" href="#" id="phare-b">Regarder <span>&rarr;</span></a>
     </div>
     <a class="affiche rv" href="#" id="phare-a" aria-label="Lancer la vidéo mise en avant">
@@ -334,7 +324,7 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
     </div>
     <div class="piste rv" id="recentes">
 <!-- Les videos, ecrites par prerendu.py. Le JavaScript les remplace par les memes, cliquables. -->
-<a class="vd" href="#" data-i="0"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/6J-DWHU9QaY.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">Le salut &middot; 48 min</span><h3>Peut-on perdre le salut ?</h3></span></a><a class="vd" href="#" data-i="1"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/OZs4RjCjqrE.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">Alliances &middot; 56 min</span><h3>Testament I : De Canaan à la cité céleste</h3></span></a><a class="vd" href="#" data-i="2"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/6epc8lQEgnI.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">La grâce &middot; 41 min</span><h3>La justification par la foi</h3></span></a><a class="vd" href="#" data-i="3"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/XpVnqgOBUcY.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">La grâce &middot; 37 min</span><h3>La régénération</h3></span></a><a class="vd" href="#" data-i="4"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/WAzGdK_EQGA.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">Vie chrétienne &middot; 52 min</span><h3>Aux pieds du Seigneur : Marthe, Marie et vous</h3></span></a>
+<a class="vd" href="#" data-i="0"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/6J-DWHU9QaY.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">48 min</span><h3>Peut-on perdre le salut ?</h3></span></a><a class="vd" href="#" data-i="1"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/OZs4RjCjqrE.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">56 min</span><h3>Testament I : De Canaan à la cité céleste</h3></span></a><a class="vd" href="#" data-i="2"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/6epc8lQEgnI.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">41 min</span><h3>La justification par la foi</h3></span></a><a class="vd" href="#" data-i="3"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/XpVnqgOBUcY.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">37 min</span><h3>La régénération</h3></span></a><a class="vd" href="#" data-i="4"><span class="cadre"><img loading="lazy" decoding="async" src="images/videos/WAzGdK_EQGA.jpg" alt="" width="480" height="360"></span><span class="corps"><span class="etq">52 min</span><h3>Aux pieds du Seigneur : Marthe, Marie et vous</h3></span></a>
 </div>
   </div>
 </section>
@@ -352,16 +342,13 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   </div>
 </section>
 
-<!-- ===== 4. LES THEMES ===== -->
+<!-- ===== 4. VERS LA LISTE COMPLETE ===== -->
 <section class="themes">
   <div class="wrap">
-    <div class="rv">
-      <div class="sur">Explorer</div>
-      <h2 class="ttl t2" style="margin-top:14px">Par thème</h2>
-    </div>
-    <div class="grille-themes rv" id="themes"></div>
     <!-- Un seul lien vers la liste complete : elle vit sur sa propre
-         page, elle ne se deverse pas au bas de celle-ci. -->
+         page, elle ne se deverse pas au bas de celle-ci. Le titre
+         « Par theme » et sa grille se trouvaient ici : ils reposaient
+         sur les six noms de collections, retires le 15 decembre 2026. -->
     <p class="vers-tout rv"><a href="videos-toutes.html">Voir toutes les vidéos <span>&rarr;</span></a></p>
   </div>
 </section>
@@ -373,22 +360,15 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
   <div class="tt"><h3 id="ltit"></h3><button class="ferme" id="lferme">Fermer</button></div>
 </div></div>
 
-<script src="ressources.js?v=19"></script>
-<script src="commun.js?v=27"></script>
+<script src="ressources.js?v=20"></script>
+<script src="commun.js?v=28"></script>
 <script>
 
 
-/* une phrase par theme, affichee sur la page du theme le jour ou elle
-   existera. Les noms sont ceux de la bibliotheque ecrite : une video et
-   un enseignement sur un meme sujet portent la meme etiquette. */
-const THEMES={
- 'Le salut'      :"Ce qu'il est, comment on y entre, et ce qu'il engage.",
- 'La grâce'      :"La faveur imméritée, de la justification à la régénération.",
- 'Le Royaume'    :"Le règne annoncé, inauguré, et encore attendu.",
- 'Vie chrétienne':"Ce que la foi change dans les jours ordinaires.",
- 'Alliances'     :"Les deux testaments, leurs promesses et leurs héritiers.",
- 'Apologétique'  :"Répondre, avec les textes, aux objections courantes."
-};
+/* Une table THEMES vivait ici : une phrase par collection, pour la
+   page de collection le jour ou elle ouvrirait. Elle portait les six
+   noms que le ministere n'a pas valides, retires le 15 decembre 2026.
+   Les phrases reviendront avec les vrais noms, dans SUJETS. */
 
 /* les donnees et les outils viennent de ressources.js */
 const lien=lienVideo;
@@ -419,7 +399,7 @@ function carte(v){
 (function phare(){
   var v=VIDS[0];
   document.getElementById('phare-t').textContent=v.t;
-  document.getElementById('phare-m').textContent=v.s+' · '+v.d;
+  document.getElementById('phare-m').textContent=v.d;   /* le theme est parti avec SUJETS */
   var i=document.getElementById('phare-i');
   i.src=vignette(v); i.alt='';
   document.getElementById('phare-a').dataset.i=0;
@@ -432,29 +412,11 @@ document.getElementById('recentes').innerHTML=VIDS.slice(0,5).map(carte).join(''
 document.getElementById('debuter').innerHTML=
   VIDS.filter(function(v){return v.deb}).slice(0,5).map(carte).join('');
 
-/* ---- 4. la grille des themes ------------------------------------ */
-(function themes(){
-  var vus=[],ordre=[];
-  VIDS.forEach(function(v){ if(vus.indexOf(v.s)<0){vus.push(v.s);ordre.push(v)} });
-  document.getElementById('themes').innerHTML=ordre.map(function(v){
-    var n=VIDS.filter(function(x){return x.s===v.s}).length;
-    return '<a class="th" href="#toutes" data-theme="'+ech(v.s)+'">'
-     +'<img loading="lazy" decoding="async" src="'+vignette(v)+'" alt="" width="480" height="360">'
-     +'<span class="voile"></span>'
-     +'<span class="dedans"><h3>'+ech(v.s)+'</h3>'
-     +'<span class="cpt">'+n+(n>1?' vidéos':' vidéo')+'</span></span></a>';
-  }).join('');
-})();
-
-/* ---- 5. le theme mene a la page de la liste complete ------------
-   Le theme n'est pas un filtre pose sur cette page : il ouvre la liste
-   complete deja filtree. La page d'accueil des videos ne liste jamais
-   tout, c'est le principe de la reference. */
-document.getElementById('themes').onclick=function(e){
-  var a=e.target.closest('.th'); if(!a) return;
-  e.preventDefault();
-  location.href='videos-toutes.html?t='+encodeURIComponent(a.dataset.theme);
-};
+/* La grille « Par theme » et son clic vivaient ici. Un clic ouvrait
+   videos-toutes.html?t=<theme>. Les six noms de collections sur
+   lesquels ils reposaient n ont pas ete valides par le ministere :
+   retires le 15 decembre 2026. La liste complete s ouvre maintenant
+   sans filtre, par le lien du bas de page. */
 
 /* ---- le lecteur -------------------------------------------------- */
 function ouvrir(i){

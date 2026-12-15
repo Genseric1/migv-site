@@ -419,10 +419,16 @@ function dernierDimanche(){
    parce qu'ils disent quelque chose, et qu'ils servent aussi a la
    lecture vocale.
 
-   CINQ LIENS ET SIX depuis le 14 decembre 2026 : « Les textes »
-   a quitte la premiere colonne avec la page qu'il ouvrait. Le bas
-   du bloc fait donc un escalier d'une ligne. A rattraper le jour ou
-   la premiere colonne gagnera une entree. « Le dimanche » dit QUAND l'assemblee se reunit, ce qui
+   CINQ LIENS ET CINQ depuis le 15 decembre 2026. Il y en avait six
+   a droite, et les deux derniers ouvraient LA MEME page : « Nos
+   assemblees » et « Nous ecrire » menaient tous deux a contact.html.
+   Ce doublon faisait onze liens, donc un nombre impair, donc une
+   colonne plus courte que l'autre d'une ligne : l'escalier qu'on
+   voyait en bas du pied.
+
+   « Nous ecrire » est parti, et rien n'est devenu inaccessible :
+   « Contact » figure dans le menu principal, en haut de chaque page.
+   Les deux colonnes se terminent maintenant sur la meme ligne. « Le dimanche » dit QUAND l'assemblee se reunit, ce qui
    n'est ni a lire ni a voir ; il se tient a cote de « Nos
    assemblees », qui dit OU.                                      */
 const PIED_COLONNES = [
@@ -437,8 +443,7 @@ const PIED_COLONNES = [
    ['histoire.html','Notre histoire'],
    ['biographie.html','Le fondateur'],
    ['dimanche.html','Le dimanche'],
-   ['contact.html','Nos assembl\u00e9es'],
-   ['contact.html','Nous \u00e9crire']]]
+   ['contact.html','Nos assembl\u00e9es']]]
 ];
 
 /* Un trace SVG par reseau, sans fichier a telecharger ni police

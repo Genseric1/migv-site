@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-/kdzvyJbHkIndxDkNMGrkb1OSUNiaGoV3UsMBljJBd8='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-6YU4l02rlrEP6pUZIkZeJppa0lOoVBN42ar4M2FPyNk='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -85,6 +85,15 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
 .liste{padding:clamp(40px,4.8vw,62px) 0 clamp(50px,6vw,80px)}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
   gap:clamp(16px,2vw,26px)}
+/* L'avis d'attente, quand il n'y a aucune collection a montrer. Cette
+   page ne charge pas refonte.css : elle ne peut donc pas emprunter sa
+   classe .vide-net, et porte son propre style, calque sur elle. */
+.vide-coll{background:var(--brume);border-radius:12px;
+  padding:clamp(26px,3.4vw,44px) clamp(22px,3vw,38px);max-width:62ch}
+.vide-coll h2{margin:0 0 10px;font-size:1.18rem;color:var(--encre)}
+.vide-coll p{margin:0 0 12px;color:var(--plomb);line-height:1.65}
+.vide-coll p:last-child{margin-bottom:0}
+.vide-coll a{color:var(--vert);text-decoration:underline}
 .col{display:block;color:inherit}
 .col .cadre{position:relative;display:block;border-radius:12px;overflow:hidden;
   aspect-ratio:3/4;background:var(--encre)}
@@ -194,57 +203,70 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
       <img src="images/h-rayonnage.jpg" alt="" width="325" height="540">
       <img src="images/h-carnet.jpg" alt="" width="483" height="540">
     </div>
-    <div class="sur">Un sujet, toutes les ressources</div>
+    <div class="sur">Bientôt</div>
     <h1>Collections</h1>
-    <p class="accroche">Choisissez un sujet, et trouvez tout au même endroit.</p>
+    <p class="accroche">Les collections sont en préparation.</p>
   </div>
 </section>
 
 <section class="liste">
   <div class="wrap">
-    <div class="grille" id="grille">
-<!-- Les six sujets, ecrits par prerendu.py. Le JavaScript les reecrit a l identique : les collections sont en chantier, la carte porte MOT_ATTENTE et aucun compte. -->
-<a class="col" href="collection.html?t=Vie%20chrÃ%A9tienne"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-mains-pages.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>Vie chrétienne</h2><span class="ligne">Ce que la foi change dans les jours ordinaires.</span><span class="cpt">Bientôt</span></span></span></a><a class="col" href="collection.html?t=La%20grÃ%A2ce"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-lumiere.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>La grâce</h2><span class="ligne">La faveur imméritée, de la justification à la régénération.</span><span class="cpt">Bientôt</span></span></span></a><a class="col" href="collection.html?t=Le%20Royaume"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-chaises.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>Le Royaume</h2><span class="ligne">Le règne annoncé, inauguré, et encore attendu.</span><span class="cpt">Bientôt</span></span></span></a><a class="col" href="collection.html?t=Le%20salut"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-carnet.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>Le salut</h2><span class="ligne">Ce qu'il est, comment on y entre, et ce qu'il engage.</span><span class="cpt">Bientôt</span></span></span></a><a class="col" href="collection.html?t=Alliances"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-rayonnage.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>Alliances</h2><span class="ligne">Les deux testaments, leurs promesses et leurs héritiers.</span><span class="cpt">Bientôt</span></span></span></a><a class="col" href="collection.html?t=ApologÃ%A9tique"><span class="cadre"><img loading="lazy" decoding="async" src="images/h-brochures.jpg" alt="" width="615" height="540"><span class="voile"></span><span class="dedans"><h2>Apologétique</h2><span class="ligne">Répondre, avec les textes, aux objections courantes.</span><span class="cpt">Bientôt</span></span></span></a>
-</div>
+    <div class="grille" id="grille"></div>
   </div>
 </section>
 
 <footer class="pied-neuf"></footer>
 
-<script src="ressources.js?v=19"></script>
-<script src="commun.js?v=27"></script>
+<script src="ressources.js?v=20"></script>
+<script src="commun.js?v=28"></script>
 <script>
-/* La tuile annoncait « 6 textes · 2 videos ». Les pages de collection
-   etant fermees, ce compte promettait ce que le clic ne donne pas :
-   elle dit « Bientot » tant qu'elles le sont.
+/* LA GRILLE EST VIDE, ET C'EST UNE DECISION.
 
-   Le compte reel n'est pas supprime, il attend dans compter(). Le jour
-   ou les collections rouvrent, il suffit de remettre compter(s.n) a la
-   place de MOT_ATTENTE, plus bas. Les deux fichiers vont donc de pair :
-   EN_CHANTIER dans collection.html, et cette ligne-ci. */
+   Six collections etaient dessinees ici : Vie chretienne, La grace, Le
+   Royaume, Le salut, Alliances, Apologetique. Personne ne savait d'ou
+   venaient ces noms. Le 14 decembre 2026, Gens Eric a repondu « je ne
+   les valides pas », et le 15 : « retire ».
+
+   Ils sont donc partis de ressources.js, ou SUJETS est desormais vide.
+   Plutot que de laisser une grille sans aucune carte, qui aurait l'air
+   d'une page cassee, on ecrit ici pourquoi il n'y a rien.
+
+   Un compteur vivait ici aussi : il comptait les videos de chaque
+   collection. Les videos ne portent plus de collection, il est parti
+   avec elles.
+
+   LE JOUR OU LE MINISTERE DONNERA SES NOMS, il suffira de remplir
+   SUJETS dans ressources.js : la grille se remplira toute seule, sans
+   qu'on touche a cette page. MOT_ATTENTE dit « Bientot » sur chaque
+   carte tant que les pages de collection restent fermees ; il va de
+   pair avec EN_CHANTIER, dans collection.html. */
 const MOT_ATTENTE = 'Bientôt';
 
-/* Les comptes sont CALCULES a partir des donnees, jamais ecrits a la
-   main. Seules les videos portent aujourd'hui un sujet. Les traites et
-   les livres n'en portent pas : le ministere n'a pas dit comment il
-   voulait les ranger, et tant qu'il ne l'a pas dit on ne les range
-   pas. */
-function compter(sujet){
-  const v=VIDS.filter(x=>x.s===sujet).length;
-  return v?(v+(v>1?' vidéos':' vidéo')):'Rien pour l\'instant';
+if(SUJETS.length){
+  document.getElementById('grille').innerHTML=SUJETS.map(s=>
+    '<a class="col" href="collection.html?t='+encodeURIComponent(s.n)+'">'
+    +'<span class="cadre">'
+      +'<img loading="lazy" decoding="async" src="images/'+s.img+'.jpg" alt="" width="615" height="540">'
+      +'<span class="voile"></span>'
+      +'<span class="dedans">'
+        +'<h2>'+echapper(s.n)+'</h2>'
+        +'<span class="ligne">'+echapper(s.ligne)+'</span>'
+        +'<span class="cpt">'+MOT_ATTENTE+'</span>'
+      +'</span>'
+    +'</span></a>').join('');
+}else{
+  var g=document.getElementById('grille');
+  g.classList.remove('grille');
+  g.className='vide-coll';
+  g.innerHTML='<h2>Les collections sont en chantier</h2>'
+    +'<p>Le ministère n\'a pas encore dit comment il souhaite regrouper '
+    +'ses enseignements et ses vidéos. Tant que ce ne sera pas décidé, '
+    +'cette page reste vide plutôt que de proposer un classement que '
+    +'personne n\'a validé.</p>'
+    +'<p>En attendant, tout ce qui est publié se trouve dans '
+    +'<a href="enseignements.html">les enseignements</a> et dans '
+    +'<a href="videos.html">les vidéos</a>.</p>';
 }
-
-document.getElementById('grille').innerHTML=SUJETS.map(s=>
-  '<a class="col" href="collection.html?t='+encodeURIComponent(s.n)+'">'
-  +'<span class="cadre">'
-    +'<img loading="lazy" decoding="async" src="images/'+s.img+'.jpg" alt="" width="615" height="540">'
-    +'<span class="voile"></span>'
-    +'<span class="dedans">'
-      +'<h2>'+echapper(s.n)+'</h2>'
-      +'<span class="ligne">'+echapper(s.ligne)+'</span>'
-      +'<span class="cpt">'+MOT_ATTENTE+'</span>'
-    +'</span>'
-  +'</span></a>').join('');
 
 var tete=document.querySelector('.tete'),
     pied=document.querySelector('.pied-neuf'),

@@ -23,32 +23,43 @@
    vues. Le jour ou YouTube fournira ces chiffres, cette rangee pourra
    devenir "Les plus regardees" avec de vraies donnees.                */
 const VIDS=[
- {src:'youtube',id:'6J-DWHU9QaY',t:"Peut-on perdre le salut ?",s:'Le salut',d:'48 min',deb:1},
- {src:'youtube',id:'OZs4RjCjqrE',t:"Testament I : De Canaan à la cité céleste",s:'Alliances',d:'56 min',deb:1},
- {src:'youtube',id:'6epc8lQEgnI',t:"La justification par la foi",s:'La grâce',d:'41 min',deb:1},
- {src:'youtube',id:'XpVnqgOBUcY',t:"La régénération",s:'La grâce',d:'37 min'},
- {src:'youtube',id:'WAzGdK_EQGA',t:"Aux pieds du Seigneur : Marthe, Marie et vous",s:'Vie chrétienne',d:'52 min',deb:1},
- {src:'youtube',id:'OqzeZ1uLRbE',t:"Le salut, comment y parvenir",s:'Le salut',d:'45 min'},
- {src:'youtube',id:'jcsYfzfH52I',t:"Le royaume de Dieu attaque Satan",s:'Le Royaume',d:'49 min',deb:1},
- {src:'youtube',id:'BLZaXjufGB4',t:"L'amour parfait",s:'Vie chrétienne',d:'38 min'}
+ {src:'youtube',id:'6J-DWHU9QaY',t:"Peut-on perdre le salut ?",d:'48 min',deb:1},
+ {src:'youtube',id:'OZs4RjCjqrE',t:"Testament I : De Canaan à la cité céleste",d:'56 min',deb:1},
+ {src:'youtube',id:'6epc8lQEgnI',t:"La justification par la foi",d:'41 min',deb:1},
+ {src:'youtube',id:'XpVnqgOBUcY',t:"La régénération",d:'37 min'},
+ {src:'youtube',id:'WAzGdK_EQGA',t:"Aux pieds du Seigneur : Marthe, Marie et vous",d:'52 min',deb:1},
+ {src:'youtube',id:'OqzeZ1uLRbE',t:"Le salut, comment y parvenir",d:'45 min'},
+ {src:'youtube',id:'jcsYfzfH52I',t:"Le royaume de Dieu attaque Satan",d:'49 min',deb:1},
+ {src:'youtube',id:'BLZaXjufGB4',t:"L'amour parfait",d:'38 min'}
 ];
 
 /* --- les sujets ---------------------------------------------------
-   Un sujet est une COLLECTION. Le meme nom sert aux enseignements, aux
-   videos et, demain, aux traites, aux livres et aux podcasts. C'est ce
-   seul vocabulaire partage qui permet de les rassembler.
+   VIDE DEPUIS LE 15 DECEMBRE 2026, ET C'EST UNE DECISION, PAS UN OUBLI.
+
+   Six noms vivaient ici : Vie chretienne, La grace, Le Royaume, Le
+   salut, Alliances, Apologetique. Personne ne savait d'ou ils
+   venaient. Le 14 decembre 2026, Gens Eric a repondu « je ne les
+   valides pas », et le 15 : « retire meme si video perd son
+   regroupement par theme ».
+
+   Ils ont donc ete retires des deux endroits ou ils vivaient : cette
+   liste, et le champ s des huit videos. La page Videos a perdu sa
+   grille « Par theme », qui etait batie sur ces noms. C'etait le prix
+   annonce, et il a ete accepte.
+
+   CE QUI RESTE A DECIDER : comment le ministere veut ranger ses
+   enseignements et ses videos. Gens Eric l'a dit le 14 decembre : « je
+   ne sais pas encore etiqueter les collections, ce chantier prendra
+   volontairement du temps. » Tant que la reponse n'est pas venue, cette
+   liste reste vide et les pages Collections restent en chantier.
+
+   LE JOUR OU ELLE SE REMPLIRA, rien d'autre n'aura a changer : les
+   pages lisent cette liste, elles ne portent aucun nom en dur.
 
    ordre : celui d'affichage sur la page Collections.
    image : une des six photographies, une par sujet.
    ligne : l'accroche affichee sous le nom. A relire par le ministere. */
-const SUJETS=[
- {n:'Vie chrétienne', img:'h-mains-pages', ligne:"Ce que la foi change dans les jours ordinaires."},
- {n:'La grâce',       img:'h-lumiere',     ligne:"La faveur imméritée, de la justification à la régénération."},
- {n:'Le Royaume',     img:'h-chaises',     ligne:"Le règne annoncé, inauguré, et encore attendu."},
- {n:'Le salut',       img:'h-carnet',      ligne:"Ce qu'il est, comment on y entre, et ce qu'il engage."},
- {n:'Alliances',      img:'h-rayonnage',   ligne:"Les deux testaments, leurs promesses et leurs héritiers."},
- {n:'Apologétique',   img:'h-brochures',   ligne:"Répondre, avec les textes, aux objections courantes."}
-];
+const SUJETS=[];
 
 
 /* --- les livres ---------------------------------------------------

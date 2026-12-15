@@ -250,6 +250,20 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
     La contrainte de largeur quitte donc .art, qui n'est plus que la
     zone, pour se poser sur les paragraphes et les intertitres. */
+/* POURQUOI CES REGLES SONT ICI, ET PAS DANS UN FICHIER PARTAGE.
+   Un fichier lecture.css a existe, cree pour servir a trois endroits :
+   le lecteur de textes.html, celui-ci, et les vingt-quatre pages
+   d'enseignement fabriquees par batir.py. Les deux premiers n'existent
+   plus, et les vingt-quatre pages non plus : elles venaient toutes des
+   archives de l'ancien site, supprimees le 14 decembre 2026.
+
+   traites.html etait donc le seul lecteur du site, et lecture.css
+   n'etait charge par aucune page. Il a ete supprime le 15 decembre
+   2026. Partager un fichier entre un seul utilisateur n'est pas du
+   partage, c'est un detour.
+
+   LE JOUR OU UN SECOND LECTEUR APPARAITRA, par exemple pour les
+   livres, ces regles redeviendront un fichier commun. Pas avant. */
 /* La marge haute est plus genereuse que les laterales : la fiche se
    posait juste sous la barre « Retour », sans respiration. */
 .art{--tp:1.22rem;max-width:940px;margin:0 auto;
@@ -545,9 +559,9 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 <!-- Cette page ne lit plus le fichier des archives de l'ancien
      site : elle ne publie que des traites valides par le
      ministere, et leur texte vit dans textes-valides.js. -->
-<script src="textes-valides.js?v=1"></script>
-<script src="ressources.js?v=19"></script>
-<script src="commun.js?v=27"></script>
+<script src="textes-valides.js?v=2"></script>
+<script src="ressources.js?v=20"></script>
+<script src="commun.js?v=28"></script>
 <script>
 const $=s=>document.querySelector(s);
 

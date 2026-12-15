@@ -105,7 +105,14 @@ def remplir(fichier, ident, contenu, note):
 # ---------------------------------------------------------------- #
 
 def collections(d):
-    """Les six sujets. MOT_ATTENTE est declare dans collections.html."""
+    """La grille des collections.
+
+    SUJETS est vide depuis le 15 decembre 2026 : les six noms n ont pas
+    ete valides par le ministere. Cette fonction ne rend donc plus
+    rien, et collections.html affiche son avis de chantier. Le code
+    reste ici, intact : il reprendra tout seul le jour ou la liste se
+    remplira. MOT_ATTENTE est declare dans collections.html.
+    """
     mot = 'Bientôt'
     out = []
     for s in d['SUJETS']:
@@ -122,17 +129,33 @@ def collections(d):
             '</span></span></a>'
             % (_url(s['n']), ech(s['img']), ech(s['n']), ech(s['ligne']), mot))
     return [('collections.html', 'grille', ''.join(out),
-             'Les six sujets, ecrits par prerendu.py. Le JavaScript les '
-             'reecrit a l identique : les collections sont en chantier, '
-             'la carte porte MOT_ATTENTE et aucun compte.')]
+             'Aucune collection : SUJETS est vide tant que le ministere '
+             'n a pas dit comment il veut ranger. Le JavaScript pose ici '
+             'l avis de chantier.')]
 
 
 def _url(t):
-    """encodeURIComponent, pour que le lien soit celui du JavaScript."""
+    """encodeURIComponent, pour que le lien soit celui du JavaScript.
+
+    LE PIEGE, corrige le 15 decembre 2026. On parcourt les OCTETS de
+    l'UTF-8 : chaque c est un entier de 0 a 255. chr(c) rend alors le
+    caractere Unicode de ce numero, pas la lettre d'origine. Or
+    chr(0xC3) vaut 'A' accent circonflexe, et Python repond True a son
+    isalnum(). L'octet partait donc tel quel au lieu d'etre encode.
+
+    Resultat : « Vie chretienne » sortait en Vie%20chrA%A9tienne, parce
+    que le premier octet du « e » accent aigu (C3) passait en clair et
+    le second (A9) etait encode. Trois des six adresses etaient fausses.
+
+    La correction tient en isascii() : seuls les octets qui sont AUSSI
+    des caracteres ASCII peuvent passer en clair. Tout octet au-dessus
+    de 127 appartient forcement a un caractere accentue et doit etre
+    encode. C'est exactement la regle de encodeURIComponent.
+    """
     out = []
     for c in str(t).encode('utf-8'):
         ch = chr(c)
-        if ch.isalnum() or ch in "-_.!~*'()":
+        if (ch.isascii() and ch.isalnum()) or ch in "-_.!~*'()":
             out.append(ch)
         else:
             out.append('%%%02X' % c)
@@ -182,9 +205,9 @@ def videos(d):
         '<span class="cadre">'
         '<img loading="lazy" decoding="async" src="%s" alt="" '
         'width="480" height="360"></span>'
-        '<span class="corps"><span class="etq">%s &middot; %s</span>'
+        '<span class="corps"><span class="etq">%s</span>'
         '<h3>%s</h3></span></a>'
-        % (i, _vignette(v), ech(v['s']), ech(v['d']), ech(v['t']))
+        % (i, _vignette(v), ech(v['d']), ech(v['t']))
         for i, v in enumerate(V))
     p = V[0]  # la vedette est la premiere, comme VIDS[0]
     return [('videos.html', 'recentes', cartes,
@@ -192,8 +215,10 @@ def videos(d):
              'remplace par les memes, cliquables.'),
             ('videos.html', 'phare-t', ech(p['t']),
              'Le titre de la vedette, ecrit par prerendu.py.'),
-            ('videos.html', 'phare-m', '%s &middot; %s' % (ech(p['s']), ech(p['d'])),
-             'Le theme et la duree de la vedette.')]
+            ('videos.html', 'phare-m', ech(p['d']),
+             'La duree de la vedette. Le theme a disparu le 15 decembre '
+             '2026 avec les six noms de collections, que le ministere '
+             'n a pas valides.')]
 
 
 def _vignette(v):
