@@ -231,21 +231,14 @@ function entete(actif){
   </div>`;
 }
 
-function pied(){
-  return `<div class="wrap">
-    <div class="sigle">
-      <span class="mig">MIGV</span>
-      <span class="def">Ministère International Grâce &amp; Vérité</span>
-    </div>
-    <div class="pcol">
-      <div><h5>Le siège</h5><p>21 BP 374 Abidjan 21<br>Abidjan, Côte d'Ivoire</p></div>
-      <div><h5>Écrire</h5><a href="contact.html">contact@migv.ci</a><a href="contact.html">Nos huit assemblées</a></div>
-      <div><h5>Lire</h5><a href="enseignements.html">Enseignements</a><a href="traites.html">Traités</a><a href="livres.html">Livres</a><a href="dimanche.html">Le dimanche</a></div>
-      <div><h5>Regarder</h5><a href="videos.html">Les vidéos</a><a href="actualites.html">Actualités</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
-    </div>
-    <div class="pfin"><span>Jusqu'aux extrémités de la terre</span><span>MIGV 2026</span></div>
-  </div>`;
-}
+/* L'ANCIEN PIED A ETE RETIRE LE 16 DECEMBRE 2026.
+
+   Il vivait ici a cote de piedRefonte(), et son commentaire disait
+   qu'il servait aux prototypes. Verifie le 16 decembre : les treize
+   pages du site portent toutes .pied-neuf et aucune ne porte #pied,
+   et aucun prototype ne charge commun.js. Il n'etait donc appele par
+   rien. Il portait en plus un lien Facebook en diese et l'adresse
+   postale du siege, dans du code mort que personne ne relisait.    */
 
 /* ================= LA GAMME =================
    Chaque page declare son point de depart dans la feuille de style :
@@ -446,17 +439,21 @@ const PIED_COLONNES = [
    ['contact.html','Nos assembl\u00e9es']]]
 ];
 
-/* Un trace SVG par reseau, sans fichier a telecharger ni police
-   d'icones. Les liens sont encore des diese : le ministere n'a pas
-   transmis les adresses. */
-const PIED_RESEAUX = [
-  ['YouTube',  '<path d="M3 7.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/><path d="M10 9.2 15 12l-5 2.8Z"/>'],
-  ['Facebook', '<path d="M14.5 21v-8h2.7l.5-3h-3.2V8.2c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h3.1v8Z"/>'],
-  ['Instagram','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r=".9" fill="currentColor" stroke="none"/>'],
-  ['WhatsApp', '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 9.4c.3-.7.6-.7.9-.7.3 0 .6.1.8.6l.5 1.2-.7.8c.5 1 1.3 1.8 2.3 2.3l.8-.7 1.2.5c.5.2.6.5.6.8 0 .3 0 .6-.7.9-.8.3-2 .2-3.5-.8a7 7 0 0 1-2.4-2.5c-.8-1.4-.9-2.1-.6-2.4Z"/>'],
-  ['TikTok',   '<path d="M10.5 21a4.2 4.2 0 1 1 4.2-4.2V3.2c.3 2.3 2 4 4.3 4.2"/>'],
-  ['Podcast',  '<circle cx="12" cy="12" r="8.5"/><path d="M7.6 9.6q4.4-1.2 8.8.9M8.1 13q3.6-1 7.1.8M8.7 16q2.7-.8 5.3.6"/>']
-];
+/* LA RANGEE DE SIX ICONES A ETE RETIREE LE 16 DECEMBRE 2026.
+
+   Elle portait YouTube, Facebook, Instagram, WhatsApp, TikTok et
+   Podcast, et les six menaient a un diese : un visiteur qui cliquait
+   n'allait nulle part, sur les treize pages du site. Gens Eric :
+   « les adresses ont deja ete supprimees et c'est bien. »
+
+   Facebook et YouTube restent atteignables : ils ont leurs vraies
+   adresses sur la page Contact, qui est dans le menu principal de
+   chaque page. Rien n'est donc devenu inaccessible.
+
+   Le style .reseaux reste en place et ne gene personne : le jour ou le
+   ministere ouvrira un compte, il suffira de redonner ici une liste
+   de paires [nom, trace SVG] et de remettre la ligne marquee plus
+   bas dans piedRefonte().                                           */
 
 function piedRefonte(){
   const cols = PIED_COLONNES.map(function(c){
@@ -465,10 +462,6 @@ function piedRefonte(){
     }).join('') + '</div>';
   }).join('');
 
-  const res = PIED_RESEAUX.map(function(r){
-    return '<li><a href="#" aria-label="' + r[0] + '" title="' + r[0] + '">'
-         + '<svg viewBox="0 0 24 24" aria-hidden="true">' + r[1] + '</svg></a></li>';
-  }).join('');
 
   return '<div class="wrap">'
     + '<div class="appel">'
@@ -486,7 +479,8 @@ function piedRefonte(){
     +   '</div>'
     + '</div>'
     + '<div class="bas">'
-    +   '<ul class="reseaux">' + res + '</ul>'
+    /* ICI se remettait '<ul class="reseaux">' + res + '</ul>',
+       le jour ou le ministere transmettra des adresses. */
     +   '<p class="droits">&copy; 2026 Minist\u00e8re International Gr\u00e2ce et V\u00e9rit\u00e9. '
     +   'Tous droits r\u00e9serv\u00e9s.</p>'
     + '</div>'
@@ -495,16 +489,13 @@ function piedRefonte(){
 
 (function(){
   const actif=(location.pathname.split('/').pop()||'index.html');
-  const e=document.querySelector('#entete'), p=document.querySelector('#pied');
+  const e=document.querySelector('#entete');
   if(e)e.innerHTML=entete(actif);
-  if(p)p.innerHTML=pied();
 
   /* Le pied refondu. refonte.js l'ecrivait pour cinq pages ; il
-     est ecrit ici pour les quatorze. Le formulaire est branche
-     juste apres, car il n'existe qu'une fois le pied pose.
-     L'ancien pied ci-dessus (#pied) sert aux prototypes, qui ne
-     portent pas de .pied-neuf : les deux cohabitent sans se
-     marcher dessus. */
+     est ecrit ici pour toutes. Le formulaire est branche juste
+     apres, car il n'existe qu'une fois le pied pose. C'est
+     desormais le seul pied du site. */
   const pn=document.querySelector('.pied-neuf');
   if(pn){
     pn.innerHTML=piedRefonte();
