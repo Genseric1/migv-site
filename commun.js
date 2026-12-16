@@ -502,9 +502,13 @@ function piedRefonte(){
     const f=document.getElementById('lettre-form');
     if(f)f.addEventListener('submit',function(ev){
       ev.preventDefault();
+      /* ON DIT LE FAIT, PAS NOTRE CALENDRIER. Le message disait au
+         visiteur que le formulaire « le sera quand le ministere aura
+         choisi son service d'envoi » : c'est exact, et ce n'est pas
+         son affaire. Il reste honnete sur l'essentiel, qui est que
+         son adresse n'est pas conservee. */
       document.getElementById('note').textContent =
-        "Merci. Le formulaire n'est pas encore reli\u00e9 : il le sera quand "
-        + "le minist\u00e8re aura choisi son service d'envoi.";
+        "Merci. L'inscription \u00e0 la lettre n'est pas encore ouverte.";
     });
   }
 
