@@ -84,9 +84,24 @@ const SUJETS=[];
    pages Traites et Livres, puisqu'il lisait ses trois titres ici. Les
    deux blocs se vident d'eux-memes quand la liste est vide, et
    prerendu.py fait de meme : aucun code n'a eu besoin d'etre touche.  */
+/* IMAGE ET COULEUR DE CHAQUE LIVRE, AJOUTEES LE 16 DECEMBRE 2026.
+
+   img  : la premiere page du PDF, extraite et reduite par
+          couvertures.py. Elle sert de fond floute derriere la carte.
+   coul : la couleur dominante de cette image, en triplet RVB.
+
+   POURQUOI UN TRIPLET ET NON UN DIESE. La carte a besoin de la meme
+   couleur a deux transparences : un voile pour le fond, un filet plus
+   franc pour le bord. Avec un triplet, la feuille de style ecrit
+   rgba(var(--liv),.10) et rgba(var(--liv),.38) a partir d'une seule
+   valeur, sans color-mix(), que les telephones d'entree de gamme ne
+   comprennent pas tous.
+
+   Un livre sans ces deux champs n'est pas casse : sa carte garde le
+   cadre neutre. Pour les obtenir, lancer : python couvertures.py   */
 const LIVRES=[
- {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",pdf:"documents/les-aspects-de-dieu.pdf"},
- {n:9,p:2,t:"Le temps avant les temps des nations",pdf:"documents/le-temps-avant-les-temps-des-nations.pdf"}
+ {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",pdf:"documents/les-aspects-de-dieu.pdf",img:"images/livres/les-aspects-visibles-et-invisibles-de-dieu.webp",coul:"11,23,77"},
+ {n:9,p:2,t:"Le temps avant les temps des nations",pdf:"documents/le-temps-avant-les-temps-des-nations.pdf",img:"images/livres/le-temps-avant-les-temps-des-nations.webp",coul:"205,140,76"}
 ];
 
 /* --- les traites --------------------------------------------------

@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dUEOWGTqN/Atbwh6n12iwlT2+wTbYOmw26Zrc6IrMZU='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Q1zL98ikjPGc/+Hrl0bkB2mxoQgzkoUwCBjb4ABGLI4='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -143,12 +143,51 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 .lv.flou{background:transparent;border:1px solid rgba(114,87,58,.22)}
 .lv.flou h3{filter:blur(5px);user-select:none;color:var(--plomb)}
 .lv.flou .etat{color:var(--plomb)}
-.lv{display:flex;flex-direction:column;justify-content:space-between;
+/* CHAQUE CARTE PREND LA COULEUR DE SON LIVRE.
+
+   --liv porte le triplet RVB de la couverture, ecrit sur la carte
+   elle-meme par le JavaScript et par prerendu.py. La meme valeur sert
+   deux fois, a deux transparences : un voile a 10 % pour le fond, un
+   filet a 38 % pour le bord. C'est pour cela que la donnee est un
+   triplet « 11,23,77 » et non un diese.
+
+   LE REPLI EST PREVU. Un livre sans couleur, parce qu'on n'a pas
+   encore son PDF, tombe sur var(--terre) : le cadre neutre d'avant.
+   Rien ne casse, la carte est seulement moins personnelle.
+
+   position:relative et overflow:hidden servent au fond floute
+   ci-dessous : il est pose en absolu dans la carte, et deborde
+   volontairement, donc il faut le couper au bord arrondi. */
+.lv{--liv:114,87,58;
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;
   min-height:210px;border-radius:12px;padding:19px 18px;color:inherit;
-  background:transparent;border:1px solid rgba(114,87,58,.22);
+  background:rgba(var(--liv),.10);border:1px solid rgba(var(--liv),.26);
   transition:transform .35s var(--ease),border-color .35s var(--ease)}
-.lv.dispo{background:transparent;border-color:rgba(114,87,58,.34)}
-.lv.dispo:hover{transform:translateY(-4px);border-color:var(--terre)}
+.lv.dispo{border-color:rgba(var(--liv),.38)}
+.lv.dispo:hover{transform:translateY(-4px);border-color:rgba(var(--liv),.72)}
+
+/* LE FOND FLOUTE : la page de garde du livre, derriere son texte.
+
+   blur(18px) efface tout detail : il ne reste que les masses de
+   couleur. C'est voulu, le titre doit rester le seul element lisible.
+
+   scale(1.14) agrandit l'image avant de la flouter. Sans lui, le flou
+   deborde vers l'exterieur et laisse quatre bords pales, parce qu'un
+   flou melange chaque pixel avec le vide qui entoure l'image.
+
+   opacity .30 : au-dela, le texte perd en contraste sur les
+   couvertures claires. Mesure sur les deux livres en ligne.
+
+   z-index:-1 avec isolation:isolate sur la carte : le fond passe
+   derriere le texte sans sortir de la carte ni passer derriere la
+   page elle-meme.
+
+   aria-hidden sur l'element : c'est une decoration, un lecteur
+   d'ecran n'a rien a en dire.                                      */
+.lv .fondliv{position:absolute;inset:0;z-index:-1;
+  background-size:cover;background-position:center;
+  filter:blur(18px);transform:scale(1.14);opacity:.30}
 .etq{display:block;font:500 .73rem/1 Inter,sans-serif;letter-spacing:.09em;
   text-transform:uppercase;color:var(--terre);margin-bottom:8px}
 .lv h3{margin:0;font-size:1.08rem;line-height:1.3;color:var(--encre)}
@@ -258,7 +297,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
     <p class="compte" id="nb">2 livres</p>
     <div class="grille" id="grille">
 <!-- Les livres lisibles, ecrits par prerendu.py. -->
-<a class="lv dispo" href="documents/les-aspects-de-dieu.pdf" target="_blank" rel="noopener"><div><span class="etq">Livre n° 1 &middot; PDF</span><h3>Les aspects visibles et invisibles de Dieu</h3></div><span class="etat">Ouvrir le livre <span>&rarr;</span></span></a><a class="lv dispo" href="documents/le-temps-avant-les-temps-des-nations.pdf" target="_blank" rel="noopener"><div><span class="etq">Livre n° 2 &middot; PDF</span><h3>Le temps avant les temps des nations</h3></div><span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>
+<a class="lv dispo" style="--liv:11,23,77" href="documents/les-aspects-de-dieu.pdf" target="_blank" rel="noopener"><span class="fondliv" aria-hidden="true" style="background-image:url(images/livres/les-aspects-visibles-et-invisibles-de-dieu.webp)"></span><div><span class="etq">Livre n° 1 &middot; PDF</span><h3>Les aspects visibles et invisibles de Dieu</h3></div><span class="etat">Ouvrir le livre <span>&rarr;</span></span></a><a class="lv dispo" style="--liv:205,140,76" href="documents/le-temps-avant-les-temps-des-nations.pdf" target="_blank" rel="noopener"><span class="fondliv" aria-hidden="true" style="background-image:url(images/livres/le-temps-avant-les-temps-des-nations.webp)"></span><div><span class="etq">Livre n° 2 &middot; PDF</span><h3>Le temps avant les temps des nations</h3></div><span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>
 </div>
     <div class="plus" id="plus"></div>
     <div class="venir" id="venir"></div>
@@ -267,7 +306,7 @@ h2.t2{margin:0 0 4px;font-size:1.5rem;color:var(--encre)}
 
 <footer class="pied-neuf"></footer>
 
-<script src="ressources.js?v=21"></script>
+<script src="ressources.js?v=22"></script>
 <script src="commun.js?v=31"></script>
 <script>
 /* --- la bibliographie par pages de cinq ----------------------------
@@ -293,7 +332,13 @@ function rendreLivres(){
     ? (debut+1)+' à '+(debut+montres.length)+' sur '+LIVRES_PARUS.length
     : LIVRES_PARUS.length+(LIVRES_PARUS.length>1?' livres':' livre');
   document.getElementById('grille').innerHTML=montres.map(l=>
-    '<a class="lv dispo" href="'+l.pdf+'" target="_blank" rel="noopener">'
+    /* Si le livre n'a ni couleur ni image, les deux morceaux restent
+       vides et la carte retombe sur le cadre neutre. */
+    '<a class="lv dispo"'
+    + (l.coul ? ' style="--liv:'+echapper(l.coul)+'"' : '')
+    + ' href="'+l.pdf+'" target="_blank" rel="noopener">'
+    + (l.img ? '<span class="fondliv" aria-hidden="true" style="background-image:url('
+               + echapper(l.img) + ')"></span>' : '')
     +'<div><span class="etq">Livre n° '+l.p+' &middot; PDF</span>'
     +'<h3>'+echapper(l.t)+'</h3></div>'
     +'<span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>'

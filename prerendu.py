@@ -165,12 +165,26 @@ def _url(t):
 def livres(d):
     """Les livres lisibles, puis l'annonce de ceux qui suivront."""
     parus, venir = d['LIVRES_PARUS'], d['LIVRES_A_VENIR']
-    grille = ''.join(
-        '<a class="lv dispo" href="%s" target="_blank" rel="noopener">'
-        '<div><span class="etq">Livre n° %s &middot; PDF</span>'
-        '<h3>%s</h3></div>'
-        '<span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>'
-        % (ech(l['pdf']), l['p'], ech(l['t'])) for l in parus[:12])
+    def carte(l):
+        """Une carte de livre, teintee de la couleur de sa couverture.
+
+        Doit rendre EXACTEMENT le meme HTML que livres.html, sinon la
+        carte sauterait au moment ou le JavaScript reprend la main,
+        c'est-a-dire le saut de mise en page que le pre-rendu existe
+        pour supprimer. Les deux morceaux optionnels suivent donc la
+        meme regle : absents si le livre n'a ni couleur ni image.
+        """
+        teinte = ' style="--liv:%s"' % ech(l['coul']) if l.get('coul') else ''
+        fond = ('<span class="fondliv" aria-hidden="true" '
+                'style="background-image:url(%s)"></span>' % ech(l['img'])
+                ) if l.get('img') else ''
+        return ('<a class="lv dispo"%s href="%s" target="_blank" rel="noopener">'
+                '%s<div><span class="etq">Livre n° %s &middot; PDF</span>'
+                '<h3>%s</h3></div>'
+                '<span class="etat">Ouvrir le livre <span>&rarr;</span></span></a>'
+                % (teinte, ech(l['pdf']), fond, l['p'], ech(l['t'])))
+
+    grille = ''.join(carte(l) for l in parus[:12])
     nb = ('%d livres' % len(parus)) if len(parus) > 1 else '%d livre' % len(parus)
 
     # Les prochains : trois titres suffisent a dire qu'il en vient
