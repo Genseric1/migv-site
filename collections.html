@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-6YU4l02rlrEP6pUZIkZeJppa0lOoVBN42ar4M2FPyNk='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-1iWvKeD7Nc6wSQE3lQFbbZ030ActgPnU9kFRjn8lm+M='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -218,7 +218,7 @@ h1,h2,h3,h4,h5{font-family:inherit;text-transform:none;
 <footer class="pied-neuf"></footer>
 
 <script src="ressources.js?v=21"></script>
-<script src="commun.js?v=29"></script>
+<script src="commun.js?v=30"></script>
 <script>
 /* LA GRILLE EST VIDE, ET C'EST UNE DECISION.
 
@@ -258,14 +258,21 @@ if(SUJETS.length){
   var g=document.getElementById('grille');
   g.classList.remove('grille');
   g.className='vide-coll';
-  g.innerHTML='<h2>Les collections sont en chantier</h2>'
-    +'<p>Le ministère n\'a pas encore dit comment il souhaite regrouper '
-    +'ses enseignements et ses vidéos. Tant que ce ne sera pas décidé, '
-    +'cette page reste vide plutôt que de proposer un classement que '
-    +'personne n\'a validé.</p>'
-    +'<p>En attendant, tout ce qui est publié se trouve dans '
+  /* CE QUE LE VISITEUR LIT, ET CE QU'IL N'A PAS A LIRE.
+
+     La premiere version de ce texte racontait nos deliberations : que
+     le ministere n'avait pas encore dit comment il veut ranger, et
+     qu'on refusait un classement que personne n'avait valide. C'est
+     vrai, c'est meme la raison d'etre de cette page vide, mais ce
+     n'est pas l'affaire de celui qui visite le site : il vient
+     chercher un enseignement, pas l'etat d'avancement d'un chantier
+     interne.
+
+     Ce qui reste : le fait, et la sortie.                          */
+  g.innerHTML='<h2>Les collections arrivent bient\u00f4t</h2>'
+    +'<p>Tout ce qui est publi\u00e9 se trouve dans '
     +'<a href="enseignements.html">les enseignements</a> et dans '
-    +'<a href="videos.html">les vidéos</a>.</p>';
+    +'<a href="videos.html">les vid\u00e9os</a>.</p>';
 }
 
 var tete=document.querySelector('.tete'),

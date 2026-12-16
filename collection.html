@@ -6,7 +6,7 @@
      Pour changer ce titre ou cette description : ouvrir pages.json. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-YrxRhhjWVrK+JwNSZCtzLiOnXJqvwA5o1deJKNc8bz0='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-WfL0wakGdiP8FMKqiHJbcEGE7b/1t+jI2k6OW/JayJY='; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Le site est encore en relecture. Cette balise part toute seule
@@ -253,7 +253,7 @@ h3.sous{margin:0 0 6px;font-size:1.02rem;color:var(--encre)}
 </div></div>
 
 <script src="ressources.js?v=21"></script>
-<script src="commun.js?v=29"></script>
+<script src="commun.js?v=30"></script>
 <script>
 /* --- quel sujet ? ------------------------------------------------- */
 var demande=new URLSearchParams(location.search).get('t');
@@ -301,12 +301,15 @@ function avisDeChantier(){
   +       ' stroke-dasharray="9 9" opacity=".5"/>'
   +     '<path stroke-width="4" opacity=".5" d="M190 104h16M198 96v16"/>'
   +   '</g></svg>'
+  /* Meme regle que sur collections.html : le fait et la sortie, pas
+     l'etat d'un chantier interne. La version precedente expliquait au
+     visiteur que le ministere n'avait pas encore decide. */
   + '<h2>Cette page est en construction</h2>'
   + (SUJETS.length
-      ? '<p>Ce qui reviendra au sujet « ' + echapper(sujet.n) + ' » reste à décider'
-        + ' par le ministère. En attendant, ce qui est déjà en ligne se lit ici.</p>'
-      : '<p>Le ministère n\'a pas encore dit comment il souhaite regrouper ses '
-        + 'enseignements. En attendant, ce qui est déjà en ligne se lit ici.</p>')
+      ? '<p>Le sujet \u00ab ' + echapper(sujet.n) + ' \u00bb arrive bient\u00f4t.'
+        + ' Ce qui est d\u00e9j\u00e0 en ligne se lit ici.</p>'
+      : '<p>Les collections arrivent bient\u00f4t.'
+        + ' Ce qui est d\u00e9j\u00e0 en ligne se lit ici.</p>')
   + '<div class="actions">'
   +   '<a class="bt bt-vert" href="traites.html">Les traités en ligne <span>&rarr;</span></a>'
   +   '<a class="bt bt-vide" href="collections.html">Revenir aux collections</a>'
