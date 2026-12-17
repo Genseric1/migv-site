@@ -22,16 +22,21 @@
    editorial, pas une mesure d'audience : nous n'avons aucun chiffre de
    vues. Le jour ou YouTube fournira ces chiffres, cette rangee pourra
    devenir "Les plus regardees" avec de vraies donnees.                */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : VIDS
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const VIDS=[
- {src:'youtube',id:'6J-DWHU9QaY',t:"Peut-on perdre le salut ?",d:'48 min',deb:1},
- {src:'youtube',id:'OZs4RjCjqrE',t:"Testament I : De Canaan à la cité céleste",d:'56 min',deb:1},
- {src:'youtube',id:'6epc8lQEgnI',t:"La justification par la foi",d:'41 min',deb:1},
- {src:'youtube',id:'XpVnqgOBUcY',t:"La régénération",d:'37 min'},
- {src:'youtube',id:'WAzGdK_EQGA',t:"Aux pieds du Seigneur : Marthe, Marie et vous",d:'52 min',deb:1},
- {src:'youtube',id:'OqzeZ1uLRbE',t:"Le salut, comment y parvenir",d:'45 min'},
- {src:'youtube',id:'jcsYfzfH52I',t:"Le royaume de Dieu attaque Satan",d:'49 min',deb:1},
- {src:'youtube',id:'BLZaXjufGB4',t:"L'amour parfait",d:'38 min'}
+ {src:"youtube",id:"6J-DWHU9QaY",t:"Peut-on perdre le salut ?",d:"48 min",deb:1},
+ {src:"youtube",id:"OZs4RjCjqrE",t:"Testament I : De Canaan à la cité céleste",d:"56 min",deb:1},
+ {src:"youtube",id:"6epc8lQEgnI",t:"La justification par la foi",d:"41 min",deb:1},
+ {src:"youtube",id:"XpVnqgOBUcY",t:"La régénération",d:"37 min"},
+ {src:"youtube",id:"WAzGdK_EQGA",t:"Aux pieds du Seigneur : Marthe, Marie et vous",d:"52 min",deb:1},
+ {src:"youtube",id:"OqzeZ1uLRbE",t:"Le salut, comment y parvenir",d:"45 min"},
+ {src:"youtube",id:"jcsYfzfH52I",t:"Le royaume de Dieu attaque Satan",d:"49 min",deb:1},
+ {src:"youtube",id:"BLZaXjufGB4",t:"L'amour parfait",d:"38 min"}
 ];
+/* <<< fin de VIDS */
 
 /* --- les sujets ---------------------------------------------------
    VIDE DEPUIS LE 15 DECEMBRE 2026, ET C'EST UNE DECISION, PAS UN OUBLI.
@@ -59,7 +64,12 @@ const VIDS=[
    ordre : celui d'affichage sur la page Collections.
    image : une des six photographies, une par sujet.
    ligne : l'accroche affichee sous le nom. A relire par le ministere. */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : SUJETS
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const SUJETS=[];
+/* <<< fin de SUJETS */
 
 
 /* --- les livres ---------------------------------------------------
@@ -99,10 +109,15 @@ const SUJETS=[];
 
    Un livre sans ces deux champs n'est pas casse : sa carte garde le
    cadre neutre. Pour les obtenir, lancer : python couvertures.py   */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : LIVRES
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const LIVRES=[
- {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",pdf:"documents/les-aspects-de-dieu.pdf",img:"images/livres/les-aspects-visibles-et-invisibles-de-dieu.webp",coul:"11,23,77"},
- {n:9,p:2,t:"Le temps avant les temps des nations",pdf:"documents/le-temps-avant-les-temps-des-nations.pdf",img:"images/livres/le-temps-avant-les-temps-des-nations.webp",coul:"205,140,76"}
+ {n:7,p:1,t:"Les aspects visibles et invisibles de Dieu",img:"images/livres/les-aspects-visibles-et-invisibles-de-dieu.webp",pdf:"documents/les-aspects-de-dieu.pdf",coul:"11,23,77"},
+ {n:9,p:2,t:"Le temps avant les temps des nations",img:"images/livres/le-temps-avant-les-temps-des-nations.webp",pdf:"documents/le-temps-avant-les-temps-des-nations.pdf",coul:"205,140,76"}
 ];
+/* <<< fin de LIVRES */
 
 /* --- les traites --------------------------------------------------
    La liste remise par le ministere. Le pasteur precise qu'elle "n'est
@@ -123,9 +138,14 @@ const LIVRES=[
    Aucun sujet n'est attribue ici. Classer 72 traites par theme serait
    une decision doctrinale, elle revient au ministere. Tant qu'elle
    n'est pas prise, les traites n'apparaissent pas dans les collections.  */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : TRAITES
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const TRAITES=[
- {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:"la-pri-re-par-le-silence",img:"images/traites/le-jeune-et-la-priere-par-le-silence.webp"}
+ {n:28,p:1,t:"Le jeûne et la prière par le silence",txt:"le-jeune-et-la-priere-par-le-silence",img:"images/traites/le-jeune-et-la-priere-par-le-silence.webp"}
 ];
+/* <<< fin de TRAITES */
 
 
 /* --- les petits outils partages ----------------------------------- */

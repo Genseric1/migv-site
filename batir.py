@@ -67,6 +67,7 @@ injecte peut deformer une page, il ne peut pas voler de donnees.
 
 import json, io, re, os, hashlib, sys
 import prerendu
+import engendrer
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
 DEBUT  = '<!-- DEBUT TETE AUTOMATIQUE'
@@ -358,7 +359,21 @@ def main():
 
     alertes, faits = [], 0
 
-    # Le pre-rendu D'ABORD : il ecrit dans le corps des pages, et les
+    # LA BASE D'ABORD, AVANT TOUT LE RESTE.
+    #
+    # base/ est la source des donnees du site depuis le 16 decembre
+    # 2026. engendrer.py en tire les blocs VIDS, LIVRES, TRAITES,
+    # ASSEMBLEES, PRED et DATA_VALIDES et les reecrit dans les
+    # fichiers que le navigateur charge.
+    #
+    # C'est appele ici, et non laisse a la main, pour une raison
+    # precise : si on l'oubliait, batir.py construirait les pages a
+    # partir de donnees perimees sans rien signaler. Une base modifiee
+    # et un site inchange, c'est exactement le genre d'ecart qu'on ne
+    # voit qu'une fois en ligne.
+    engendrer.main()
+
+    # Le pre-rendu ENSUITE : il ecrit dans le corps des pages, et les
     # empreintes de la CSP doivent etre calculees sur le HTML final.
     pr, alertes_pr = prerendu.fabriquer()
     alertes.extend(alertes_pr)

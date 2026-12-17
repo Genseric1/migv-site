@@ -5,7 +5,12 @@
   "numero": 7,
   "parution": 1,
   "texte": null,
+  "couleur": "11,23,77",
   "medias": [
+    {
+      "role": "image",
+      "chemin": "images/livres/les-aspects-visibles-et-invisibles-de-dieu.webp"
+    },
     {
       "role": "pdf",
       "chemin": "documents/les-aspects-de-dieu.pdf"

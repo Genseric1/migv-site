@@ -163,6 +163,8 @@ def enseignements(d):
                 medias.append({'role': 'image', 'chemin': e['img']})
             if e.get('pdf'):
                 medias.append({'role': 'pdf', 'chemin': e['pdf']})
+            if e.get('audio'):
+                medias.append({'role': 'audio', 'chemin': e['audio']})
 
             texte = None
             if e.get('txt'):
@@ -188,6 +190,12 @@ def enseignements(d):
                 # enseignement sans parution n'existe pas pour le site.
                 'parution': e.get('p'),
                 'texte': texte,
+                # couleur : le triplet RVB dominant de l'image, calcule
+                # une fois par couvertures.py. Il vit dans la fiche et
+                # non dans le media, parce qu'il decrit l'enseignement
+                # tel qu'on l'affiche, pas le fichier image lui-meme :
+                # changer l'image sans changer la couleur reste permis.
+                'couleur': e.get('coul'),
                 'medias': medias,
             })
 

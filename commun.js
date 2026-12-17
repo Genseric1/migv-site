@@ -25,16 +25,21 @@ const PAGES=[
    pas. Le champ a garde « Adresse a preciser » pour les sept
    assemblees, lat et lon ne servent qu'a placer les reperes sur la
    carte, qui illustre et n'affirme rien. */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : ASSEMBLEES
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const ASSEMBLEES=[
-  {n:'Abidjan',      r:'Siège du ministère', a:'21 BP 374 Abidjan 21', lat:5.32, lon:-4.03, cote:'d', ly:530, siege:true},
-  {n:'Yamoussoukro', r:'District autonome',  a:'Adresse à préciser', lat:6.82, lon:-5.28, cote:'d', ly:400},
-  {n:'Bouaké',       r:'Vallée du Bandama',  a:'Adresse à préciser', lat:7.69, lon:-5.03, cote:'d', ly:250},
-  {n:'Vavoua',       r:'Haut-Sassandra',     a:'Adresse à préciser', lat:7.38, lon:-6.48, cote:'g', ly:180},
-  {n:'Bazra-Nattis', r:'Haut-Sassandra',     a:'Adresse à préciser', lat:7.28, lon:-6.63, cote:'g', ly:295},
-  {n:'Senoufla',     r:'Marahoué',           a:'Adresse à préciser', lat:7.00, lon:-6.00, cote:'g', ly:410},
-  {n:'Danané',       r:'Tonkpi',             a:'Adresse à préciser', lat:7.26, lon:-8.16, cote:'g', ly:520},
-  {n:'Zouan-Hounien',r:'Tonkpi',             a:'Adresse à préciser', lat:6.90, lon:-8.20, cote:'g', ly:625}
+  {n:"Abidjan",r:"Siège du ministère",a:"21 BP 374 Abidjan 21",lat:5.32,lon:-4.03,cote:"d",ly:530,siege:true},
+  {n:"Yamoussoukro",r:"District autonome",a:"Adresse à préciser",lat:6.82,lon:-5.28,cote:"d",ly:400},
+  {n:"Bouaké",r:"Vallée du Bandama",a:"Adresse à préciser",lat:7.69,lon:-5.03,cote:"d",ly:250},
+  {n:"Vavoua",r:"Haut-Sassandra",a:"Adresse à préciser",lat:7.38,lon:-6.48,cote:"g",ly:180},
+  {n:"Bazra-Nattis",r:"Haut-Sassandra",a:"Adresse à préciser",lat:7.28,lon:-6.63,cote:"g",ly:295},
+  {n:"Senoufla",r:"Marahoué",a:"Adresse à préciser",lat:7,lon:-6,cote:"g",ly:410},
+  {n:"Danané",r:"Tonkpi",a:"Adresse à préciser",lat:7.26,lon:-8.16,cote:"g",ly:520},
+  {n:"Zouan-Hounien",r:"Tonkpi",a:"Adresse à préciser",lat:6.9,lon:-8.2,cote:"g",ly:625}
 ];
+/* <<< fin de ASSEMBLEES */
 
 /* Contour officiel de la Cote d'Ivoire (geoBoundaries ADM0, simplifie a 209 points),
    en [longitude, latitude]. */
@@ -317,8 +322,12 @@ function allumer(el){
 const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 
 /* Les prédications publiées. Une entrée par dimanche. */
+/* >>> ENGENDRE DEPUIS base/ PAR engendrer.py : PRED
+   Ne pas modifier a la main : la prochaine construction effacerait
+   la modification. Pour changer ces donnees, changer les fichiers de
+   base/, puis lancer python engendrer.py (ou simplement batir.py). */
 const PRED={
- '2026-08-02':{
+ "2026-08-02":{
    titre:"Melchisédek, la dîme et la soumission à l'autorité que Dieu établit",
    orateur:"Pasteur Théodore Nettaud GUEU",
    cit:"« C'est lui qui change les temps et les circonstances, qui renverse et qui établit les rois. »",
@@ -326,25 +335,15 @@ const PRED={
    img:"images/dim-2026-08-02.webp",
    chapo:"En partant de la campagne de Kedorlaomer et de la rencontre d'Abraham avec Melchisédek, le pasteur montre comment Dieu gouverne les temps, ce qu'implique la consécration totale, et pourquoi le croyant se soumet aux autorités établies.",
    points:[
-     {t:"Dieu change les temps",
-      x:"Kedorlaomer semblait invincible et inarrêtable, car c'était son temps. Mais Dieu seul élève et abaisse les rois, en son temps.",
-      r:"Daniel 2:21"},
-     {t:"Ne pas toucher à ce qui est à Dieu",
-      x:"Kedorlaomer a tout pillé sans conséquence, jusqu'à toucher à Lot, lié à Abraham. C'est cet acte-là qui a causé sa chute, car on ne touche pas à ce qui appartient à Dieu.",
-      r:"Genèse 14:11-16"},
-     {t:"La consécration totale",
-      x:"Abraham donne la dîme de tout à Melchisédek et refuse tout bien du roi de Sodome, montrant qu'il faut se consacrer entièrement à Dieu, sans réserve.",
-      r:"Genèse 14:18-24"},
-     {t:"Melchisédek annonce Christ",
-      x:"Melchisédek, roi de justice et de paix, sacrificateur sans commencement ni fin, préfigure Jésus-Christ, seul vrai Roi de justice et sacrificateur éternel.",
-      r:"Hébreux 7:1-3"},
-     {t:"Se soumettre aux autorités que Dieu a établies",
-      x:"Puisque Dieu contrôle les temps et les circonstances des nations, le croyant doit se soumettre aux autorités établies et servir loyalement là où il est placé.",
-      r:"Romains 13:1"}
+     {t:"Dieu change les temps",x:"Kedorlaomer semblait invincible et inarrêtable, car c'était son temps. Mais Dieu seul élève et abaisse les rois, en son temps.",r:"Daniel 2:21"},
+     {t:"Ne pas toucher à ce qui est à Dieu",x:"Kedorlaomer a tout pillé sans conséquence, jusqu'à toucher à Lot, lié à Abraham. C'est cet acte-là qui a causé sa chute, car on ne touche pas à ce qui appartient à Dieu.",r:"Genèse 14:11-16"},
+     {t:"La consécration totale",x:"Abraham donne la dîme de tout à Melchisédek et refuse tout bien du roi de Sodome, montrant qu'il faut se consacrer entièrement à Dieu, sans réserve.",r:"Genèse 14:18-24"},
+     {t:"Melchisédek annonce Christ",x:"Melchisédek, roi de justice et de paix, sacrificateur sans commencement ni fin, préfigure Jésus-Christ, seul vrai Roi de justice et sacrificateur éternel.",r:"Hébreux 7:1-3"},
+     {t:"Se soumettre aux autorités que Dieu a établies",x:"Puisque Dieu contrôle les temps et les circonstances des nations, le croyant doit se soumettre aux autorités établies et servir loyalement là où il est placé.",r:"Romains 13:1"}
    ],
-   min:5}
-,
- '2026-08-16':{
+   min:5
+ },
+ "2026-08-16":{
    titre:"Le bon combat de la foi contre les puissances spirituelles",
    orateur:"Pasteur Théodore Nettaud GUEU",
    cit:"« Nous n'avons pas à lutter contre la chair et le sang, mais contre les dominations, contre les autorités, contre les princes de ce monde de ténèbres. »",
@@ -352,24 +351,16 @@ const PRED={
    img:"images/dim-2026-08-16.webp",
    chapo:"Le combat du croyant ne se livre pas sur le terrain des hommes. Le pasteur montre contre qui il se livre réellement, ce que la croix a déjà réglé, et l'autorité que le croyant a reçue pour délivrer les autres.",
    points:[
-     {t:"Une guerre spirituelle, pas humaine",
-      x:"Le combat du croyant n'est pas contre des hommes, mais contre des puissances spirituelles organisées en hiérarchie, comme l'illustre la résistance du « prince de Perse » à un ange pendant vingt et un jours.",
-      r:"Éphésiens 6:12 ; Daniel 10:13"},
-     {t:"La croix, piège tendu à Satan",
-      x:"Christ s'est fait homme pour déjouer la stratégie de Satan. Il a porté nos péchés, il est mort puis ressuscité, dépouillant publiquement les puissances des ténèbres.",
-      r:"Colossiens 2:15"},
-     {t:"Une autorité donnée au croyant, pas aux anges",
-      x:"En Christ, le croyant reçoit une position de prêtre et de roi dans l'armée céleste, une autorité que les anges eux-mêmes n'ont pas reçue.",
-      r:"Apocalypse 1:6"},
-     {t:"Le croyant hors de portée du malin",
-      x:"Celui qui est né de Dieu est délivré du pouvoir des ténèbres, et le malin ne peut le toucher.",
-      r:"Colossiens 1:13 ; 1 Jean 5:18"},
-     {t:"Envoyé pour libérer les autres",
-      x:"Avec toute l'autorité reçue de Christ, le croyant a pour mission d'ouvrir les yeux des hommes, pour qu'ils passent des ténèbres à la lumière.",
-      r:"Matthieu 28:18-20 ; Actes 26:17-18"}
+     {t:"Une guerre spirituelle, pas humaine",x:"Le combat du croyant n'est pas contre des hommes, mais contre des puissances spirituelles organisées en hiérarchie, comme l'illustre la résistance du « prince de Perse » à un ange pendant vingt et un jours.",r:"Éphésiens 6:12 ; Daniel 10:13"},
+     {t:"La croix, piège tendu à Satan",x:"Christ s'est fait homme pour déjouer la stratégie de Satan. Il a porté nos péchés, il est mort puis ressuscité, dépouillant publiquement les puissances des ténèbres.",r:"Colossiens 2:15"},
+     {t:"Une autorité donnée au croyant, pas aux anges",x:"En Christ, le croyant reçoit une position de prêtre et de roi dans l'armée céleste, une autorité que les anges eux-mêmes n'ont pas reçue.",r:"Apocalypse 1:6"},
+     {t:"Le croyant hors de portée du malin",x:"Celui qui est né de Dieu est délivré du pouvoir des ténèbres, et le malin ne peut le toucher.",r:"Colossiens 1:13 ; 1 Jean 5:18"},
+     {t:"Envoyé pour libérer les autres",x:"Avec toute l'autorité reçue de Christ, le croyant a pour mission d'ouvrir les yeux des hommes, pour qu'ils passent des ténèbres à la lumière.",r:"Matthieu 28:18-20 ; Actes 26:17-18"}
    ],
-   min:5}
+   min:5
+ }
 };
+/* <<< fin de PRED */
 
 /* La cle du dimanche publie le plus recent. L'accueil s'en sert pour
    afficher toujours la derniere affiche, sans qu'on touche au code. */

@@ -15,7 +15,7 @@ clés primaires, des clés étrangères, une table de liaison et une
 vérification automatique. La différence est que la requête se fait une
 seule fois, quand on construit le site, et non à chaque visite.
 
-## État au 15 décembre 2026
+## État au 16 décembre 2026
 
 | Tiroir | Fiches | Dont en ligne |
 |---|---|---|
@@ -36,6 +36,10 @@ d'oublier. Elles ont été retirées le 15 décembre 2026, de la base
 **et** de `ressources.js`.
 
 Un titre entrera ici le jour où son fichier arrivera, et pas avant.
+
+Le 16 décembre 2026, deux champs sont entrés dans les fiches de livres :
+l'image de la page de garde, extraite du PDF, et sa couleur dominante.
+C'est elle qui teinte la carte du livre sur la page Livres.
 
 ## Comment c'est rangé
 
@@ -210,12 +214,15 @@ décider d'avance, contrairement aux collections.
 
 ---
 
-## Les deux programmes
+## Les trois programmes
 
 ### `convertir-en-base.py`
 
 Lit `ressources.js`, `commun.js` et `textes-valides.js`, et écrit ce
-dossier. Il **efface et réécrit** les fichiers de données, donc deux exécutions
+dossier. **Il a servi une fois, le 15 décembre 2026, pour faire naître
+la base.** Depuis que `engendrer.py` existe, le courant va dans l'autre
+sens : le relancer écraserait la base avec ce que les fichiers
+contiennent, ce qui n'a de sens que si l'on repart de zéro. Il **efface et réécrit** les fichiers de données, donc deux exécutions
 de suite donnent exactement le même résultat.
 
 Il ne recopie rien à la main : il lit les fichiers avec un vrai moteur
@@ -246,17 +253,82 @@ injectant volontairement chaque faute : les huit ont été refusées.
 
 ---
 
+### `engendrer.py`
+
+**Le site est branché sur la base depuis le 16 décembre 2026, et c'est
+ce programme qui fait le branchement.**
+
+Le sens a été inversé ce jour-là. Avant, on tapait les traités, les
+livres et les vidéos dans `ressources.js`, et `base/` n'était qu'un
+miroir que personne ne lisait. Maintenant **`base/` est la source**, et
+`engendrer.py` en tire les blocs de données pour les réécrire dans les
+fichiers que le navigateur charge déjà :
+
+| fichier | blocs réécrits |
+|---|---|
+| `ressources.js` | `VIDS`, `SUJETS`, `LIVRES`, `TRAITES` |
+| `commun.js` | `ASSEMBLEES`, `PRED` |
+| `textes-valides.js` | `DATA_VALIDES` |
+
+Chaque bloc est encadré par deux marqueurs, `>>> ENGENDRE` et
+`<<< fin de`. Le programme ne touche **que** ce qui est entre les deux.
+Tout le reste de ces fichiers est du code écrit à la main, et il n'y
+touche pas. Ne modifiez jamais un bloc encadré à la main : la
+construction suivante effacerait la modification sans rien dire.
+
+`batir.py` l'appelle lui-même, en premier. Ce n'est pas un détail de
+confort : si on pouvait l'oublier, le site se construirait à partir de
+données périmées sans aucun signal. Une base modifiée et un site
+inchangé, c'est l'écart qu'on ne découvre qu'une fois en ligne.
+
+#### Pourquoi le navigateur ne lit pas `base/` directement
+
+Ce serait techniquement possible. Trois raisons de ne pas le faire.
+
+1. **Le nombre de requêtes.** Une fiche par enseignement, c'est une
+   requête par enseignement. Avec trois, personne ne le sent. Avec deux
+   cents, la page Enseignements ferait deux cents allers-retours avant
+   d'afficher quoi que ce soit, sur une connexion d'Abidjan.
+2. **Le pré-rendu.** `prerendu.py` écrit le contenu *dans* la page pour
+   que le visiteur voie quelque chose même sans JavaScript. Il lui faut
+   donc les données au moment de la construction, pas de la visite.
+3. **Le saut de mise en page.** Des données chargées après coup font
+   apparaître le texte en retard, et la page bouge sous les yeux.
+
+La base est donc la **source**, et ces fichiers sont la **livraison**.
+
+#### Ce qui reste écrit à la main, et pourquoi
+
+`PAGES`, `MOIS` et `PIED_COLONNES`, dans `commun.js`. Ce ne sont pas
+des données du ministère : c'est la structure du site, le menu et les
+noms des mois. Les mettre dans la base reviendrait à dire que le
+ministère dépose une page comme il dépose un traité.
+
+#### Comment le branchement a été vérifié
+
+En comparant les données **avant** et **après**, champ par champ, lues
+par le même moteur JavaScript que le navigateur. Un seul écart sur
+l'ensemble : l'étiquette du traité 28, qui passe de
+`la-pri-re-par-le-silence` à `le-jeune-et-la-priere-par-le-silence`.
+L'ancienne avait perdu le mot « jeûne » et les accents. Elle ne figure
+dans aucune adresse, seulement dans un attribut `data-id` interne, donc
+la corriger ne casse aucun lien.
+
+Deux fautes ont été commises et corrigées ce jour-là, toutes deux vues
+par `node --check` ou par la console du navigateur :
+
+- `siege:true` écrit **après** l'accolade fermante d'une assemblée ;
+- le bloc `PRED` se termine par `};`, mais le programme cherchait `];`
+  en premier et prenait celui de `PIED_COLONNES`, cent lignes plus bas.
+  Tout ce qui séparait les deux a été effacé, et le pied de page s'est
+  cassé sur les treize pages. Le programme prend désormais le
+  terminateur **le plus proche**.
+
+---
+
 ## Ce qui n'est pas encore fait
 
-**Le site ne lit pas encore cette base.** Il lit toujours
-`ressources.js`. Cette étape-ci est volontairement séparée : tant
-qu'elle n'est pas franchie, `base/` est un miroir qu'on peut écraser et
-reconstruire sans aucun risque pour ce qui est en ligne.
-
-Le jour où le site lira la base, `ressources.js` cessera d'être la
-source : il sera engendré depuis `base/`, ou il disparaîtra.
-
-Viennent ensuite, dans cet ordre, parce que chacun a besoin du
+Viennent, dans cet ordre, parce que chacun a besoin du
 précédent : la **construction automatique sur GitHub**, pour que le site
 se fabrique seul à chaque dépôt, puis le **portail**, où le pasteur
 dépose un traité sans jamais voir un fichier JSON.

@@ -5,7 +5,12 @@
   "numero": 9,
   "parution": 2,
   "texte": null,
+  "couleur": "205,140,76",
   "medias": [
+    {
+      "role": "image",
+      "chemin": "images/livres/le-temps-avant-les-temps-des-nations.webp"
+    },
     {
       "role": "pdf",
       "chemin": "documents/le-temps-avant-les-temps-des-nations.pdf"

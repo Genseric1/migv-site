@@ -151,6 +151,18 @@ def controler_enseignements():
             elif not fichier_present(m['chemin']):
                 souci(ou, 'fichier annonce mais absent du disque : %s' % m['chemin'])
 
+        # La couleur est facultative, mais si elle est la, elle doit
+        # etre un triplet RVB utilisable tel quel dans rgba().
+        c = e.get('couleur')
+        if c is not None:
+            parts = str(c).split(',')
+            if len(parts) != 3 or not all(
+                    p.strip().isdigit() and 0 <= int(p) <= 255 for p in parts):
+                souci(ou, 'couleur mal formee : %r (attendu « 11,23,77 »)' % c)
+            elif not any(m.get('role') == 'image' for m in e.get('medias') or []):
+                souci(ou, 'une couleur sans image : elle est tiree d une image '
+                          'qui n est pas la')
+
         if e.get('texte'):
             roles.add('texte')
             paras = e['texte'].get('paras')
